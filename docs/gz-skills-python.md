@@ -7,25 +7,21 @@ fits the task, confirm discovery, and preserve project scope and authorities.
 This guide reinforces and highlights those upstream behaviors for adopters;
 it is not another skill or an implementation of their discovery/workflow logic.
 
-## Current project selection: v0.8.3
+## Current project selection
 
-The project bundle, provenance lock and both catalogs select released gz-skills
-v0.8.3 at `d6acc26e28ca1c4f43e5bb46d8973021d7d006c3`, checked October 31, 2026.
-This is an independent component update over the adopted starter v0.7.1 selection
-of gz-skills v0.8.0. The patch releases clarify routing, complete quality gates,
-and Git-sync revalidation after reconciliation, plus setup/portability tooling
-corrections. Git sync's skill metadata reaches 1.0.0; the catalog remains 0.8.3.
-Release invocation does not grant publication authority. The earlier v0.7.0
-installation receipt below remains historical; current project verification is
-in the [dependency-update receipt](evidence/2026-10-31-dependency-update.md).
+GZ Lite v0.15.0 selects gz-skills v0.15.1 at
+`217ae5eca2817b21c7668093929c9848b5ec60d8`. A direct dependency-update
+invocation requests completed updates. Explicit freshness reviews stay read-only.
+Git synchronization and product release publication follow their own authority.
+See the [December 1 maintenance receipt](evidence/2026-12-01-dependency-update.md).
 
-## Verified coverage in v0.7.0
+## Workflow routing
 
 | Need | Existing skill | Actual scope |
 | --- | --- | --- |
-| Find unnecessarily elaborate Python patterns | `gzs-pythonic-pattern-detect` | Read-only review of concrete pattern roles and simpler Python alternatives, accounting for runtime, public contracts and architectural boundaries |
-| Implement a selected simplification | `gzs-pythonic-pattern-apply` | One authorized candidate, with unchanged before/after behavior evidence and relevant verification |
-| Review or fix operating-system assumptions | `gzs-cross-platform-python` | Paths, explicit text encodings, subprocesses, temporary resources, cleanup and tests across Windows/macOS/Linux; includes deterministic portability checks |
+| Find unnecessarily elaborate Python patterns | `gzs-idiomatic-pattern-detect` | Read-only review of concrete pattern roles and simpler Python alternatives, accounting for runtime, public contracts and architectural boundaries |
+| Implement a selected simplification | `gzs-idiomatic-pattern-apply` | One authorized candidate, with unchanged before/after behavior evidence and relevant verification |
+| Review or fix operating-system assumptions | `gzs-cross-platform` | Paths, explicit text encodings, subprocesses, temporary resources, cleanup and tests across Windows/macOS/Linux |
 | Inspect or choose a project profile | `gzs-project-setup` | Explicit lite/heavy choice and Python environment guidance; adopted project policy takes precedence over defaults |
 | Check freshness or update a runtime/toolchain/template/plugin | `gzs-update-dependencies` | Separate review/update modes, approved family preservation, project additions and exception handling; review mode changes no environments or pins |
 | Survey a bounded source population for debt | `gzs-tech-debt-review` | Existing project probes and direct source/history review; reports missing coverage rather than inventing a clean assessment |
@@ -83,7 +79,7 @@ is distinct from fresh-session workflow execution and combined stack readiness.
 The release adds no comprehensive version-audit skill and preserves existing
 workflow scope and authorization boundaries. Adopter updates remain explicit.
 
-Authoritative current [Python workflow instructions](https://github.com/tvproductions/gz-skills/tree/d6acc26e28ca1c4f43e5bb46d8973021d7d006c3/skills)
+Authoritative current [workflow instructions](https://github.com/tvproductions/gz-skills/tree/217ae5eca2817b21c7668093929c9848b5ec60d8/skills)
 remain upstream-owned; this template supplies emphasis and policy bindings.
 
 ## Historical v0.6.0 inspection evidence

@@ -35,7 +35,7 @@ do not replace uv's dependency metadata.
 | Exact resolved Python environment | Project-owned `uv.lock` |
 | Application settings | A project namespace under `tool` in TOML, or project-owned `settings.json` |
 | Plugin sources | Reviewed bundle and native marketplace configuration |
-| Adopted template identity | Starter version and exact SHA in `.skills-first/bundle.lock.json` |
+| Adopted template identity | Starter version and exact SHA in `.gzlite/bundle.lock.json` |
 | gz-skills profile | Its version-specific `.gz-skills/settings.json` contract |
 
 See uv's official [dependency field guide](https://docs.astral.sh/uv/concepts/projects/dependencies/).
@@ -109,7 +109,7 @@ Generic maintenance workflows belong in gz-skills. Use its discovered
 `gzs-update-dependencies` for authorized dependency/tool updates and
 `gzs-dependency-risk-audit` for risk assessments. This document supplies project
 policy and source locations. The starter supplies no competing maintenance skill
-or generic freshness-report command. The project-selected gz-skills v0.10.1 maintenance
+or generic freshness-report command. The project-selected gz-skills v0.15.1 maintenance
 skill supports freshness-only review and template/plugin source inventory.
 Review mode leaves pins and environments unchanged; updates require scoped
 authorization. Apply the guidance below as this project's binding, preserving

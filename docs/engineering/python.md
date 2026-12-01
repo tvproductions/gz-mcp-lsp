@@ -282,7 +282,7 @@ no known advisories is not proof of absence of vulnerabilities. Do not run
 ### Complexity policy: Ruff, complexipy and Lizard
 
 Historically, Ruff 0.15.18 and complexipy 8.0.1 passed focused Python 3.14.8
-syntax, threshold-boundary and invalid-syntax checks. The current cyclomatic toolchain selects Lizard 1.26.0 and retires both Xenon and
+syntax, threshold-boundary and invalid-syntax checks. The current cyclomatic toolchain selects Lizard 1.26.1 and retires both Xenon and
 Radon. The saved two-tool receipt is historical; use the new three-tool receipt
 for Lizard evidence. Ruff measures cyclomatic branching;
 complexipy adds cognitive costs such as nesting. Use cyclomatic 20 and cognitive
@@ -379,7 +379,7 @@ updates to `gzs-update-dependencies` and dependency-risk assessments to
 `gzs-dependency-risk-audit`, preserving project scope and authorities. This policy
 binds those workflows to the selected Python family, tool choices and verification
 requirements; it does not duplicate their inventory, resolution or audit process.
-The project-selected gz-skills v0.10.1 maintenance skill supports freshness-only review and
+The project-selected gz-skills v0.15.1 maintenance skill supports freshness-only review and
 template/plugin inventory. Review mode leaves pins and environments unchanged.
 End freshness reviews with a concrete recommended upgrade batch and an explicit
 offer to apply it. Strongly recommend supported updates under project policy;

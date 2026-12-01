@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Update ty to 1.0.0, Ruff to 0.17.6, uv and uv_build to 0.13.12, and refresh
+  the locked dependency graph and setup-uv pin. Retain Python 3.14.10 and
+  select its December 1 managed build with OpenSSL 3.5.10.
+- Adopt GZ Lite v0.15.0 with its versioned project marketplace, gz-skills
+  v0.15.1, retained Superpowers v7.0.2 and disabled Backplane v0.4.0.
+
 - Clarify existing release planning: PRDs guide majors, selected work and
   requirements drive minors, and fixes drive patches. Require explicit scope,
   version rationale and acceptance evidence; preserve current release gates.

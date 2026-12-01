@@ -43,10 +43,10 @@ See the [license review](docs/discovery/licenses.md) for attribution/dependency 
 
 ## Development
 
-Use uv >=0.13.6 and managed CPython 3.14.10. CI tests uv 0.13.8. The exact interpreter
+Use uv >=0.13.6 and managed CPython 3.14.10. CI pins uv 0.13.12. The exact interpreter
 is in `.python-version`; dependencies and tools are resolved in `uv.lock`. This is a
 standalone `src/gz_mcp_lsp` package using uv_build. Version `0.1.0` identifies the
-unreleased development package, independent of starter version 0.9.0.
+unreleased development package, independent of GZ Lite's version.
 
 ```bash
 git clone https://github.com/tvproductions/gz-mcp-lsp.git
@@ -140,21 +140,19 @@ upstream continuation, and is not affiliated with Astral or OpenAI.
 
 This repository was generated directly from
 [tvproductions/gz-skills-first-starter](https://github.com/tvproductions/gz-skills-first-starter).
-Its adopted published baseline is v0.9.0 at
-`3f76acf0038b030bf5abd85ce4a419e890d3e420`, recorded in
-`.skills-first/bundle.lock.json`. The inherited policy and analysis tools retain
+Its adopted published baseline is GZ Lite v0.15.0 at
+`417808a4f89d9b89f8610160b7a50780187bb126`, recorded in
+`.gzlite/bundle.lock.json`. The inherited policy and analysis tools retain
 their provenance and notices. Historical starter documents describe that project,
 not delivered adapter behavior; see [documentation scope](docs/README.md).
 Superpowers and gz-skills remain independently owned native plugins; Backplane
 is deferred and disabled. The user selected the lite lane.
 
-The project independently selects Superpowers v7.0.2 and gz-skills v0.10.1 with
-starter v0.9.0. Backplane v0.2.0 remains disabled. The existing
-`skills-first-starter` marketplace identity reads
-this repository's project-owned catalog on `main`; every component in that catalog
-has an immutable full commit pin. See the
-[November 11 maintenance receipt](docs/evidence/2026-11-11-dependency-update.md)
-for rollback pins, source reconciliation, verification and remaining acceptance gaps.
+The project selects Superpowers v7.0.2 and gz-skills v0.15.1 through the
+`gzlite-0-15-0` marketplace pinned to the GZ Lite revision above.
+Backplane v0.4.0 remains disabled. See the
+[December 1 maintenance receipt](docs/evidence/2026-12-01-dependency-update.md)
+for rollback pins, verification and remaining acceptance gaps.
 
 Original project work and inherited starter material use the [MIT license](LICENSE).
 Upstream projects and future dependencies retain their own licenses; see [NOTICE](NOTICE).

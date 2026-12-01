@@ -1,6 +1,6 @@
 # C/C/C contract: lizard-functions-v1
 
-The project's on-demand checker uses pinned Lizard 1.26.0, not Radon/Xenon.
+The project's on-demand checker uses pinned Lizard 1.26.1.
 The [November 11 qualification](../evidence/2026-11-11-dependency-update.md)
 retains the contract after identical 70-file measurements against 1.24.3 and
 passing positive/negative counting fixtures. Existing ceiling failures remain failures.

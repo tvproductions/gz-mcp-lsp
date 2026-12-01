@@ -33,7 +33,7 @@ Astral recommendations are the default to adopt and verify; configuration-only
 helper success does not establish full baseline or native-host acceptance.
 
 This is the adopter-facing authority for version selection. Read it at the
-reviewed starter version/SHA recorded in `.skills-first/bundle.lock.json`, then
+reviewed starter version/SHA recorded in `.gzlite/bundle.lock.json`, then
 compare it with later published releases during maintenance. A copied exact pin
 is evidence of one tested environment; it is not the template's permanent
 requirement for every adopter.
@@ -141,7 +141,7 @@ override this baseline or the project's existing authorities.
 ## uv executable compatibility
 
 The project adopts starter v0.9.0's minimum-only uv rule: require >=0.13.6
-without an upper bound; CI's 0.13.8 is a tested reference, not an exclusive caller
+without an upper bound; CI pins 0.13.12 as its reference, not an exclusive caller
 requirement. This section supersedes inherited exact-uv matching guidance,
 including the historical Git ritual. Keep nested hooks on the selected executable
 and record its actual version. Verify behavior rather than rejecting newer uv

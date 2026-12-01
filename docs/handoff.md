@@ -23,8 +23,9 @@ The user explicitly said this is **not 1.0**, the version should advance to
 metadata remains **0.1.0**; no bump was applied in this documentation save point.
 Version completed backlog items appropriately; do not freeze every future item
 in one unpublished bundle. The starter is already handling the shared versioning
-correction separately. Preserve its adopted v0.9.0 provenance, independent plugin
-selections/caches and disabled Backplane; do not repeat upstream changes here.
+correction separately. The [December 1 maintenance receipt](evidence/2026-12-01-dependency-update.md)
+records the subsequent GZ Lite 0.15.0 migration, toolchain refresh and acceptance limits.
+Keep Backplane disabled and preserve native manager caches.
 
 **T0–T11 implemented; T12 engineering/native evidence recorded; strict G5/E3/E4
 incomplete because qualified cognitive is UNKNOWN; T13 NOT RUN.** The user now
@@ -89,10 +90,10 @@ current metadata separately from the unimplemented target.
 
 ## Environment and verification
 
-Managed CPython **3.14.10**, standalone build **20261110**; uv/uv_build **0.13.8**,
-uv minimum **>=0.13.6**; MCP **2.3.0**; Ruff **0.17.5**. Preserve the existing
-outside-checkout managed-Python installation root from `.venv/pyvenv.cfg` in
-`UV_PYTHON_INSTALL_DIR`; nested hooks must resolve the same supported uv.
+Managed CPython **3.14.10**, standalone build **20261201**; uv/uv_build **0.13.12**,
+uv minimum **>=0.13.6**; MCP **2.3.0**; Ruff **0.17.6**; ty **1.0.0**.
+Use the project-pinned download metadata to provision the managed Python build.
+Nested hooks must resolve the same supported uv.
 That is tool provisioning, not application environment configuration. New clones
 provision their own environment; ignored private probes/install paths are not
 portable prerequisites.

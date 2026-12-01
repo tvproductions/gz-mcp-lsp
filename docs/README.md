@@ -50,5 +50,7 @@ for the starter root. Product instructions take precedence on product scope.
 Template-only helper code, helper tests/resources and X-Plane packaging were
 removed from the product; they remain in the generated initial commit and the
 published starter. Use a separate released starter checkout for adoption commands.
-The managed bundle lock records the release commit; generation used template main
-with three additional documentation changes, explicitly recorded in product evidence.
+The [December 1 migration](evidence/2026-12-01-dependency-update.md) sets the
+current GZ Lite baseline. See the [active workflow fragment](../AGENTS-gzlite.MD)
+and [bundle lock](../.gzlite/bundle.lock.json) for current starter operations.
+The copied adoption and update runbooks preserve the earlier starter's procedures.

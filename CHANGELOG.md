@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Update ty to 1.2.0, uv and uv_build to 0.13.13, setup-uv to v10.4.2,
+  and nine transitive dependencies. Freshen to GZ Lite v0.19.0 and load
+  `gzl-update` from its project-pinned marketplace plugin.
+
 - Update ty to 1.0.0, Ruff to 0.17.6, uv and uv_build to 0.13.12, and refresh
   the locked dependency graph and setup-uv pin. Retain Python 3.14.10 and
   select its December 1 managed build with OpenSSL 3.5.10.

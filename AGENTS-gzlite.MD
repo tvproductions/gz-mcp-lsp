@@ -14,8 +14,9 @@ provenance. If the governing source is unavailable, report the gap and leave
 dependent decisions unresolved. Recognize **GZ Lite**, **GZ Starter**, **starter** and
 **starter template** as references to `gzlite`. Preserve canonical IDs in
 commands and provenance. Route “update the starter” or “check the starter
-template” through `gzl-update` or `docs/updating.md` in the corresponding
-update or review mode. Clarify only if the reference is ambiguous.
+template” through `gzl-update` in the corresponding update or review mode.
+Find it in the `gzlite` plugin on Claude and Codex. Use `docs/updating.md`
+directly if the skill is unavailable. Clarify only if the reference is ambiguous.
 
 Both lanes MUST store starter state in `.gzlite/`. Before first adoption
 or an upgrade, inspect `.gz-starter/` and `.skills-first/` for legacy state. Follow
@@ -44,8 +45,8 @@ SP's `using-superpowers` for development within those boundaries, gz-skills
 skills for project operations. Confirm actual plugin discovery before invoking
 upstream workflows. Read
 `docs/architecture.md#outer-loop-inner-loop-and-supplemental-disciplines`.
-The starter owns only `gzl-update`, its helper, configuration, provenance
-and policy. Keep generic workflows and skills upstream.
+The starter owns the `gzlite` plugin that provides `gzl-update`, its helper, configuration,
+provenance and policy. Keep generic workflows and skills upstream.
 
 Use direct `git` and `gh` commands. Use Python for substantive processing through
 `uv run --locked python`, honoring the exact managed pin and supported uv.
@@ -76,8 +77,8 @@ existing planning and handoff authority without creating a ledger or gzkit
 lifecycle.
 
 During design, execution and review in either lane, follow the
-[identified ADR policy](https://github.com/tvproductions/gzlite/blob/417808a4f89d9b89f8610160b7a50780187bb126/docs/engineering/architectural-decisions.md). Preserve its
-[immutable canonical source](https://github.com/tvproductions/gzlite/blob/417808a4f89d9b89f8610160b7a50780187bb126/docs/engineering/architectural-decisions.md) and the version, full
+[identified ADR policy](https://github.com/tvproductions/gzlite/blob/300fdf596d9109bc78a12272b458358e31162a9f/docs/engineering/architectural-decisions.md). Preserve its
+[immutable canonical source](https://github.com/tvproductions/gzlite/blob/300fdf596d9109bc78a12272b458358e31162a9f/docs/engineering/architectural-decisions.md) and the version, full
 SHA, content hash and link/local choice in `.gzlite/bundle.lock.json`.
 Honor the selected working copy, preserve local adaptations and report source
 conflicts. Identify and retain the project's existing ADR collection and reuse
@@ -101,8 +102,8 @@ revisions and enablement separately, including the outside-project control.
 Codex CLI 0.166.0 `plugin add` enables user-wide. Do not use it for project
 installation, updates or reinstalls. For OpenCode 2.2.0 project
 commands, use the reviewed starter's `uv run --locked gzlite run-opencode
---project <root> -- <native arguments>`. Read `docs/adoption.md#opencode` for its
-scope and actual discovery checks.
+--project <root> -- <native arguments>` to make the packaged `gzl-update`
+available. Read `docs/adoption.md#opencode` for scope and discovery checks.
 
 ## Python baseline and configuration
 

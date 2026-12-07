@@ -25,6 +25,8 @@ Version completed backlog items appropriately; do not freeze every future item
 in one unpublished bundle. The starter is already handling the shared versioning
 correction separately. The [December 1 maintenance receipt](evidence/2026-12-01-dependency-update.md)
 records the subsequent GZ Lite 0.15.0 migration, toolchain refresh and acceptance limits.
+The [December 6 maintenance receipt](evidence/2026-12-06-dependency-update.md)
+records the GZ Lite 0.19.0 freshen, current toolchain and outstanding verifier gaps.
 Keep Backplane disabled and preserve native manager caches.
 
 **T0–T11 implemented; T12 engineering/native evidence recorded; strict G5/E3/E4
@@ -90,8 +92,8 @@ current metadata separately from the unimplemented target.
 
 ## Environment and verification
 
-Managed CPython **3.14.10**, standalone build **20261201**; uv/uv_build **0.13.12**,
-uv minimum **>=0.13.6**; MCP **2.3.0**; Ruff **0.17.6**; ty **1.0.0**.
+Managed CPython **3.14.10**, standalone build **20261201**; uv/uv_build **0.13.13**,
+uv minimum **>=0.13.6**; MCP **2.3.0**; Ruff **0.17.6**; ty **1.2.0**.
 Use the project-pinned download metadata to provision the managed Python build.
 Nested hooks must resolve the same supported uv.
 That is tool provisioning, not application environment configuration. New clones

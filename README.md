@@ -43,7 +43,7 @@ See the [license review](docs/discovery/licenses.md) for attribution/dependency 
 
 ## Development
 
-Use uv >=0.13.6 and managed CPython 3.14.10. CI pins uv 0.13.12. The exact interpreter
+Use uv >=0.13.6 and managed CPython 3.14.10. CI pins uv 0.13.13. The exact interpreter
 is in `.python-version`; dependencies and tools are resolved in `uv.lock`. This is a
 standalone `src/gz_mcp_lsp` package using uv_build. Version `0.1.0` identifies the
 unreleased development package, independent of GZ Lite's version.
@@ -140,18 +140,18 @@ upstream continuation, and is not affiliated with Astral or OpenAI.
 
 This repository was generated directly from
 [tvproductions/gz-skills-first-starter](https://github.com/tvproductions/gz-skills-first-starter).
-Its adopted published baseline is GZ Lite v0.15.0 at
-`417808a4f89d9b89f8610160b7a50780187bb126`, recorded in
+Its adopted published baseline is GZ Lite v0.19.0 at
+`300fdf596d9109bc78a12272b458358e31162a9f`, recorded in
 `.gzlite/bundle.lock.json`. The inherited policy and analysis tools retain
 their provenance and notices. Historical starter documents describe that project,
 not delivered adapter behavior; see [documentation scope](docs/README.md).
 Superpowers and gz-skills remain independently owned native plugins; Backplane
 is deferred and disabled. The user selected the lite lane.
 
-The project selects Superpowers v7.0.2 and gz-skills v0.15.1 through the
-`gzlite-0-15-0` marketplace pinned to the GZ Lite revision above.
+The project selects Superpowers v7.0.2, gz-skills v0.15.1 and the `gzlite` plugin
+that supplies `gzl-update` through the `gzlite-0-19-0` marketplace pinned above.
 Backplane v0.4.0 remains disabled. See the
-[December 1 maintenance receipt](docs/evidence/2026-12-01-dependency-update.md)
+[December 6 maintenance receipt](docs/evidence/2026-12-06-dependency-update.md)
 for rollback pins, verification and remaining acceptance gaps.
 
 Original project work and inherited starter material use the [MIT license](LICENSE).

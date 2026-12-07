@@ -2,20 +2,6 @@
 [plugins."gz-skills@gz-skills"]
 enabled = false
 
-[marketplaces."gzlite-0-15-0"]
-source_type = "git"
-source = "https://github.com/tvproductions/gzlite.git"
-ref = "417808a4f89d9b89f8610160b7a50780187bb126"
-
-[plugins."superpowers@gzlite-0-15-0"]
-enabled = true
-
-[plugins."superpowers-backplane@gzlite-0-15-0"]
-enabled = false
-
-[plugins."gz-skills@gzlite-0-15-0"]
-enabled = true
-
 [plugins."superpowers@gzfactory-development"]
 enabled = false
 
@@ -24,3 +10,20 @@ enabled = false
 
 [plugins."gz-skills@superpowers-backplane"]
 enabled = false
+
+[marketplaces."gzlite-0-19-0"]
+source_type = "git"
+source = "https://github.com/tvproductions/gzlite.git"
+ref = "300fdf596d9109bc78a12272b458358e31162a9f"
+
+[plugins."superpowers@gzlite-0-19-0"]
+enabled = true
+
+[plugins."superpowers-backplane@gzlite-0-19-0"]
+enabled = false
+
+[plugins."gz-skills@gzlite-0-19-0"]
+enabled = true
+
+[plugins."gzlite@gzlite-0-19-0"]
+enabled = true

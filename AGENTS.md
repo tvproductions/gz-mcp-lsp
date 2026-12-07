@@ -33,7 +33,7 @@ Earlier planning-only receipts remain historical.
 Use adopted Superpowers for feature design and gz-skills gzs-router for portable
 engineering selection. The user explicitly selected lite through gzs-project-setup.
 Keep Backplane disabled; preserve native manager caches and unrelated defaults.
-Use the project gzl-update skill for starter maintenance. No gzkit lifecycle.
+Use `gzl-update` from the project-pinned `gzlite` plugin for starter maintenance. No gzkit lifecycle.
 Project issues/PRs and review documents are the current planning authority.
 
 ## Product constraints
@@ -51,7 +51,7 @@ No private source or project data in this public repository.
 ## Engineering and configuration
 
 Python 3.14 family; exact verified managed patch 3.14.10 in `.python-version` and CI.
-uv >=0.13.6 (CI pins 0.13.12), project-owned lock, src packaging and uv_build.
+uv >=0.13.6 (CI pins 0.13.13), project-owned lock, src packaging and uv_build.
 Centralize Python/tool metadata in pyproject.toml. Application settings will be project-owned JSON;
 **no environment-variable-based application configuration**. This explicit product
 rule overrides inherited suggestions for environment overrides. Native host config
@@ -111,7 +111,7 @@ initialization evidence current. Do not manufacture CI receipt-only commit chain
 
 PRDs guide major releases; selected work and requirements drive minor releases;
 fixes drive patch releases. Follow the canonical starter policy at
-https://github.com/tvproductions/gzlite/blob/417808a4f89d9b89f8610160b7a50780187bb126/docs/versioning.md#plan-releases-from-their-governing-work
+https://github.com/tvproductions/gzlite/blob/300fdf596d9109bc78a12272b458358e31162a9f/docs/versioning.md#plan-releases-from-their-governing-work
 and this project binding. Every major, including 1.0.0, requires a newly written
 PRD defining that major's outcomes, requirements and acceptance criteria.
 

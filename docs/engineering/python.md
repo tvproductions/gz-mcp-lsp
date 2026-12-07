@@ -53,7 +53,7 @@ Refresh during authorized setup/maintenance rather than resolving “latest” o
 every invocation. A check-only request reports a stale pin without upgrading it.
 
 For the uv executable, the project [minimum-only policy](../baseline-policy.md#uv-executable-compatibility)
-supersedes exact matching: accept >=0.13.6 while CI tests 0.13.7. Supported local
+supersedes exact matching: accept >=0.13.6 while CI tests 0.13.13. Supported local
 and hosted versions need not match CI. Record the selected executable/version,
 keep nested hooks consistent and verify behavior. Exact Python and package/backend
 locks remain required; compatibility does not establish freshness.

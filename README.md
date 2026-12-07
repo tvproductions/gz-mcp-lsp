@@ -3,7 +3,7 @@
 An independent Python counterpart to Isaac Phi’s mcp-language-server, focused on
 reliable ty-backed semantic navigation for Codex through MCP.
 
-**Status: plan approved on 2026-11-01; implementation complete through T11; T12 measured with cognitive qualification unresolved.
+**Status: plan approved on 2026-11-01; implementation complete through T11; the T12 cognitive check passes at ceiling 15.
 All nine tools have installed MCP/ty evidence and actual Codex invocation/approval checks;
 the full milestone remains unaccepted.**
 
@@ -29,7 +29,9 @@ engineering evidence, then a deliberate stop.
 Continue from the [project handoff](docs/handoff.md). The current discussion is
 pre-1.0 release readiness for PyPI, GitHub releases, GitHub Pages and Read the Docs,
 with a proposed version of at least 0.2.0; package metadata remains 0.1.0.
-Cognitive qualification stays an open gap and strict G5 is incomplete. T13 is not run.
+The qualified cognitive check passes across `src`, `tests` and `tools`. Final
+engineering acceptance reconciliation and T13 remain open.
+See the [cognitive measurement receipt](docs/evidence/2026-12-06-cognitive-baseline.md).
 See the [releasability assessment](docs/evidence/2026-11-14-releasability-assessment.md) and
 [T11 acceptance evidence](docs/evidence/2026-11-01-codex-acceptance.md) for verification limits.
 

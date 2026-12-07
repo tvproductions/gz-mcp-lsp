@@ -41,41 +41,47 @@ def preview(config: Config, workspace: Workspace):
     )
 
 
+class CrashingTransactions(Transactions):
+    """Inject a selected crash at the actual journal, replace or receipt seam."""
+
+    def __init__(self, config: Config, workspace: Workspace, point: str) -> None:
+        super().__init__(config, workspace)
+        self._point = point
+
+    def _write_journal(self, descriptor, record):
+        if self._point == "journal_before" and record["phase"] == "prepared":
+            os._exit(73)
+        super()._write_journal(descriptor, record)
+        if self._point == record["phase"]:
+            os._exit(73)
+        for index, file in enumerate(record["files"]):
+            if self._point == f"{file['status']}:{index}":
+                os._exit(73)
+
+    def _replace(self, source, name, target):
+        if (
+            self._point in {"rolling_back", "restore_intent:0", "restored:0", "rolled_back"}
+            and name == "0001.after"
+        ):
+            raise OSError("Test-only second replacement failure")
+        super()._replace(source, name, target)
+        if self._point == f"replace:{target.index}" and name.endswith(".after"):
+            os._exit(73)
+
+    def _write_receipt(self, descriptor, receipt):
+        super()._write_receipt(descriptor, receipt)
+        if self._point == "receipt":
+            os._exit(73)
+
+
 def main():
     base = Path(sys.argv[1]).resolve()
     point = sys.argv[2]
-
-    class CrashingTransactions(Transactions):
-        def _write_journal(self, descriptor, record):
-            if point == "journal_before" and record["phase"] == "prepared":
-                os._exit(73)
-            super()._write_journal(descriptor, record)
-            if point == record["phase"]:
-                os._exit(73)
-            for index, file in enumerate(record["files"]):
-                if point == f"{file['status']}:{index}":
-                    os._exit(73)
-
-        def _replace(self, source, name, target):
-            if (
-                point in {"rolling_back", "restore_intent:0", "restored:0", "rolled_back"}
-                and name == "0001.after"
-            ):
-                raise OSError("Test-only second replacement failure")
-            super()._replace(source, name, target)
-            if point == f"replace:{target.index}" and name.endswith(".after"):
-                os._exit(73)
-
-        def _write_receipt(self, descriptor, receipt):
-            super()._write_receipt(descriptor, receipt)
-            if point == "receipt":
-                os._exit(73)
-
     config = configuration(base)
     workspace = Workspace(config)
     plan = preview(config, workspace)
     (base / "plan-id").write_text(plan.plan_id, encoding="ascii")
-    CrashingTransactions(config, workspace).apply(plan)
+    CrashingTransactions(config, workspace, point).apply(plan)
     raise SystemExit("Expected crash boundary was not reached")
 
 

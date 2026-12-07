@@ -1,5 +1,20 @@
 # Cognitive engine consumer boundary
 
+## Current project use
+
+The project pins `gz-mindload==0.1.1` in the on-demand `hygiene` group. The
+published engine passed all 42 independent fixtures. See the
+[measurement receipt](../evidence/2026-12-06-cognitive-baseline.md) for the release,
+source hash, remediation and passing corpus results. Run these commands
+separately from the routine hooks and CI:
+
+```bash
+uv run --locked --group hygiene python -m tools.engineering.cognitive_qualification --engine gz_mindload:score_cognitive --output qualification.json
+uv run --locked --group hygiene python -m tools.engineering.cognitive_check --engine gz_mindload:score_cognitive --root . --paths src tests tools --output corpus.json
+```
+
+## Historical consumer preparation
+
 Status: consumer preparation shipped in 0.7.1. The maintainer confirmed on
 October 26 that the shared engine is coming from gzkit, without a promised date,
 and explicitly directed release without waiting. This starter contains

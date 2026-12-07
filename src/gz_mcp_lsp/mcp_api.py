@@ -92,22 +92,23 @@ def _mutation_arguments(name: str, value: object) -> bool:
         or not isinstance(value["edits"], list)
     ):
         return False
-    for edit in value["edits"]:
-        if (
-            not isinstance(edit, dict)
-            or set(edit) != {"range", "new_text"}
-            or not isinstance(edit["new_text"], str)
-        ):
-            return False
-        span = edit["range"]
-        if not isinstance(span, dict) or set(span) != {"start", "end"}:
-            return False
-        if not all(
-            _position_arguments("hover", {"uri": value["uri"], "position": span[key]})
-            for key in ("start", "end")
-        ):
-            return False
-    return True
+    return all(_edit_arguments(value["uri"], edit) for edit in value["edits"])
+
+
+def _edit_arguments(uri: str, edit: object) -> bool:
+    if (
+        not isinstance(edit, dict)
+        or set(edit) != {"range", "new_text"}
+        or not isinstance(edit["new_text"], str)
+    ):
+        return False
+    span = edit["range"]
+    if not isinstance(span, dict) or set(span) != {"start", "end"}:
+        return False
+    return all(
+        _position_arguments("hover", {"uri": uri, "position": span[key]})
+        for key in ("start", "end")
+    )
 
 
 def _symbol_arguments(name: str, arguments: object) -> bool:

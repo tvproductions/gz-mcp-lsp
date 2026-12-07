@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Pin the qualified gz-mindload scorer in the on-demand hygiene group. Refactor
+  declaration extraction, protocol validation, mutation planning and recovery,
+  workspace traversal, test peers and archive checks to meet ceiling 15.
+
 - Update ty to 1.2.0, uv and uv_build to 0.13.13, setup-uv to v10.4.2,
   and nine transitive dependencies. Freshen to GZ Lite v0.19.0 and load
   `gzl-update` from its project-pinned marketplace plugin.

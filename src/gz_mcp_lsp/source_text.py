@@ -11,6 +11,8 @@ from typing import cast
 from gz_mcp_lsp.models import AdapterError, Json, Position, Range, Snapshot
 from gz_mcp_lsp.workspace import Workspace
 
+_Definition = ast.FunctionDef | ast.AsyncFunctionDef | ast.ClassDef
+
 
 def position_json(value: Position) -> dict[str, Json]:
     """Serialize a validated coordinate without changing its meaning."""
@@ -80,9 +82,7 @@ def _ast_range(snapshot: Snapshot, node: ast.stmt | ast.Name) -> Range:
     )
 
 
-def _name_range(
-    snapshot: Snapshot, node: ast.FunctionDef | ast.AsyncFunctionDef | ast.ClassDef
-) -> Range:
+def _name_range(snapshot: Snapshot, node: _Definition) -> Range:
     text = snapshot.data.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
     after_keyword = False
     for token in tokenize.generate_tokens(io.StringIO(text).readline):
@@ -101,31 +101,42 @@ def _name_range(
     raise AdapterError("PROTOCOL_ERROR", "Unable to locate declaration identifier")
 
 
+def _covers_line(node: ast.stmt, line: int) -> bool:
+    start = node.lineno
+    if isinstance(node, _Definition) and node.decorator_list:
+        start = node.decorator_list[0].lineno
+    return node.end_lineno is not None and start <= line <= node.end_lineno
+
+
+def _definition_candidate(snapshot: Snapshot, node: _Definition) -> tuple[Range, Range]:
+    full = _ast_range(snapshot, node)
+    if node.decorator_list:
+        start = _ast_position(snapshot, node.decorator_list[0].lineno, node.col_offset)
+        full = Range(start, full.end)
+    return full, _name_range(snapshot, node)
+
+
+def _assignment_candidates(
+    snapshot: Snapshot, node: ast.Assign | ast.AnnAssign
+) -> Iterator[tuple[Range, Range]]:
+    targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+    for target in targets:
+        for name in ast.walk(target):
+            if isinstance(name, ast.Name):
+                yield _ast_range(snapshot, node), _ast_range(snapshot, name)
+
+
 def _ast_candidates(
     snapshot: Snapshot, tree: ast.AST, selection: Range
 ) -> Iterator[tuple[Range, Range]]:
+    line = selection.start.line + 1
     for node in ast.walk(tree):
-        if isinstance(node, ast.stmt):
-            first = node.lineno
-            if (
-                isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef | ast.ClassDef)
-                and node.decorator_list
-            ):
-                first = node.decorator_list[0].lineno
-            if node.end_lineno is None or not first <= selection.start.line + 1 <= node.end_lineno:
-                continue
-        if isinstance(node, ast.FunctionDef | ast.AsyncFunctionDef | ast.ClassDef):
-            full = _ast_range(snapshot, node)
-            if node.decorator_list:
-                first = node.decorator_list[0]
-                full = Range(_ast_position(snapshot, first.lineno, node.col_offset), full.end)
-            yield full, _name_range(snapshot, node)
+        if not isinstance(node, ast.stmt) or not _covers_line(node, line):
+            continue
+        if isinstance(node, _Definition):
+            yield _definition_candidate(snapshot, node)
         elif isinstance(node, ast.Assign | ast.AnnAssign):
-            targets = node.targets if isinstance(node, ast.Assign) else [node.target]
-            for target in targets:
-                for name in ast.walk(target):
-                    if isinstance(name, ast.Name):
-                        yield _ast_range(snapshot, node), _ast_range(snapshot, name)
+            yield from _assignment_candidates(snapshot, node)
 
 
 def _symbol_candidates(symbols: Json, uri: str) -> Iterator[tuple[Range, Range]]:

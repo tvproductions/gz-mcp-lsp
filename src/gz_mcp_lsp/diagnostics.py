@@ -114,22 +114,10 @@ class Diagnostics:
             if snapshot is not None
             else None
         )
-        prior = self._cache.get(key) if key is not None else None
         kind = report.get("kind")
         if kind == "unchanged":
-            if (
-                snapshot is None
-                or result_id is None
-                or prior is None
-                or not self._matches(prior, context, snapshot)
-                or prior.result_id != result_id
-            ):
-                raise AdapterError(
-                    "PROTOCOL_ERROR", "Unchanged diagnostics have no matching saved identity"
-                )
-            items = copy.deepcopy(prior.items)
-            for item in items:
-                cast("dict[str, Json]", item)["uri"] = uri
+            prior = self._cache.get(key) if key is not None else None
+            items = self._unchanged_items(prior, uri, snapshot, context, result_id)
         elif kind == "full":
             raw = report.get("items")
             if not isinstance(raw, list):
@@ -144,43 +132,68 @@ class Diagnostics:
             )
         return items, result_id
 
+    def _unchanged_items(
+        self,
+        prior: _Cached | None,
+        uri: str,
+        snapshot: Snapshot | None,
+        context: GenerationContext,
+        result_id: str | None,
+    ) -> list[Json]:
+        if (
+            snapshot is None
+            or result_id is None
+            or prior is None
+            or not self._matches(prior, context, snapshot)
+            or prior.result_id != result_id
+        ):
+            raise AdapterError(
+                "PROTOCOL_ERROR", "Unchanged diagnostics have no matching saved identity"
+            )
+        items = copy.deepcopy(prior.items)
+        for item in items:
+            cast("dict[str, Json]", item)["uri"] = uri
+        return items
+
     async def _items(self, raw: list[Json], uri: str, snapshot: Snapshot | None) -> list[Json]:
         items: list[Json] = []
         used = 0
         for diagnostic in raw:
-            if not isinstance(diagnostic, dict) or not isinstance(diagnostic.get("message"), str):
-                raise AdapterError("PROTOCOL_ERROR", "Diagnostic requires a message")
-            extent = parse_range(diagnostic.get("range"))
-            if snapshot is not None:
-                try:
-                    self.documents.workspace.offset(snapshot, extent.start)
-                    self.documents.workspace.offset(snapshot, extent.end)
-                except AdapterError as error:
-                    raise AdapterError(
-                        "PROTOCOL_ERROR", "Diagnostic range exceeds saved source"
-                    ) from error
-            item: dict[str, Json] = {
-                "uri": uri,
-                "range": range_json(extent),
-                "message": diagnostic["message"],
-            }
-            self._fields(diagnostic, item)
-            if "relatedInformation" in diagnostic:
-                related = diagnostic["relatedInformation"]
-                if not isinstance(related, list):
-                    raise AdapterError("PROTOCOL_ERROR", "Invalid related diagnostic information")
-                information: list[Json] = []
-                for value in related:
-                    information.append(await self._information(value))
-                item["related_information"] = sorted(
-                    information,
-                    key=lambda value: json.dumps(value, sort_keys=True, ensure_ascii=False),
-                )
+            item = await self._item(diagnostic, uri, snapshot)
             used += encoded_size(item)
             if used > self.documents.workspace.config.limits.result_bytes:
                 raise AdapterError("RESULT_LIMIT", "Diagnostic list exceeds its byte budget")
             items.append(item)
         return sorted(items, key=lambda value: _diagnostic_key(cast("dict[str, Json]", value)))
+
+    async def _item(self, diagnostic: Json, uri: str, snapshot: Snapshot | None) -> dict[str, Json]:
+        if not isinstance(diagnostic, dict) or not isinstance(diagnostic.get("message"), str):
+            raise AdapterError("PROTOCOL_ERROR", "Diagnostic requires a message")
+        extent = parse_range(diagnostic.get("range"))
+        if snapshot is not None:
+            try:
+                self.documents.workspace.offset(snapshot, extent.start)
+                self.documents.workspace.offset(snapshot, extent.end)
+            except AdapterError as error:
+                raise AdapterError(
+                    "PROTOCOL_ERROR", "Diagnostic range exceeds saved source"
+                ) from error
+        item: dict[str, Json] = {
+            "uri": uri,
+            "range": range_json(extent),
+            "message": diagnostic["message"],
+        }
+        self._fields(diagnostic, item)
+        if "relatedInformation" in diagnostic:
+            related = diagnostic["relatedInformation"]
+            if not isinstance(related, list):
+                raise AdapterError("PROTOCOL_ERROR", "Invalid related diagnostic information")
+            information = [await self._information(value) for value in related]
+            item["related_information"] = sorted(
+                information,
+                key=lambda value: json.dumps(value, sort_keys=True, ensure_ascii=False),
+            )
+        return item
 
     @staticmethod
     def _fields(raw: dict[str, Json], item: dict[str, Json]) -> None:
@@ -204,10 +217,7 @@ class Diagnostics:
                 raise AdapterError("PROTOCOL_ERROR", "Invalid diagnostic tags")
             item["tags"] = tags
         if "codeDescription" in raw:
-            description = raw["codeDescription"]
-            if not isinstance(description, dict) or not isinstance(description.get("href"), str):
-                raise AdapterError("PROTOCOL_ERROR", "Invalid diagnostic code description")
-            item["code_description"] = {"href": description["href"]}
+            item["code_description"] = _code_description(raw["codeDescription"])
         # Opaque code-action data is not requested or exposed; code actions are out of scope.
 
     async def _information(self, raw: Json) -> Json:
@@ -297,6 +307,12 @@ class Diagnostics:
                 raise AdapterError("RESULT_LIMIT", "Related diagnostics exceed their byte budget")
             related.append(value)
         return related
+
+
+def _code_description(raw: Json) -> dict[str, Json]:
+    if not isinstance(raw, dict) or not isinstance(raw.get("href"), str):
+        raise AdapterError("PROTOCOL_ERROR", "Invalid diagnostic code description")
+    return {"href": raw["href"]}
 
 
 def _diagnostic_key(item: dict[str, Json]) -> tuple:

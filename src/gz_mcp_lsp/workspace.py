@@ -29,6 +29,22 @@ _DENIED_COMPONENTS = {
 }
 
 
+def _decode_local_path(uri: str) -> Path:
+    parsed = urlsplit(uri)
+    if parsed.scheme != "file" or parsed.netloc or re.search(r"%(?![0-9a-fA-F]{2})", uri):
+        raise AdapterError("INVALID_INPUT", "Malformed or nonlocal file URI")
+    decoded = unquote_to_bytes(parsed.path).decode("utf-8")
+    if "\0" in decoded or "\\" in decoded or decoded.startswith("//"):
+        raise AdapterError("INVALID_INPUT", "Malformed local URI path")
+    if any(part in {".", ".."} for part in decoded.split("/")):
+        raise AdapterError("OUTSIDE_WORKSPACE", "Traversal is not permitted")
+    if os.name == "nt":
+        if not re.match(r"^/[a-zA-Z]:/", decoded):
+            raise AdapterError("INVALID_INPUT", "Windows URI requires an absolute drive path")
+        decoded = decoded[1:]
+    return Path(decoded)
+
+
 class Workspace:
     """Read one configured source scope without executing workspace code."""
 
@@ -58,21 +74,7 @@ class Workspace:
                 "INVALID_INPUT", "Expected a local file URI without query or fragment"
             )
         try:
-            parsed = urlsplit(uri)
-            if parsed.scheme != "file" or parsed.netloc or re.search(r"%(?![0-9a-fA-F]{2})", uri):
-                raise AdapterError("INVALID_INPUT", "Malformed or nonlocal file URI")
-            decoded = unquote_to_bytes(parsed.path).decode("utf-8")
-            if "\0" in decoded or "\\" in decoded or decoded.startswith("//"):
-                raise AdapterError("INVALID_INPUT", "Malformed local URI path")
-            if any(part in {".", ".."} for part in decoded.split("/")):
-                raise AdapterError("OUTSIDE_WORKSPACE", "Traversal is not permitted")
-            if os.name == "nt":
-                if not re.match(r"^/[a-zA-Z]:/", decoded):
-                    raise AdapterError(
-                        "INVALID_INPUT", "Windows URI requires an absolute drive path"
-                    )
-                decoded = decoded[1:]
-            path = Path(decoded)
+            path = _decode_local_path(uri)
             if not path.is_absolute() or not path.is_relative_to(self.root):
                 raise AdapterError("OUTSIDE_WORKSPACE", "Source is outside the workspace")
             relative = path.relative_to(self.root)
@@ -165,19 +167,26 @@ class Workspace:
             self._checked_stat(directory)
             with os.scandir(directory) as entries:
                 for entry in entries:
-                    if time.monotonic() > deadline:
-                        raise AdapterError("TIMEOUT", "Workspace scan exceeded its budget")
-                    path = Path(entry.path)
-                    relative = path.relative_to(self.root)
-                    if self._excluded(relative):
+                    candidate = self._scan_entry(entry, deadline)
+                    if candidate is None:
                         continue
-                    info = self._checked_stat(path)
+                    path, info = candidate
                     if stat.S_ISDIR(info.st_mode):
                         pending.append(path)
                         if len(pending) > self.config.limits.workspace_files:
                             raise AdapterError("LIMIT_EXCEEDED", "Too many source directories")
                     elif self.tracked(path):
                         yield path
+
+    def _scan_entry(
+        self, entry: os.DirEntry[str], deadline: float
+    ) -> tuple[Path, os.stat_result] | None:
+        if time.monotonic() > deadline:
+            raise AdapterError("TIMEOUT", "Workspace scan exceeded its budget")
+        path = Path(entry.path)
+        if self._excluded(path.relative_to(self.root)):
+            return None
+        return path, self._checked_stat(path)
 
     def manifest(self) -> str:
         """Hash content and identity, including unopened files and project configuration."""
@@ -199,13 +208,7 @@ class Workspace:
             ) from error
         return hashlib.sha256(repr(sorted(records)).encode("utf-8")).hexdigest()
 
-    def semantic_manifest(self) -> str:
-        """Reject ty scope we cannot reconcile before claiming semantic freshness."""
-
-        if self.config.exclusions:
-            raise AdapterError(
-                "UNSUPPORTED", "Custom source exclusions are not reconciled with ty indexing"
-            )
+    def _reject_external_ty_config(self) -> None:
         # These locate ty's native configuration, never product settings overrides.
         if os.name == "nt":
             native_base = Path(os.environ.get("APPDATA", str(Path.home() / "AppData/Roaming")))
@@ -218,6 +221,15 @@ class Workspace:
             raise AdapterError(
                 "UNSUPPORTED", "Inherited or user ty configuration is outside the tracked scope"
             )
+
+    def semantic_manifest(self) -> str:
+        """Reject ty scope we cannot reconcile before claiming semantic freshness."""
+
+        if self.config.exclusions:
+            raise AdapterError(
+                "UNSUPPORTED", "Custom source exclusions are not reconciled with ty indexing"
+            )
+        self._reject_external_ty_config()
         total = 0
         count = 0
         for path in self._eligible():

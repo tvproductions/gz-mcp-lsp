@@ -29,8 +29,7 @@ def run(*command: str, cwd: Path) -> subprocess.CompletedProcess[str]:
     )
 
 
-def verify_archives(wheel: Path, sdist: Path, version: str) -> None:
-    """Reject wrong product identity, unintended dependencies and development leakage."""
+def _verify_wheel(wheel: Path, version: str) -> None:
     with zipfile.ZipFile(wheel) as archive:
         names = archive.namelist()
         if "gz_mcp_lsp/py.typed" not in names:
@@ -59,6 +58,11 @@ def verify_archives(wheel: Path, sdist: Path, version: str) -> None:
         normalized = [re.sub(r"\s+", "", item).lower() for item in requirements]
         if len(normalized) != 1 or normalized[0] not in {"mcp==2.3.0", "mcp(==2.3.0)"}:
             raise ValueError("Unexpected runtime dependencies; require exactly mcp==2.3.0")
+
+
+def verify_archives(wheel: Path, sdist: Path, version: str) -> None:
+    """Reject wrong product identity, unintended dependencies and development leakage."""
+    _verify_wheel(wheel, version)
     with tarfile.open(sdist) as archive:
         names = archive.getnames()
         for notice in ("LICENSE", "NOTICE"):

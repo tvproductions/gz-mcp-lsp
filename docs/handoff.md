@@ -1,26 +1,33 @@
-# Project handoff — 2026-11-14
+# Project handoff — December 6, 2026 (America/Chicago)
 
-## Resume point: pre-1.0 release readiness; cognitive gap stays open
+## Resume point: pre-1.0 release readiness and final engineering evidence
 
-Observed **2026-11-14 22:24 UTC**, clean primary checkout **main**, from
-`a0a0e5184558031fe6911b0e3e8d42ef326616f9`, aligned with origin/main before
-this handoff. The user requested evaluation of making the working server
-consumable through **PyPI, GitHub releases, GitHub Pages and Read the Docs**,
-then requested this handoff and Git sync. The final synchronization response
-records this save point's commit, gate, hosted CI and alignment; do not create
-a CI-receipt-only follow-up commit.
+Observed **2026-12-07 00:25 UTC** on the primary checkout, branch **main**.
+The starting commit `7f90fded0325b39976dd72e5823395879d78f1b7` matched
+`origin/main` and passed [three-platform CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/47720581602).
+The pending worktree contained the locked cognitive tool, behavior-preserving
+refactors, and related evidence and guidance. The user requested this handoff
+and Git sync after the cognitive check passed. The final sync response records
+the new commit, hosted CI and alignment.
+
+**Latest result:** the published, locked `gz-mindload` 0.1.1 passed 42 independent
+fixtures. After remediation, all 624 functions in `src`, `tests` and `tools`
+meet ceiling 15, with zero discovery errors. The local four-hook gate, sdist and
+wheel verification, 29 engineering utility tests, C901, Lizard, and four import
+contracts passed. [Cognitive verification receipt](evidence/2026-12-06-cognitive-baseline.md)
 
 **First action:** read the [releasability assessment](evidence/2026-11-14-releasability-assessment.md)
-and resume Superpowers brainstorming at the unresolved docs-hosting choice.
+and resume Superpowers brainstorming at the unresolved docs-hosting choice for
+the PyPI, GitHub releases, GitHub Pages and Read the Docs delivery work.
 The agent recommended Pages for discovery/quickstart and RTD as the canonical
 versioned manual; a full manual on both is the alternative. **The user has not
 selected either.** Expected next result: a bounded design and actionable readiness
 backlog, separating user decisions from recommendations. This is a design
 continuation, not approval to implement/publish or create external projects.
 
-The user explicitly said this is **not 1.0**, the version should advance to
-**at least 0.2.0**, and cognitive qualification should stay open. Package/lock
-metadata remains **0.1.0**; no bump was applied in this documentation save point.
+The user set a pre-1.0 target of **at least 0.2.0** for the consumability scope.
+GitHub has no product releases or tags, and PyPI had no published product at the
+last check. Package, runtime and lock metadata remain **0.1.0** for development.
 Version completed backlog items appropriately; do not freeze every future item
 in one unpublished bundle. The starter is already handling the shared versioning
 correction separately. The [December 1 maintenance receipt](evidence/2026-12-01-dependency-update.md)
@@ -29,14 +36,14 @@ The [December 6 maintenance receipt](evidence/2026-12-06-dependency-update.md)
 records the GZ Lite 0.19.0 freshen, current toolchain and outstanding verifier gaps.
 Keep Backplane disabled and preserve native manager caches.
 
-**T0–T11 implemented; T12 engineering/native evidence recorded; strict G5/E3/E4
-incomplete because qualified cognitive is UNKNOWN; T13 NOT RUN.** The user now
-directs independent consumability work with that gap retained. This supersedes
-the earlier handoff's stop-all-continuation instruction at the unavailable engine.
-Do not poll the unchanged cognitive issue as the first action, substitute
-complexipy, weaken ceiling 15, mark G5 PASS or claim strict acceptance. T13 is
-the final capability/evidence report, not a runtime feature or release permission.
-No tag or public publication is authorized.
+**T0–T11 implemented; T12 cognitive check passed; T13 NOT RUN.** Reconcile the
+remaining engineering and capability evidence against the final candidate for
+strict acceptance. In particular, the previous model-driven Codex evidence used
+ty 0.0.104. Repeat the installed Codex checks with ty 1.2.0 and current candidate
+bytes when completing acceptance. The optional starter verifier still rejects
+the isolated semantic test fixture, and the stricter upstream ty profile trial
+reported 128 diagnostics. The current project gate remains in force. No tag
+or public publication of gz-mcp-lsp is authorized.
 
 ## Findings and proposed work
 
@@ -61,7 +68,7 @@ references, service observations and recommendations. Carry forward:
 
 ## Existing evidence and boundaries
 
-- [Current native receipt](evidence/2026-11-14-native-acceptance.md) and JSON:
+- [November 14 native receipt](evidence/2026-11-14-native-acceptance.md) and JSON:
   Codex 0.169.0/default gpt-6.1-sol with ty 0.0.104; fresh runtime-only installation
   outside checkout; seven model reads, disabled denials, five mutation calls with
   programmatic approval/denial, exact bytes/fresh semantics and four failure/EOF
@@ -77,11 +84,11 @@ references, service observations and recommendations. Carry forward:
   [November 11 engineering acceptance](evidence/2026-11-11-engineering-acceptance.md)
   preserve deeper measurements, findings, coverage, bounded mutation and acceptance
   traceability. Reuse unchanged-input evidence; do not reissue dated freshness.
-- [Shared cognitive issue](https://github.com/tvproductions/gz-skills-first-starter/issues/1)
-  was last checked OPEN/unscheduled November 14 with no versioned candidate in
-  its integration workflow. Owner: starter maintainer/upstream engine delivery.
-  The [consumer contract](engineering/cognitive-integration.md) requires 42
-  independent fixtures and actual corpus ceiling 15 when available.
+- [gz-mindload 0.1.1](https://github.com/tvproductions/gz-mindload/releases/tag/v0.1.1)
+  is the independently qualified engine. The [consumer contract](engineering/cognitive-integration.md)
+  gives the on-demand qualification and corpus commands. The
+  [shared starter issue](https://github.com/tvproductions/gzlite/issues/1) tracks
+  upstream adoption independently of this product's passing corpus.
 
 The runtime [specification](superpowers/specs/2026-10-28-semantic-navigation-design.md),
 [plan](superpowers/plans/2026-10-28-reference-parity.md),

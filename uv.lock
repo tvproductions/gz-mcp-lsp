@@ -678,6 +678,7 @@ hygiene = [
     { name = "cosmic-ray" },
     { name = "coverage" },
     { name = "deptry" },
+    { name = "gz-mindload" },
     { name = "import-linter" },
     { name = "interrogate" },
     { name = "lizard" },
@@ -701,11 +702,24 @@ hygiene = [
     { name = "cosmic-ray", specifier = "==8.9.0" },
     { name = "coverage", specifier = "==7.18.0" },
     { name = "deptry", specifier = "==0.25.1" },
+    { name = "gz-mindload", specifier = "==0.1.1" },
     { name = "import-linter", specifier = "==2.17" },
     { name = "interrogate", specifier = "==1.7.0" },
     { name = "lizard", specifier = "==1.26.1" },
     { name = "pip-audit", specifier = "==2.10.1" },
     { name = "vulture", specifier = "==2.16" },
+]
+
+[[package]]
+name = "gz-mindload"
+version = "0.1.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "pydantic" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/d8/ac/4c5a709eb6143db407645650d5c1047aa2229dab6e2091cf6031e83073f6/gz_mindload-0.1.1.tar.gz", hash = "sha256:5d3717721fae6a6f8196ad820abc04b86de08bd103c11fca3a701a1d3e87e6d7", size = 6578, upload-time = "2026-12-07T00:03:34.789Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/c7/ee/2090da64dbdeb9ff771543eb9a6f9d91afd43dcc0bb8044ac586e1329db0/gz_mindload-0.1.1-py3-none-any.whl", hash = "sha256:76bda614ed262341cd47b36d7d946c02fac328fee4b0eb5cb53e599400f66123", size = 7069, upload-time = "2026-12-07T00:03:33.804Z" },
 ]
 
 [[package]]

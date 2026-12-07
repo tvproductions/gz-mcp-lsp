@@ -19,7 +19,8 @@ Read `docs/superpowers/specs/2026-10-28-semantic-navigation-design.md`,
 artifacts; see `docs/evidence/2026-11-01-execution.md` for approval, progress and
 remaining acceptance gaps. Resume through docs/handoff.md, one bounded stage
 per session; T11 is implemented; T12 measurements and current native evidence are recorded,
-but strict G5 remains incomplete pending shared cognitive qualification. T13 is not run.
+and the locked `gz-mindload` 0.1.1 scorer passed qualification and the full corpus
+at ceiling 15. Final engineering acceptance reconciliation and T13 remain open.
 On November 14 the user directed pre-1.0 consumability discussion/design for PyPI,
 GitHub releases, GitHub Pages and Read the Docs, with a version of at least 0.2.0
 and cognitive qualification retained as an open gap. Resume that discussion from
@@ -62,8 +63,8 @@ decisions under the approved product specification.
 
 Preserve routine Ruff selection E4/E7/E9/F/I/UP/B/SIM/RUF and ceilings: C901 20,
 qualified cognitive 15, Lizard function/module/overall 20. C901 and deeper checks
-remain outside routine hooks/CI. Cognitive qualification is unresolved upstream;
-complexipy is an unqualified comparison tool, never passing cognitive authority.
+remain outside routine hooks/CI. Use locked `gz-mindload` for cognitive scoring;
+complexipy remains a comparison tool.
 Freshness, configuration, native discovery, Python acceptance and product
 capability acceptance are separate conclusions. Missing evidence stays UNKNOWN.
 Required missing/failed/stale results block strict adoption/release acceptance.

@@ -20,6 +20,8 @@ from gz_mcp_lsp.workspace import Workspace
 
 _DEFAULT_LIMITS = Limits()
 
+type _DocumentEdits = tuple[str, int | None, list[Json]]
+
 
 @dataclass(frozen=True, slots=True)
 class ChangeAnnotation:
@@ -177,10 +179,15 @@ def _annotations(value: Json, limits: Limits) -> tuple[ChangeAnnotation, ...]:
     return tuple(annotations)
 
 
-def _documents(edit: dict[str, Json]) -> list[tuple[str, int | None, list[Json]]]:
+def _documents(edit: dict[str, Json]) -> list[_DocumentEdits]:
     if "changes" in edit and "documentChanges" in edit:
         raise AdapterError("UNSUPPORTED", "Contradictory WorkspaceEdit forms")
-    documents = []
+    if "documentChanges" in edit:
+        changes = edit["documentChanges"]
+        if not isinstance(changes, list):
+            raise AdapterError("UNSUPPORTED", "Invalid documentChanges")
+        return [_versioned_document(change) for change in changes]
+    documents: list[_DocumentEdits] = []
     if "changes" in edit:
         changes = edit["changes"]
         if not isinstance(changes, dict):
@@ -189,26 +196,24 @@ def _documents(edit: dict[str, Json]) -> list[tuple[str, int | None, list[Json]]
             if not isinstance(edits, list):
                 raise AdapterError("UNSUPPORTED", "Invalid text edit list")
             documents.append((uri, None, edits))
-    elif "documentChanges" in edit:
-        changes = edit["documentChanges"]
-        if not isinstance(changes, list):
-            raise AdapterError("UNSUPPORTED", "Invalid documentChanges")
-        for change in changes:
-            if (
-                not isinstance(change, dict)
-                or set(change) != {"textDocument", "edits"}
-                or not isinstance(change["textDocument"], dict)
-                or not isinstance(change["edits"], list)
-            ):
-                raise AdapterError("UNSUPPORTED", "Filesystem resource operations are unsupported")
-            document = change["textDocument"]
-            if set(document) != {"uri", "version"} or not isinstance(document["uri"], str):
-                raise AdapterError("UNSUPPORTED", "Invalid versioned document identifier")
-            version = document["version"]
-            if version is not None and type(version) is not int:
-                raise AdapterError("UNSUPPORTED", "Document version must be an integer or null")
-            documents.append((document["uri"], version, change["edits"]))
     return documents
+
+
+def _versioned_document(change: Json) -> _DocumentEdits:
+    if (
+        not isinstance(change, dict)
+        or set(change) != {"textDocument", "edits"}
+        or not isinstance(change["textDocument"], dict)
+        or not isinstance(change["edits"], list)
+    ):
+        raise AdapterError("UNSUPPORTED", "Filesystem resource operations are unsupported")
+    document = change["textDocument"]
+    if set(document) != {"uri", "version"} or not isinstance(document["uri"], str):
+        raise AdapterError("UNSUPPORTED", "Invalid versioned document identifier")
+    version = document["version"]
+    if version is not None and type(version) is not int:
+        raise AdapterError("UNSUPPORTED", "Document version must be an integer or null")
+    return document["uri"], version, change["edits"]
 
 
 def _edits(raw: list[Json], annotations: set[str]) -> tuple[PlannedEdit, ...]:
@@ -275,6 +280,18 @@ def plan_workspace_edit(
     documents = _documents(edit)
     if len(documents) > limits.mutation_files:
         raise AdapterError("LIMIT_EXCEEDED", "Too many mutation targets")
+    annotation_ids = {annotation.annotation_id for annotation in annotations}
+    files = _plan_files(documents, snapshots, annotation_ids, limits)
+    plan = EditPlan("", generation, files, float(expiry), annotations)
+    return replace(plan, plan_id=plan_digest(plan))
+
+
+def _plan_files(
+    documents: list[_DocumentEdits],
+    snapshots: Mapping[str, Snapshot],
+    annotation_ids: set[str],
+    limits: Limits,
+) -> tuple[PlannedFile, ...]:
     files = []
     seen_uris: set[str] = set()
     seen_identities: set[tuple[int, int]] = set()
@@ -291,7 +308,7 @@ def plan_workspace_edit(
         _preimage(snapshot, version)
         seen_uris.add(key)
         seen_identities.add(physical)
-        edits = _edits(raw, {annotation.annotation_id for annotation in annotations})
+        edits = _edits(raw, annotation_ids)
         edit_count += len(edits)
         if edit_count > limits.mutation_edits:
             raise AdapterError("LIMIT_EXCEEDED", "Too many edits across mutation targets")
@@ -304,8 +321,7 @@ def plan_workspace_edit(
                 "LIMIT_EXCEEDED", "Before/after images exceed the staging byte budget"
             )
         files.append(PlannedFile(uri, snapshot, after, edits))
-    plan = EditPlan("", generation, tuple(files), float(expiry), annotations)
-    return replace(plan, plan_id=plan_digest(plan))
+    return tuple(files)
 
 
 def _preimage(snapshot: Snapshot, version: int | None) -> None:

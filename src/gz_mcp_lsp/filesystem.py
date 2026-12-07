@@ -69,6 +69,20 @@ def _validate_plan_binding(file: object, original: object) -> None:
         raise AdapterError("RECOVERY_REQUIRED", "Journal images are not bound to the plan")
 
 
+def _recovery_file_size(name: str, info: os.stat_result, *, at_root: bool) -> int:
+    if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or info.st_uid != posix.uid():
+        raise AdapterError("RECOVERY_REQUIRED", "Unsafe recovery entry")
+    allowed = (
+        name in {"lock", "blocked.json", ".blocked.json.tmp"}
+        if at_root
+        else name in {"journal.json", "receipt.json", ".journal.json.tmp", ".receipt.json.tmp"}
+        or bool(_IMAGE.fullmatch(name))
+    )
+    if not allowed:
+        raise AdapterError("RECOVERY_REQUIRED", "Unexpected recovery entry")
+    return info.st_size
+
+
 class Transactions:
     """One private state lock owns staging, commit/rollback and startup recovery."""
 
@@ -208,19 +222,8 @@ class Transactions:
                     total += self._usage(child, 1, deadline)
                 finally:
                     os.close(child)
-            elif stat.S_ISREG(info.st_mode) and info.st_nlink == 1 and info.st_uid == posix.uid():
-                allowed = (
-                    name in {"lock", "blocked.json", ".blocked.json.tmp"}
-                    if depth == 0
-                    else name
-                    in {"journal.json", "receipt.json", ".journal.json.tmp", ".receipt.json.tmp"}
-                    or bool(_IMAGE.fullmatch(name))
-                )
-                if not allowed:
-                    raise AdapterError("RECOVERY_REQUIRED", "Unexpected recovery entry")
-                total += info.st_size
             else:
-                raise AdapterError("RECOVERY_REQUIRED", "Unsafe recovery entry")
+                total += _recovery_file_size(name, info, at_root=depth == 0)
         return total
 
     def _reserve(self, state: int, additional: int) -> None:
@@ -458,12 +461,7 @@ class Transactions:
             self._replace(transaction, f"{target.index:04}.after", target)
             file["status"] = "replaced"
             self._write_journal(transaction, record)
-        for target, file in zip(targets, record["files"], strict=True):
-            expected = (
-                file["before_identity"] if file["status"] == "unchanged" else file["after_identity"]
-            )
-            if not self._matches(target, expected, file["after_hash"]):
-                raise AdapterError("CONFLICT", "Source postimage verification failed")
+        self._verify_postimages(targets, record["files"])
         record["phase"] = "committed"
         self._write_journal(transaction, record)
         result = self._result(
@@ -474,6 +472,14 @@ class Transactions:
         )
         self._write_receipt(transaction, result)
         return result
+
+    def _verify_postimages(self, targets: list[_Target], files: list[dict]) -> None:
+        for target, file in zip(targets, files, strict=True):
+            expected = (
+                file["before_identity"] if file["status"] == "unchanged" else file["after_identity"]
+            )
+            if not self._matches(target, expected, file["after_hash"]):
+                raise AdapterError("CONFLICT", "Source postimage verification failed")
 
     def _result(self, record: dict, status: str) -> dict:
         files = [
@@ -570,6 +576,20 @@ class Transactions:
         self._atomic_json(state, "blocked.json", result)
         return result
 
+    def _preflight_targets(self, state: int, plan: EditPlan, targets: list[_Target]) -> None:
+        for target, file in zip(targets, plan.files, strict=True):
+            data, info = self._current(target)
+            if (
+                FileIdentity.from_stat(info) != file.before.identity
+                or data != file.before.data
+                or posix.digest(data) != file.before.sha256
+            ):
+                raise AdapterError("CONFLICT", "Mutation preimage no longer matches")
+            if info.st_dev != os.fstat(state).st_dev:
+                raise AdapterError(
+                    "UNSUPPORTED", "Target and recovery state use different filesystems"
+                )
+
     def apply(self, plan: EditPlan) -> TransactionReceipt:
         with self._state() as state, ExitStack() as stack:
             if not _ID.fullmatch(plan.plan_id):
@@ -593,18 +613,7 @@ class Transactions:
             if len(plan.files) > self.config.limits.mutation_files:
                 raise AdapterError("LIMIT_EXCEEDED", "Too many mutation targets")
             targets = [self._target(i, file.uri, stack) for i, file in enumerate(plan.files)]
-            for target, file in zip(targets, plan.files, strict=True):
-                data, info = self._current(target)
-                if (
-                    FileIdentity.from_stat(info) != file.before.identity
-                    or data != file.before.data
-                    or posix.digest(data) != file.before.sha256
-                ):
-                    raise AdapterError("CONFLICT", "Mutation preimage no longer matches")
-                if info.st_dev != os.fstat(state).st_dev:
-                    raise AdapterError(
-                        "UNSUPPORTED", "Target and recovery state use different filesystems"
-                    )
+            self._preflight_targets(state, plan, targets)
             size = sum(len(file.before.data) + len(file.after) for file in plan.files)
             if size > self.config.limits.staged_bytes:
                 raise AdapterError("LIMIT_EXCEEDED", "Mutation images exceed staging authority")

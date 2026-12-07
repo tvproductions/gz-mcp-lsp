@@ -12,7 +12,7 @@ from dataclasses import asdict
 from typing import cast
 
 from gz_mcp_lsp.config import Config, write_platform_supported
-from gz_mcp_lsp.documents import Documents, _owned_io
+from gz_mcp_lsp.documents import Documents, GenerationContext, _owned_io
 from gz_mcp_lsp.edit_plan import EditPlan, _documents, plan_payload, plan_workspace_edit
 from gz_mcp_lsp.filesystem import Transactions
 from gz_mcp_lsp.models import AdapterError, Json, Position, Result, Snapshot, TextEdit
@@ -185,6 +185,23 @@ class Mutations:
             )
         return self._retain("edit_file", plan)
 
+    async def _prepare_rename(
+        self, context: GenerationContext, origin: Snapshot, params: dict[str, Json]
+    ) -> None:
+        prepared = await context.rpc.request(
+            "textDocument/prepareRename",
+            params,
+            timeout=self.config.request_timeout_seconds,
+        )
+        if prepared is None:
+            raise AdapterError("INVALID_INPUT", "The selected position cannot be renamed")
+        if not isinstance(prepared, dict):
+            raise AdapterError("PROTOCOL_ERROR", "Invalid prepareRename response")
+        if prepared.get("defaultBehavior") is not True:
+            selected = parse_range(prepared.get("range", prepared))
+            self.documents.workspace.offset(origin, selected.start)
+            self.documents.workspace.offset(origin, selected.end)
+
     async def preview_rename(self, uri: str, position: Position, new_name: str) -> Result:
         self._check()
         if (
@@ -208,19 +225,7 @@ class Mutations:
                 "position": asdict(position),
             }
             if isinstance(provider, dict) and provider.get("prepareProvider") is True:
-                prepared = await context.rpc.request(
-                    "textDocument/prepareRename",
-                    params,
-                    timeout=self.config.request_timeout_seconds,
-                )
-                if prepared is None:
-                    raise AdapterError("INVALID_INPUT", "The selected position cannot be renamed")
-                if not isinstance(prepared, dict):
-                    raise AdapterError("PROTOCOL_ERROR", "Invalid prepareRename response")
-                if prepared.get("defaultBehavior") is not True:
-                    selected = parse_range(prepared.get("range", prepared))
-                    self.documents.workspace.offset(origin, selected.start)
-                    self.documents.workspace.offset(origin, selected.end)
+                await self._prepare_rename(context, origin, params)
             edit = await context.rpc.request(
                 "textDocument/rename",
                 params | {"newName": new_name},

@@ -18,8 +18,10 @@ RTD roles and the docs generator remain undecided. No public publication is
 authorized. Version subsequent completed backlog items appropriately rather than
 holding all work at one unpublished target.
 
-Cognitive remains UNKNOWN with strict G5/E3/E4 incomplete; the user directs
-independent readiness work to proceed with that gap recorded. T13 has not run.
+`gz-mindload` 0.1.1 passed independent qualification. The remediation reduced the
+number of functions above the cognitive ceiling from 19 to zero. Final engineering
+acceptance reconciliation and T13 remain open, and readiness work continues.
+See the [cognitive measurement receipt](docs/evidence/2026-12-06-cognitive-baseline.md).
 No new runtime capability, hosted runtime or second server is selected. The
 starter's shared policy correction is being handled independently upstream.
 
@@ -48,8 +50,8 @@ the November 11 dependency/template reconciliation and November 13 dependency
 refresh maintain that same scope.
 T12 engineering measurements and changed-input native proof are recorded in the
 [November 11 receipt](docs/evidence/2026-11-11-engineering-acceptance.md). Required
-qualified cognitive closure still blocks G5; T13 final review/acceptance remains
-included unfinished work. Hosted infrastructure, another language server, generic
+qualified cognitive closure was still open at that checkpoint. T13 final review
+and acceptance remain included unfinished work. Hosted infrastructure, another language server, generic
 LSP expansion and Backplane activation are excluded from this release.
 
 This maintenance adds no product capability or public schema change and does

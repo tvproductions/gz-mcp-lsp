@@ -275,10 +275,7 @@ def _symbol(value: Json, *, uri: str | None) -> dict[str, Json]:
             item[key] = value[key]
     if uri is not None and "selectionRange" in value:
         full, selection = parse_range(value.get("range")), parse_range(value["selectionRange"])
-        if (
-            _range_key(selection)[:2] < _range_key(full)[:2]
-            or _range_key(selection)[2:] > _range_key(full)[2:]
-        ):
+        if not _contains_range(full, selection):
             raise AdapterError("PROTOCOL_ERROR", "Symbol selection is outside its full range")
         item.update(
             {
@@ -289,26 +286,25 @@ def _symbol(value: Json, *, uri: str | None) -> dict[str, Json]:
             }
         )
     else:
-        location = value.get("location")
-        if (
-            not isinstance(location, dict)
-            or not isinstance(location.get("uri"), str)
-            or not location["uri"]
-        ):
-            raise AdapterError("PROTOCOL_ERROR", "Symbol requires a location URI")
-        if uri is not None and "range" not in location:
-            raise AdapterError("PROTOCOL_ERROR", "Flat document symbol requires a range")
-        item.update(
-            {
-                "uri": location["uri"],
-                "range": range_json(parse_range(location["range"]))
-                if "range" in location
-                else None,
-                "selection_range": None,
-                "children": [],
-            }
-        )
+        item.update(_flat_symbol_location(value.get("location"), require_range=uri is not None))
     return item
+
+
+def _flat_symbol_location(location: Json, *, require_range: bool) -> dict[str, Json]:
+    if (
+        not isinstance(location, dict)
+        or not isinstance(location.get("uri"), str)
+        or not location["uri"]
+    ):
+        raise AdapterError("PROTOCOL_ERROR", "Symbol requires a location URI")
+    if require_range and "range" not in location:
+        raise AdapterError("PROTOCOL_ERROR", "Flat document symbol requires a range")
+    return {
+        "uri": location["uri"],
+        "range": range_json(parse_range(location["range"])) if "range" in location else None,
+        "selection_range": None,
+        "children": [],
+    }
 
 
 def _params(uri: str, position: Position) -> dict[str, Json]:
@@ -317,6 +313,12 @@ def _params(uri: str, position: Position) -> dict[str, Json]:
 
 def _range_key(extent: Range) -> tuple[int, int, int, int]:
     return (extent.start.line, extent.start.character, extent.end.line, extent.end.character)
+
+
+def _contains_range(full: Range, selection: Range) -> bool:
+    outer = _range_key(full)
+    inner = _range_key(selection)
+    return outer[:2] <= inner[:2] and inner[2:] <= outer[2:]
 
 
 def _locations(result: Json, *, links: bool) -> list[dict[str, Json]]:
@@ -328,32 +330,16 @@ def _locations(result: Json, *, links: bool) -> list[dict[str, Json]]:
         if not isinstance(value, dict):
             raise AdapterError("PROTOCOL_ERROR", "Invalid language-server location")
         if "targetUri" in value and links:
-            uri = value["targetUri"]
-            full = parse_range(value.get("targetRange"))
-            selection = parse_range(value.get("targetSelectionRange"))
-            if (
-                _range_key(selection)[:2] < _range_key(full)[:2]
-                or _range_key(selection)[2:] > _range_key(full)[2:]
-            ):
-                raise AdapterError("PROTOCOL_ERROR", "Target selection is outside its full range")
-            item: dict[str, Json] = {
-                "uri": uri,
-                "range": range_json(full),
-                "selection_range": range_json(selection),
-            }
-            if "originSelectionRange" in value:
-                item["origin_selection_range"] = range_json(
-                    parse_range(value["originSelectionRange"])
-                )
+            item = _linked_location(value)
         elif "uri" in value and "range" in value:
-            uri = value["uri"]
             item = {
-                "uri": uri,
+                "uri": value["uri"],
                 "range": range_json(parse_range(value["range"])),
                 "selection_range": None,
             }
         else:
             raise AdapterError("PROTOCOL_ERROR", "Invalid location variant")
+        uri = item["uri"]
         if not isinstance(uri, str) or not uri:
             raise AdapterError("PROTOCOL_ERROR", "Location requires a URI")
         locations.append(item)
@@ -365,6 +351,22 @@ def _locations(result: Json, *, links: bool) -> list[dict[str, Json]]:
             json.dumps(item, sort_keys=True, ensure_ascii=False),
         ),
     )
+
+
+def _linked_location(value: dict[str, Json]) -> dict[str, Json]:
+    uri = value["targetUri"]
+    full = parse_range(value.get("targetRange"))
+    selection = parse_range(value.get("targetSelectionRange"))
+    if not _contains_range(full, selection):
+        raise AdapterError("PROTOCOL_ERROR", "Target selection is outside its full range")
+    item: dict[str, Json] = {
+        "uri": uri,
+        "range": range_json(full),
+        "selection_range": range_json(selection),
+    }
+    if "originSelectionRange" in value:
+        item["origin_selection_range"] = range_json(parse_range(value["originSelectionRange"]))
+    return item
 
 
 def _marked(value: Json) -> bool:

@@ -25,12 +25,13 @@ See the [cognitive measurement receipt](docs/evidence/2026-12-06-cognitive-basel
 No new runtime capability, hosted runtime or second server is selected. The
 starter's shared policy correction is being handled independently upstream.
 
-The December 1 and December 6 dependency refreshes and GZ Lite updates maintain the existing
-nine-tool scope and public contracts. There are no published product tags or
-releases. Package, runtime and lock metadata still agree on the development
-version 0.1.0. The consumability requirements above govern the future target of
-at least 0.2.0, with strict G5, T13 and release preparation still open.
-See the [December 6 maintenance receipt](docs/evidence/2026-12-06-dependency-update.md).
+The December dependency refreshes and GZ Lite updates maintain the existing
+nine-tool scope and public contracts. On December 7, GitHub had no product tags
+or releases, and PyPI had no product record. Package, runtime and lock metadata
+still agree on development version 0.1.0. The consumability requirements above
+govern the future target of at least 0.2.0, with strict G5, T13 and release
+preparation still open.
+See the [December 7 maintenance receipt](docs/evidence/2026-12-07-dependency-update.md).
 
 ## Historical initial development scope: 0.1.0
 

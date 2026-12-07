@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Refresh the MCP SDK's transitive dependencies to HTTPX2 and HTTPCore2 2.18.1
+  and Uvicorn 0.56.0. Reconcile project-only duplicate plugin settings through
+  GZ Lite 0.19.0.
+
 - Pin the qualified gz-mindload scorer in the on-demand hygiene group. Refactor
   declaration extraction, protocol validation, mutation planning and recovery,
   workspace traversal, test peers and archive checks to meet ceiling 15.

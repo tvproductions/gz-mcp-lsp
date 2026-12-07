@@ -34,6 +34,9 @@ correction separately. The [December 1 maintenance receipt](evidence/2026-12-01-
 records the subsequent GZ Lite 0.15.0 migration, toolchain refresh and acceptance limits.
 The [December 6 maintenance receipt](evidence/2026-12-06-dependency-update.md)
 records the GZ Lite 0.19.0 freshen, current toolchain and outstanding verifier gaps.
+The [December 7 maintenance receipt](evidence/2026-12-07-dependency-update.md)
+records the three transitive upgrades and approved project-only Codex config
+repair at the same GZ Lite release.
 Keep Backplane disabled and preserve native manager caches.
 
 **T0–T11 implemented; T12 cognitive check passed; T13 NOT RUN.** Reconcile the

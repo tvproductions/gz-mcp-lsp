@@ -22,7 +22,7 @@ def unpack(data: bytes) -> dict[str, Json]:
     """Decode a captured outgoing packet for assertions."""
     header, body = data.split(b"\r\n\r\n", 1)
     assert int(header.split(b":", 1)[1]) == len(body)
-    return json.loads(body)
+    return cast("dict[str, Json]", json.loads(body))
 
 
 class RecordingWriter:
@@ -169,7 +169,10 @@ class TransportTests(unittest.IsolatedAsyncioTestCase):
         """Callbacks can answer server requests; unsolicited unknown methods are rejected."""
 
         async def configuration(params: Json) -> Json:
-            return [{} for _ in cast("dict[str, list[Json]]", params)["items"]]
+            assert isinstance(params, dict)
+            items = params["items"]
+            assert isinstance(items, list)
+            return [{} for _ in items]
 
         self.client.set_handler("workspace/configuration", configuration)
         self.reader.feed_data(
@@ -186,7 +189,9 @@ class TransportTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(response, {"jsonrpc": "2.0", "id": "config", "result": [{}, {}]})
         self.reader.feed_data(frame({"jsonrpc": "2.0", "id": "unknown", "method": "unsafe"}))
         response = unpack(await self.writer.sent.get())
-        self.assertEqual(cast("dict", response["error"])["code"], -32601)
+        error = response["error"]
+        assert isinstance(error, dict)
+        self.assertEqual(error["code"], -32601)
 
     async def test_error_reply_is_not_empty_success(self):
         """Unsupported/error responses remain errors rather than empty semantic results."""

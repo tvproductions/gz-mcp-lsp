@@ -3,7 +3,7 @@
 import json
 from collections.abc import AsyncGenerator, Awaitable
 from contextlib import asynccontextmanager
-from typing import Annotated, Literal
+from typing import Annotated, Literal, cast
 
 from mcp import types
 from mcp.server.context import CallNext, HandlerResult, ServerRequestContext
@@ -44,17 +44,16 @@ def _error(operation: str, error: AdapterError) -> types.CallToolResult:
     )
 
 
-def _position_arguments(operation: str, value: object) -> bool:
+def _position_arguments(operation: str, raw: object) -> bool:
     allowed = {"uri", "position"}
     if operation in {"definition", "references"}:
         allowed.add("context_lines")
     if operation == "references":
         allowed.add("include_declaration")
-    if (
-        not isinstance(value, dict)
-        or not {"uri", "position"} <= value.keys()
-        or not value.keys() <= allowed
-    ):
+    if not isinstance(raw, dict):
+        return False
+    value = cast("dict[object, object]", raw)
+    if not {"uri", "position"} <= value.keys() or not value.keys() <= allowed:
         return False
     position = value["position"]
     if not (
@@ -72,50 +71,54 @@ def _position_arguments(operation: str, value: object) -> bool:
     )
 
 
-def _mutation_arguments(name: str, value: object) -> bool:
-    if not isinstance(value, dict):
+def _mutation_arguments(name: str, raw: object) -> bool:
+    if not isinstance(raw, dict):
         return False
+    value = cast("dict[object, object]", raw)
     action = value.get("action")
     if action == "apply":
         return set(value) == {"action", "plan_id"} and isinstance(value["plan_id"], str)
-    if action != "preview" or not isinstance(value.get("uri"), str):
+    uri = value.get("uri")
+    if action != "preview" or not isinstance(uri, str):
         return False
     if name == "rename_symbol":
         return (
             set(value) == {"action", "uri", "position", "new_name"}
             and isinstance(value["new_name"], str)
-            and _position_arguments("hover", {"uri": value["uri"], "position": value["position"]})
+            and _position_arguments("hover", {"uri": uri, "position": value["position"]})
         )
+    edits = value.get("edits")
     if (
         set(value) != {"action", "uri", "edits", "expected_hash"}
         or not isinstance(value["expected_hash"], str)
-        or not isinstance(value["edits"], list)
+        or not isinstance(edits, list)
     ):
         return False
-    return all(_edit_arguments(value["uri"], edit) for edit in value["edits"])
+    return all(_edit_arguments(uri, edit) for edit in edits)
 
 
-def _edit_arguments(uri: str, edit: object) -> bool:
-    if (
-        not isinstance(edit, dict)
-        or set(edit) != {"range", "new_text"}
-        or not isinstance(edit["new_text"], str)
-    ):
+def _edit_arguments(uri: str, raw: object) -> bool:
+    if not isinstance(raw, dict):
+        return False
+    edit = cast("dict[object, object]", raw)
+    if set(edit) != {"range", "new_text"} or not isinstance(edit["new_text"], str):
         return False
     span = edit["range"]
     if not isinstance(span, dict) or set(span) != {"start", "end"}:
         return False
+    endpoints = cast("dict[object, object]", span)
     return all(
-        _position_arguments("hover", {"uri": uri, "position": span[key]})
+        _position_arguments("hover", {"uri": uri, "position": endpoints[key]})
         for key in ("start", "end")
     )
 
 
-def _symbol_arguments(name: str, arguments: object) -> bool:
+def _symbol_arguments(name: str, raw: object) -> bool:
     """Validate symbol requests before the SDK can coerce their raw values."""
 
-    if not isinstance(arguments, dict):
+    if not isinstance(raw, dict):
         return False
+    arguments = cast("dict[object, object]", raw)
     if name == "document_symbols":
         return set(arguments) == {"uri"} and isinstance(arguments["uri"], str)
     return (
@@ -126,16 +129,19 @@ def _symbol_arguments(name: str, arguments: object) -> bool:
     )
 
 
-def _diagnostic_arguments(arguments: object) -> bool:
+def _diagnostic_arguments(raw: object) -> bool:
     """Keep diagnostic URI and context values strict at the raw MCP boundary."""
 
+    if not isinstance(raw, dict):
+        return False
+    arguments = cast("dict[object, object]", raw)
+    lines = arguments.get("context_lines", 0)
     return (
-        isinstance(arguments, dict)
-        and "uri" in arguments
+        "uri" in arguments
         and arguments.keys() <= {"uri", "context_lines"}
         and isinstance(arguments["uri"], str)
-        and type(arguments.get("context_lines", 0)) is int
-        and 0 <= arguments.get("context_lines", 0) <= 20
+        and type(lines) is int
+        and 0 <= lines <= 20
     )
 
 
@@ -206,7 +212,7 @@ def create_server(config: Config, session: Session) -> MCPServer:
 
     server = MCPServer(
         "gz-mcp-lsp",
-        version="0.2.2",
+        version="0.2.3",
         lifespan=lifespan,
         log_level="WARNING",
         instructions="Use exact file URIs and zero-based UTF-16 identifier positions.",

@@ -8,17 +8,17 @@ import os
 import re
 import stat
 import time
-from collections.abc import Generator, Sequence
+from collections.abc import Generator, Mapping, Sequence
 from contextlib import ExitStack, contextmanager
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 from urllib.parse import unquote, urlsplit
 
 from gz_mcp_lsp import _posix_files as posix
 from gz_mcp_lsp.config import Config
 from gz_mcp_lsp.edit_plan import EditPlan, _uri_key, plan_digest, plan_payload
-from gz_mcp_lsp.models import AdapterError, FileIdentity, TransactionReceipt
+from gz_mcp_lsp.models import AdapterError, FileIdentity, Json, TransactionReceipt
 from gz_mcp_lsp.workspace import Workspace
 
 _ID = re.compile(r"[0-9a-f]{64}")
@@ -230,7 +230,7 @@ class Transactions:
         if self._usage(state) + additional > self.config.limits.retained_state_bytes:
             raise AdapterError("LIMIT_EXCEEDED", "Private recovery state quota is exhausted")
 
-    def _atomic_json(self, descriptor: int, name: str, record: dict) -> None:
+    def _atomic_json(self, descriptor: int, name: str, record: Mapping[str, object]) -> None:
         body = _json(record)
         data = _json({"record": record, "sha256": posix.digest(body)})
         temporary = "." + name + ".tmp"
@@ -286,29 +286,30 @@ class Transactions:
             raise
         return descriptor
 
-    def _write_journal(self, descriptor: int, record: dict) -> None:
+    def _write_journal(self, descriptor: int, record: dict[str, Any]) -> None:
         self._atomic_json(descriptor, "journal.json", record)
 
-    def _write_receipt(self, descriptor: int, receipt: dict) -> None:
+    def _write_receipt(self, descriptor: int, receipt: TransactionReceipt) -> None:
         self._atomic_json(descriptor, "receipt.json", receipt)
 
-    def _receipt(self, descriptor: int, plan_id: str) -> dict | None:
+    def _receipt(self, descriptor: int, plan_id: str) -> TransactionReceipt | None:
         value = self._read_json(descriptor, "receipt.json")
-        if value is not None:
-            if (
-                value.get("schema_version") != 1
-                or value.get("plan_id") != plan_id
-                or value.get("workspace_root") != str(self.workspace.root)
-                or not isinstance(value.get("status"), str)
-                or value["status"] not in _TERMINAL
-                or not isinstance(value.get("files"), list)
-                or len(value["files"]) > self.config.limits.mutation_files
-            ):
-                raise AdapterError("RECOVERY_REQUIRED", "Invalid durable receipt")
-            for file in value["files"]:
-                _validate_receipt_file(file)
-                self._path(file["uri"], writable=False)
-        return value
+        if value is None:
+            return None
+        if (
+            value.get("schema_version") != 1
+            or value.get("plan_id") != plan_id
+            or value.get("workspace_root") != str(self.workspace.root)
+            or not isinstance(value.get("status"), str)
+            or value["status"] not in _TERMINAL
+            or not isinstance(value.get("files"), list)
+            or len(value["files"]) > self.config.limits.mutation_files
+        ):
+            raise AdapterError("RECOVERY_REQUIRED", "Invalid durable receipt")
+        for file in value["files"]:
+            _validate_receipt_file(file)
+            self._path(file["uri"], writable=False)
+        return cast("TransactionReceipt", value)
 
     def receipt(self, plan_id: str) -> TransactionReceipt | None:
         if not isinstance(plan_id, str) or not _ID.fullmatch(plan_id):
@@ -343,7 +344,7 @@ class Transactions:
             finally:
                 os.close(descriptor)
 
-    def _record(self, descriptor: int, plan_id: str) -> dict:
+    def _record(self, descriptor: int, plan_id: str) -> dict[str, Any]:
         value = self._read_json(descriptor, "journal.json")
         if (
             value is None
@@ -380,7 +381,7 @@ class Transactions:
 
     def _prepared(
         self, state: int, transaction: int, plan: EditPlan, targets: list[_Target]
-    ) -> dict:
+    ) -> dict[str, Any]:
         files = []
         for target, file in zip(targets, plan.files, strict=True):
             index = f"{target.index:04}"
@@ -416,7 +417,7 @@ class Transactions:
             )
         with posix.opened_directory(self.workspace.root) as root:
             root_info = os.fstat(root)
-        record = {
+        record: dict[str, Any] = {
             "schema_version": 1,
             "plan_id": plan.plan_id,
             "workspace_root": str(self.workspace.root),
@@ -433,7 +434,7 @@ class Transactions:
         posix.sync(target.parent, is_directory=True)
         posix.sync(source, is_directory=True)
 
-    def _matches(self, target: _Target, expected: dict, sha256: str) -> bool:
+    def _matches(self, target: _Target, expected: dict[str, int], sha256: str) -> bool:
         data, info = self._current(target)
         return posix.identity(info) == expected and posix.digest(data) == sha256
 
@@ -467,7 +468,7 @@ class Transactions:
 
     def _commit(
         self, state: int, transaction: int, record: dict[str, Any], targets: list[_Target]
-    ) -> dict:
+    ) -> TransactionReceipt:
         try:
             self._write_journal(transaction, record | {"phase": "committed"})
         except OSError, AdapterError:
@@ -495,7 +496,7 @@ class Transactions:
             ) from None
         return result
 
-    def _verify_postimages(self, targets: list[_Target], files: list[dict]) -> None:
+    def _verify_postimages(self, targets: list[_Target], files: list[dict[str, Any]]) -> None:
         for target, file in zip(targets, files, strict=True):
             expected = (
                 file["before_identity"] if file["status"] == "unchanged" else file["after_identity"]
@@ -503,8 +504,8 @@ class Transactions:
             if not self._matches(target, expected, file["after_hash"]):
                 raise AdapterError("CONFLICT", "Source postimage verification failed")
 
-    def _result(self, record: dict, status: str) -> dict:
-        files = [
+    def _result(self, record: dict[str, Any], status: str) -> TransactionReceipt:
+        files: list[Json] = [
             {
                 "uri": f["uri"],
                 "before_hash": f["before_hash"],
@@ -528,7 +529,12 @@ class Transactions:
         }
 
     def _restore(
-        self, state: int, transaction: int, record: dict, target: _Target, file: dict
+        self,
+        state: int,
+        transaction: int,
+        record: dict[str, Any],
+        target: _Target,
+        file: dict[str, Any],
     ) -> None:
         self._state_current(state, transaction, record["plan_id"])
         data, info = self._current(target)
@@ -567,8 +573,12 @@ class Transactions:
         self._write_journal(transaction, record)
 
     def _rollback(
-        self, state: int, transaction: int, record: dict, targets: Sequence[_Target | None]
-    ) -> dict:
+        self,
+        state: int,
+        transaction: int,
+        record: dict[str, Any],
+        targets: Sequence[_Target | None],
+    ) -> TransactionReceipt:
         record["phase"] = "rolling_back"
         self._write_journal(transaction, record)
         for target, file in zip(targets, record["files"], strict=True):
@@ -587,8 +597,8 @@ class Transactions:
             self._block(state, record["plan_id"])
         return result
 
-    def _block(self, state: int, plan_id: str) -> dict:
-        result = {
+    def _block(self, state: int, plan_id: str) -> TransactionReceipt:
+        result: TransactionReceipt = {
             "schema_version": 1,
             "plan_id": plan_id,
             "workspace_root": str(self.workspace.root),
@@ -651,7 +661,9 @@ class Transactions:
             finally:
                 os.close(transaction)
 
-    def _recover_one(self, state: int, transaction: int, record: dict) -> dict:
+    def _recover_one(
+        self, state: int, transaction: int, record: dict[str, Any]
+    ) -> TransactionReceipt:
         previous = self._receipt(transaction, record["plan_id"])
         phase = record["phase"]
         if previous is not None or phase in _TERMINAL:
@@ -694,7 +706,7 @@ class Transactions:
                     or blocked.get("files") != []
                 ):
                     raise AdapterError("RECOVERY_REQUIRED", "Corrupt mutation lockout metadata")
-                return [blocked]
+                return [cast("TransactionReceipt", blocked)]
             try:
                 self._usage(state)
             except AdapterError, OSError:
@@ -760,8 +772,8 @@ def _validate_identity(value: object) -> None:
         not isinstance(value, dict)
         or set(value) != {"device", "inode", "mode", "links"}
         or any(type(item) is not int for item in value.values())
-        or value["inode"] <= 0
-        or value["links"] != 1
-        or not stat.S_ISREG(value["mode"])
     ):
+        raise AdapterError("RECOVERY_REQUIRED", "Invalid saved file identity")
+    identity = cast("dict[str, int]", value)
+    if identity["inode"] <= 0 or identity["links"] != 1 or not stat.S_ISREG(identity["mode"]):
         raise AdapterError("RECOVERY_REQUIRED", "Invalid saved file identity")

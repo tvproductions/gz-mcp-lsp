@@ -9,7 +9,7 @@ import time
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, replace
 from itertools import pairwise
-from typing import cast
+from typing import TypedDict, cast
 from urllib.parse import quote, unquote_to_bytes, urlsplit
 
 from gz_mcp_lsp.config import Limits
@@ -334,10 +334,18 @@ def _preimage(snapshot: Snapshot, version: int | None) -> None:
         raise AdapterError("CONFLICT", "WorkspaceEdit document version differs from preimage")
 
 
-def plan_payload(plan: EditPlan) -> dict[str, Json]:
+class PlanPayload(TypedDict):
+    schema_version: int
+    generation: str
+    expires_at: float
+    files: list[dict[str, Json]]
+    annotations: list[Json]
+
+
+def plan_payload(plan: EditPlan) -> PlanPayload:
     """Private canonical metadata binds exact image hashes, edits and confirmation labels."""
 
-    files: list[Json] = []
+    files: list[dict[str, Json]] = []
     for file in plan.files:
         identity = file.before.identity
         edits: list[Json] = [

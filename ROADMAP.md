@@ -1,5 +1,36 @@
 # Roadmap
 
+## Pending maintenance — 0.2.3
+
+The published baseline is [0.2.2](https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.2.2),
+tagged at `091dae070de3152e69d07b8bfa7d53a44ed0c274`. The patch addresses
+[GZ Lite verifier compatibility](https://github.com/tvproductions/gzlite/issues/30)
+and applies the adopted [ty enforcement policy](https://github.com/tvproductions/gzlite/blob/8a7790edbf4817882c60cf27e09591d3f33e50b5/docs/engineering/python.md#ty-enforcement).
+The scope covers development tooling and compatible typing repairs. The nine tools,
+settings and saved recovery formats retain their existing contracts.
+
+- **Completed.** The existing hook runs strict ty 1.4.0 across `src`, `tests`,
+  and `tools` with zero diagnostics. Removing the isolated semantic fixture's
+  empty tool table cleared the verifier's configuration check. Two inherited
+  policy links now point to their original targets.
+- **Local acceptance.** The four-hook gate ran 202 tests with one platform
+  skip. The sdist, wheel, isolated install, 29 engineering tests, import
+  contracts, C901, Lizard, and qualified cognitive checks passed. The local
+  adapter recovered both an interrupted replacement and a committed decision
+  produced by 0.2.2, preserving the expected bytes and modes.
+- **Remaining.** Hosted checks and release qualification are pending. The
+  optional GZ Lite 0.22.0 verifier stops on the historical starter README.
+  A disposable copy with the ten archived Markdown documents reduced to
+  headings passed the link check and reached a second blocker. The verifier
+  requires its own exact unittest hook. This adopter uses the project's
+  existing direct unittest hook. Archive and hook compatibility require
+  upstream support.
+- **Version and publication.** Package, lock, MCP and LSP metadata agree on
+  `0.2.3`. The maintainer authorized publication to GitHub and PyPI and
+  deployment of the versioned docs once the release checks pass. The patch is
+  unpublished at this checkpoint. New capabilities, native plugin changes,
+  and starter version advancement are outside this scope.
+
 ## Patch release — 0.2.2
 
 The prior published baseline was `0.2.1`, annotated tag `v0.2.1` at

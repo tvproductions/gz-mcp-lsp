@@ -6,6 +6,7 @@ import importlib
 import os
 import stat
 import sys
+from collections.abc import Callable
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
@@ -54,7 +55,7 @@ def opened_directory(path: Path):
 
 
 def uid() -> int:
-    getter = getattr(os, "geteuid", None)
+    getter: Callable[[], int] | None = getattr(os, "geteuid", None)
     if getter is None:
         raise AdapterError("UNSUPPORTED", "POSIX user identity is unavailable")
     return getter()

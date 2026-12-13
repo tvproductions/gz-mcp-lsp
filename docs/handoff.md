@@ -22,11 +22,9 @@ GitHub Pages and the tagged and stable manuals serve `0.2.2` as well.
 ## Resume point
 
 Continue on the primary `main` checkout. The 0.2.2 release and its documentation
-follow-up are complete. There is no selected follow-on product scope or
-unpublished version. Package, lock, MCP and LSP version mirrors agree on `0.2.2`.
-On the next maintenance request, verify its current issue or scope before editing.
-Keep Backplane disabled and preserve the existing JSON configuration, stdio
-transport and operator-controlled mutation contract.
+follow-up are complete. [0.2.3 maintenance](../ROADMAP.md#pending-maintenance--023)
+selects strict ty adoption and the project-side verifier corrections.
+Package, lock, MCP and LSP version mirrors agree on unpublished `0.2.3`.
 
 GitHub's description now matches the package summary. Dependabot PRs
 [#6](https://github.com/tvproductions/gz-mcp-lsp/pull/6) and
@@ -34,19 +32,20 @@ GitHub's description now matches the package summary. Dependabot PRs
 confirming their proposed Pydantic, pydantic-core and CacheControl versions
 were already locked on `main`.
 
-At `712b3c4`, the pinned GZ Lite 0.22.0 freshen preview reported `current`
-and status reported `configured`. Its optional verifier still stops at
-`tests/fixtures/semantic_workspace/pyproject.toml`. In a disposable copy,
-removing only the fixture's empty `[tool.ty]` table advanced verification to
-a broken relative link in `docs/STARTER-README.md`. The project hook and CI
-remain the acceptance path.
+The locked ty 1.4.0 check now passes with the strict profile. The prior trial
+reported 129 diagnostics on 0.2.2. The optional GZ Lite 0.22.0 verifier now
+passes the fixture configuration check and stops at an upstream-relative
+link in `docs/STARTER-README.md`. A disposable copy that retained the archive
+paths but used heading-only contents isolated a second failure. The starter
+rejects the direct unittest hook because it expects its own verifier entry.
+[GZ Lite #30](https://github.com/tvproductions/gzlite/issues/30) tracks optional
+verifier compatibility. The project's four hooks and CI provide its product
+gate.
 
-The locked ty 1.4.0 project check passed. The separate GZ Lite 0.22.0 strict
-profile reports 129 diagnostics on 0.2.2. Strict-profile adoption remains a
-maintenance follow-up. [GZ Lite #30](https://github.com/tvproductions/gzlite/issues/30)
-remains open for optional verifier compatibility. The project gate continues
-to use the four existing hooks. When adopting a future starter revision,
-carry forward the [project-maintained policy links](README.md#documentation-scope).
+The same-revision GZ Lite status and freshen preview identify the
+project-maintained policy links in `AGENTS-gzlite.MD` as a template difference.
+The preview proposes replacing the guide. Carry forward those links when
+adopting a future starter revision. [Documentation scope](README.md#documentation-scope)
 
 The current toolchain is managed CPython 3.14.11 and uv 0.13.15, with ty 1.4.0
 and MCP 2.3.0 from the lock. The [maintenance receipt](evidence/2026-12-13-dependency-update.md)

@@ -197,4 +197,4 @@ integration or adopter migration command. Changed starter-managed files require
 reviewed reconciliation; fresh-session skill discovery remains unverified by file
 checks. The starter now configures pinned ty and the approved pre-commit checks;
 adopters must configure and verify their own enforcement. Other gaps remain in
-the [roadmap](../ROADMAP.md#python-engineering-policy-follow-up).
+the [inherited roadmap](https://github.com/tvproductions/gz-mcp-lsp/blob/288bee7c3c9e4f99035f648b1f5f2ccfb830c8d8/ROADMAP.md#python-engineering-policy-follow-up).

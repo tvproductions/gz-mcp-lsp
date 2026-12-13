@@ -165,13 +165,20 @@ def main():
     payload = json.dumps(receipt, indent=2) + "\n"
     if args.output:
         args.output.write_text(payload)
+    status = receipt["status"]
+    assert isinstance(status, str)
     print(
         json.dumps(
-            {key: receipt[key] for key in ("contract", "status", "aggregate", "errors")}
-            | {"violations": len(receipt["violations"])}
+            {
+                "contract": receipt["contract"],
+                "status": status,
+                "aggregate": receipt["aggregate"],
+                "errors": receipt["errors"],
+                "violations": len(receipt["violations"]),
+            }
         )
     )
-    return {"passed": 0, "failed": 1, "error": 2}[receipt["status"]]
+    return {"passed": 0, "failed": 1, "error": 2}[status]
 
 
 if __name__ == "__main__":

@@ -315,10 +315,10 @@ def _code_description(raw: Json) -> dict[str, Json]:
     return {"href": raw["href"]}
 
 
-def _diagnostic_key(item: dict[str, Json]) -> tuple:
+def _diagnostic_key(item: dict[str, Json]) -> tuple[str, int, int, int, int, str]:
     extent = parse_range(item["range"])
     return (
-        item["uri"],
+        cast("str", item["uri"]),
         extent.start.line,
         extent.start.character,
         extent.end.line,

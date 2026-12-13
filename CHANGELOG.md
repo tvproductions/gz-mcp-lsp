@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 0.2.3 — 2026-12-13
+
+- Enable strict ty checks in the existing hook and resolve typing diagnostics
+  across the adapter, tests, and engineering tools.
+- Remove an empty tool table from the standalone semantic fixture and repair
+  two historical policy links in the product documentation.
+- Align the packaged installation instructions and quickstart with 0.2.3.
+
 ## 0.2.2 — 2026-12-13
 
 - Preserve completed rollback outcomes across a crash. Rebuild missing receipts

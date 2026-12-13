@@ -1,6 +1,6 @@
 # Quickstart
 
-This walkthrough uses managed CPython 3.14.11, gz-mcp-lsp 0.2.2, and ty 1.4.0.
+This walkthrough uses managed CPython 3.14.11, gz-mcp-lsp 0.2.3, and ty 1.4.0.
 Install both executables before starting Codex. The examples use POSIX paths.
 On Windows, the equivalents are `Scripts/python.exe`, `Scripts/gz-mcp-lsp.exe`,
 and `Scripts/ty.exe` inside their respective environments.
@@ -11,7 +11,7 @@ Replace `/absolute/path/to` with a directory you control.
 
 ```bash
 uv venv --managed-python --python 3.14.11 /absolute/path/to/adapter-env
-uv pip install --python /absolute/path/to/adapter-env/bin/python 'gz-mcp-lsp==0.2.2'
+uv pip install --python /absolute/path/to/adapter-env/bin/python 'gz-mcp-lsp==0.2.3'
 uv venv --managed-python --python 3.14.11 /absolute/path/to/ty-env
 uv pip install --python /absolute/path/to/ty-env/bin/python 'ty==1.4.0'
 ```

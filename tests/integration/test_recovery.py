@@ -83,9 +83,11 @@ class RecoveryTests(unittest.TestCase):
                 self.assertEqual(len(receipts), 1)
                 self.assertEqual(receipts[0]["status"], "rolled_back")
                 self.assertEqual(receipts[0]["plan_id"], plan_id)
-                self.assertTrue(
-                    all(f["status"] in {"restored", "not_written"} for f in receipts[0]["files"])
-                )
+                files = receipts[0]["files"]
+                assert isinstance(files, list)
+                for file in files:
+                    assert isinstance(file, dict)
+                    self.assertIn(file["status"], {"restored", "not_written"})
                 self.assert_images(config)
                 with patch.object(
                     adapter,
@@ -148,7 +150,11 @@ class RecoveryTests(unittest.TestCase):
         a.write_bytes(b"new external writer\n")
         receipts = adapter.recover()
         self.assertEqual(receipts[0]["status"], "recovery_required")
-        self.assertEqual(receipts[0]["files"][0]["status"], "conflict")
+        files = receipts[0]["files"]
+        assert isinstance(files, list)
+        file = files[0]
+        assert isinstance(file, dict)
+        self.assertEqual(file["status"], "conflict")
         self.assertEqual(a.read_bytes(), b"new external writer\n")
         self.assertEqual((config.workspace_root / "b.py").read_bytes(), b"second = 2\n")
         with self.assertRaises(AdapterError) as blocked:

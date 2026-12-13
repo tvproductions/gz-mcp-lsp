@@ -31,8 +31,12 @@ def parse_position(value: object) -> Position:
 
     if not isinstance(value, dict) or not {"line", "character"} <= value.keys():
         raise AdapterError("PROTOCOL_ERROR", "Language server returned an invalid position")
+    coordinates = cast("dict[object, object]", value)
+    line, character = coordinates["line"], coordinates["character"]
     try:
-        return Position(value["line"], value["character"])
+        if type(line) is not int or type(character) is not int:
+            raise AdapterError("INVALID_INPUT", "Position requires nonnegative integers")
+        return Position(line, character)
     except AdapterError as error:
         raise AdapterError(
             "PROTOCOL_ERROR", "Language server returned invalid coordinates"
@@ -44,8 +48,9 @@ def parse_range(value: object) -> Range:
 
     if not isinstance(value, dict) or not {"start", "end"} <= value.keys():
         raise AdapterError("PROTOCOL_ERROR", "Language server returned an invalid range")
+    endpoints = cast("dict[object, object]", value)
     try:
-        return Range(parse_position(value["start"]), parse_position(value["end"]))
+        return Range(parse_position(endpoints["start"]), parse_position(endpoints["end"]))
     except AdapterError as error:
         raise AdapterError("PROTOCOL_ERROR", "Language server returned an invalid range") from error
 

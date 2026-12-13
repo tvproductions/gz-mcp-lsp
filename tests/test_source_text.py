@@ -42,8 +42,10 @@ class SourceTextTests(unittest.TestCase):
         self.assertEqual(result["text"], text[text.index("    @") :].rstrip("\n")[4:])
         self.assertEqual(result["source_status"], "complete")
         self.assertTrue(result["complete"])
-        self.assertEqual(result["full_range"]["start"], {"line": 1, "character": 4})
-        self.assertEqual(result["selection_range"]["start"], {"line": 2, "character": 14})
+        full_range, selection_range = result["full_range"], result["selection_range"]
+        assert isinstance(full_range, dict) and isinstance(selection_range, dict)
+        self.assertEqual(full_range["start"], {"line": 1, "character": 4})
+        self.assertEqual(selection_range["start"], {"line": 2, "character": 14})
 
     def test_ast_utf8_columns_differ_from_utf16(self):
         """A non-ASCII prefix must not shift a constant's extracted source."""
@@ -51,7 +53,9 @@ class SourceTextTests(unittest.TestCase):
             'π = "😀"; CONSTANT = (\n    42\n)\n', Range(Position(0, 10), Position(0, 18))
         )
         self.assertEqual(result["text"], "CONSTANT = (\n    42\n)")
-        self.assertEqual(result["full_range"]["start"], {"line": 0, "character": 10})
+        full_range = result["full_range"]
+        assert isinstance(full_range, dict)
+        self.assertEqual(full_range["start"], {"line": 0, "character": 10})
 
     def test_server_ranges_preserved_for_incomplete_syntax(self):
         """Known symbol bounds preserve text without claiming complete implementation."""

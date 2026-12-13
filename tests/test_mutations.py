@@ -279,6 +279,7 @@ class MutationTests(unittest.IsolatedAsyncioTestCase):
         with self.assertRaises(asyncio.CancelledError):
             await apply
         receipt = self.transactions.receipt(preview["result"]["plan_id"])
+        assert receipt is not None
         self.assertEqual(receipt["status"], "committed")
         retry = await self.mutations.apply(preview["result"]["plan_id"])
         self.assertEqual(retry["result"], receipt)

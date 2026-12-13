@@ -139,7 +139,7 @@ class Navigation:
             value = self._envelope(
                 "implementations",
                 context,
-                {"locations": cast("list[Json]", locations)},
+                {"locations": [*locations]},
                 {uri: _provenance(read.snapshot)},
             )
         return value
@@ -162,9 +162,7 @@ class Navigation:
                 if snapshot is not None:
                     documents[snapshot.uri] = _provenance(snapshot)
                 used = self._accumulate(used, location)
-            envelope = self._envelope(
-                "definition", context, {"locations": cast("list[Json]", locations)}, documents
-            )
+            envelope = self._envelope("definition", context, {"locations": [*locations]}, documents)
         return envelope
 
     async def references(
@@ -200,9 +198,7 @@ class Navigation:
                 else:
                     await self._scope(location)
                 used = self._accumulate(used, location)
-            envelope = self._envelope(
-                "references", context, {"locations": cast("list[Json]", locations)}, documents
-            )
+            envelope = self._envelope("references", context, {"locations": [*locations]}, documents)
         return envelope
 
     async def _scope(self, location: dict[str, Json]) -> bool:

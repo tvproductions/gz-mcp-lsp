@@ -91,9 +91,10 @@ class Mutations:
         if len(self.plans) >= self.config.limits.retained_plans:
             raise AdapterError("LIMIT_EXCEEDED", "Retained preview capacity is exhausted")
         payload = plan_payload(plan)
-        self._receipt_budget(plan, payload)
+        planned_files = payload["files"]
+        self._receipt_budget(plan.plan_id, planned_files)
         files: list[Json] = []
-        for file in plan.files:
+        for file, planned in zip(plan.files, planned_files, strict=True):
             diff = "".join(
                 difflib.unified_diff(
                     file.before.data.decode("utf-8").splitlines(keepends=True),
@@ -106,11 +107,7 @@ class Mutations:
                 {
                     "uri": file.uri,
                     "before_hash": file.before.sha256,
-                    "after_hash": next(
-                        f["after_hash"]
-                        for f in cast("list[dict]", payload["files"])
-                        if f["uri"] == file.uri
-                    ),
+                    "after_hash": planned["after_hash"],
                     "diff": diff,
                     "edits": [cast("Json", asdict(edit)) for edit in file.edits],
                 }
@@ -133,11 +130,11 @@ class Mutations:
         self.plans[plan.plan_id] = plan
         return result
 
-    def _receipt_budget(self, plan: EditPlan, payload: dict[str, Json]) -> None:
+    def _receipt_budget(self, plan_id: str, planned_files: list[dict[str, Json]]) -> None:
         # stat identities on the two supported 64-bit platforms fit these bounds.
         identity: dict[str, Json] = {key: 2**64 for key in ("device", "inode", "mode", "links")}
         files: list[Json] = []
-        for file in cast("list[dict[str, Json]]", payload["files"]):
+        for file in planned_files:
             files.append(
                 {
                     "uri": file["uri"],
@@ -152,7 +149,7 @@ class Mutations:
             )
         receipt: dict[str, Json] = {
             "schema_version": 1,
-            "plan_id": plan.plan_id,
+            "plan_id": plan_id,
             "workspace_root": str(self.config.workspace_root),
             "status": "recovery_required",
             "files": files,

@@ -8,6 +8,7 @@ import tempfile
 import unittest
 from dataclasses import replace
 from pathlib import Path
+from typing import cast
 from unittest.mock import patch
 
 from gz_mcp_lsp import _posix_files as posix
@@ -192,10 +193,12 @@ class FilesystemTests(TransactionFixture):
                     after_failure_bytes = self.images()
                     self.assertEqual(after_failure_bytes, before_bytes)
                     self.assertEqual(receipt["status"], "rolled_back")
+                    files = receipt["files"]
+                    assert isinstance(files, list)
                     self.assertTrue(
                         all(
-                            item["status"] in {"not_written", "restored"}
-                            for item in receipt["files"]
+                            cast("dict[str, Json]", file)["status"] in {"not_written", "restored"}
+                            for file in files
                         )
                     )
 

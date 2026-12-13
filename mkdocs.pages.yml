@@ -1,0 +1,14 @@
+INHERIT: mkdocs.yml
+site_name: !ENV [GZ_MCP_LSP_PAGES_TITLE, 'gz-mcp-lsp development preview']
+site_url: !ENV [GZ_MCP_LSP_PAGES_URL, 'http://127.0.0.1:8000/gz-mcp-lsp/']
+exclude_docs: |
+  /tools.md
+  /configuration.md
+  /platforms.md
+  /recovery.md
+  /troubleshooting.md
+nav:
+  - Overview: index.md
+  - Quickstart: quickstart.md
+  - Versioned manual: !ENV [GZ_MCP_LSP_MANUAL_URL, 'http://127.0.0.1:8000/en/latest/']
+  - Releases: https://github.com/tvproductions/gz-mcp-lsp/releases

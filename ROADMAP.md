@@ -54,6 +54,14 @@ CLI source requirement. The routine hooks, sdist-to-wheel build and isolated
 import check passed. The local Codex query verifies onboarding. Full candidate
 H1–H3, strict G5, T13 and published consumer verification remain pending.
 
+### Documentation build proof
+
+The locked MkDocs 1.6.1 builds passed in strict mode on managed Python 3.14.10.
+A loopback check loaded the shared quickstart and its CSS under both the Pages
+project prefix and a tagged manual prefix. The manual contains the nine-tool
+reference and the Pages preview links to the matching manual version. Hosted
+builds and public availability remain release-channel checks.
+
 ## Historical initial development scope: 0.1.0
 
 The following retains the earlier first-release decision; the direction above

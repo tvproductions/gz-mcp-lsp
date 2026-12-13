@@ -1,5 +1,35 @@
 # Roadmap
 
+## Pending patch — 0.2.2
+
+The published baseline is `0.2.1`, annotated tag `v0.2.1` at
+`ebb2c3274c6420bff39cef48fe9c314582bc8714`. The patch corrects the
+[active engineering guide](AGENTS-gzlite.MD), which cited missing or older
+local copies of starter policies, and restores the
+[documented mutation recovery guarantee](docs/configuration.md#mutation-requests)
+when a crash interrupts receipt or lockout recording or when persisting the
+commit decision fails. The guide ships in the source archive.
+
+- **Scope.** Resolve the guide's starter policy references at the GZ Lite
+  revision in `.gzlite/bundle.lock.json`. Preserve durable rollback outcomes
+  across restarts and distinguish commit journal failures from post-commit
+  receipt failures using the existing journal and receipt formats. Keep the
+  existing product policies, dependency pins and public contracts.
+  [GZ Lite #30](https://github.com/tvproductions/gzlite/issues/30) tracks optional
+  verifier compatibility. Strict ty profile adoption remains separate.
+- **Local acceptance.** All 42 policy links resolve, and the source archive
+  contains the repaired guide. The three crash cases reproduced before the fix
+  and passed afterward. Both journal failure cases reproduced before the fix
+  and passed afterward, and the receipt-only control passed. All four hooks
+  passed, with 202 tests and one platform skip in the unittest hook. The build,
+  isolated wheel installation, C901, Lizard and qualified cognitive checks
+  passed with managed Python 3.14.11 and uv 0.13.15.
+- **Remaining release acceptance.** Qualify the retained artifacts on the
+  exact commit and verify hosted CI and delivery through the established
+  release workflow.
+- **Publication.** `0.2.2` is the pending target. Public install instructions
+  continue to use the published release.
+
 ## Patch release — 0.2.1
 
 The patch starts from `0.2.0`, annotated tag `v0.2.0` at

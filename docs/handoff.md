@@ -6,7 +6,14 @@ The first release and its acceptance checks are complete. The latest published
 version is `0.2.1`, at `ebb2c3274c6420bff39cef48fe9c314582bc8714`. The
 [roadmap](../ROADMAP.md#patch-release--021) records the patch and delivery
 verification, and the [release handoff](handoffs/2026-12-13-release-candidate.md)
-records first-release acceptance. No next product version is selected.
+records first-release acceptance.
+
+The [pending 0.2.2 patch](../ROADMAP.md#pending-patch--022) repairs the
+engineering guide and mutation recovery, including failure to persist the
+final commit decision. The local gate passed with 202 tests and one platform
+skip. Review the patch on `release/0.2.2` and use the read-only candidate
+workflow to qualify its exact artifacts. Published install instructions
+still describe 0.2.1.
 
 GitHub's description now matches the package summary. Dependabot PRs
 [#6](https://github.com/tvproductions/gz-mcp-lsp/pull/6) and
@@ -21,12 +28,10 @@ removing only the fixture's empty `[tool.ty]` table advanced verification to
 a broken relative link in `docs/STARTER-README.md`. The project hook and CI
 remain the acceptance path.
 
-The locked ty 1.4.0 project check passed. A separate run using the GZ Lite
-0.22.0 strict analysis, rules and terminal settings reported 130 diagnostics
-across `src` (64), `tests` (40) and `tools` (26). The optional verifier and
-strict-profile adoption remain maintenance follow-ups. The verifier trial
-belongs with upstream starter compatibility, and the strict-profile result
-provides a baseline for separately scoped remediation.
+The locked ty 1.4.0 project check passed. The separate GZ Lite 0.22.0 strict
+profile reports 129 diagnostics on the pending patch. Strict-profile adoption
+remains a maintenance follow-up. [GZ Lite #30](https://github.com/tvproductions/gzlite/issues/30)
+tracks upstream verifier compatibility.
 
 ## Historical resume point — December 6, 2026 (America/Chicago)
 

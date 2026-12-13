@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Preserve completed rollback outcomes across a crash. Rebuild missing receipts
+  and restore mutation lockout when the saved outcome requires operator recovery.
+- Roll back when the saved journal still shows a commit in progress. Report
+  uncertain durability when the final commit journal cannot be synced.
+- Point the engineering guide to the exact adopted GZ Lite documents and
+  sections so contributors can open the governing policies from a checkout
+  or source archive.
+
 ## 0.2.1 — 2026-12-13
 
 - Correct the PyPI project description to show installation from PyPI.

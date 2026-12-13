@@ -437,7 +437,9 @@ class Transactions:
         data, info = self._current(target)
         return posix.identity(info) == expected and posix.digest(data) == sha256
 
-    def _commit(self, state: int, transaction: int, record: dict, targets: list[_Target]) -> dict:
+    def _apply_images(
+        self, state: int, transaction: int, record: dict[str, Any], targets: list[_Target]
+    ) -> None:
         record["phase"] = "applying"
         for target, file in zip(targets, record["files"], strict=True):
             self._state_current(state, transaction, record["plan_id"])
@@ -462,15 +464,35 @@ class Transactions:
             file["status"] = "replaced"
             self._write_journal(transaction, record)
         self._verify_postimages(targets, record["files"])
-        record["phase"] = "committed"
-        self._write_journal(transaction, record)
+
+    def _commit(
+        self, state: int, transaction: int, record: dict[str, Any], targets: list[_Target]
+    ) -> dict:
+        try:
+            self._write_journal(transaction, record | {"phase": "committed"})
+        except OSError, AdapterError:
+            # A directory sync can fail after the new journal becomes visible.
+            try:
+                saved_phase = self._record(transaction, record["plan_id"])["phase"]
+            except OSError, AdapterError:
+                saved_phase = None
+            if saved_phase in {"prepared", "applying"}:
+                return self._rollback(state, transaction, record, targets)
+            raise AdapterError(
+                "RECOVERY_REQUIRED", "Commit journal durability is uncertain. Restart for recovery."
+            ) from None
         result = self._result(
             record,
             "no_op"
             if all(f["before_hash"] == f["after_hash"] for f in record["files"])
             else "committed",
         )
-        self._write_receipt(transaction, result)
+        try:
+            self._write_receipt(transaction, result)
+        except OSError, AdapterError:
+            raise AdapterError(
+                "RECOVERY_REQUIRED", "Commit is durable but its receipt needs recovery"
+            ) from None
         return result
 
     def _verify_postimages(self, targets: list[_Target], files: list[dict]) -> None:
@@ -622,29 +644,27 @@ class Transactions:
             try:
                 record = self._prepared(state, transaction, plan, targets)
                 try:
-                    return self._commit(state, transaction, record, targets)
+                    self._apply_images(state, transaction, record, targets)
                 except OSError, AdapterError:
-                    if record["phase"] == "committed":
-                        raise AdapterError(
-                            "RECOVERY_REQUIRED", "Commit is durable but its receipt needs recovery"
-                        ) from None
                     return self._rollback(state, transaction, record, targets)
+                return self._commit(state, transaction, record, targets)
             finally:
                 os.close(transaction)
 
     def _recover_one(self, state: int, transaction: int, record: dict) -> dict:
         previous = self._receipt(transaction, record["plan_id"])
-        if previous is not None:
+        phase = record["phase"]
+        if previous is not None or phase in _TERMINAL:
+            if previous is None:
+                if phase == "committed" and all(
+                    file["before_hash"] == file["after_hash"] for file in record["files"]
+                ):
+                    phase = "no_op"
+                previous = self._result(record, phase)
+                self._write_receipt(transaction, previous)
+            if previous["status"] == "recovery_required":
+                self._block(state, record["plan_id"])
             return previous
-        if record["phase"] == "committed":
-            status = (
-                "no_op"
-                if all(f["before_hash"] == f["after_hash"] for f in record["files"])
-                else "committed"
-            )
-            result = self._result(record, status)
-            self._write_receipt(transaction, result)
-            return result
         for file in record["files"]:
             self._path(file["uri"])
         with posix.opened_directory(self.workspace.root) as root:
@@ -687,11 +707,14 @@ class Transactions:
                     descriptor = self._transaction(state, name)
                     try:
                         record = self._record(descriptor, name)
-                        results.append(self._recover_one(state, descriptor, record))
+                        receipt = self._recover_one(state, descriptor, record)
                     finally:
                         os.close(descriptor)
                 except AdapterError, OSError, ValueError, TypeError, KeyError:
                     results.append(self._block(state, name))
+                    break
+                results.append(receipt)
+                if receipt["status"] == "recovery_required":
                     break
             return results
 

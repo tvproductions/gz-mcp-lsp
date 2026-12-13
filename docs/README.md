@@ -52,6 +52,9 @@ removed from the product; they remain in the generated initial commit and the
 published starter. Use a separate released starter checkout for adoption commands.
 The [active workflow fragment](../AGENTS-gzlite.MD) and
 [bundle lock](../.gzlite/bundle.lock.json) identify the adopted GZ Lite release.
+The fragment uses project-maintained links to the locked starter revision.
+When reviewing a `gzlite freshen` preview that replaces the fragment, carry
+the links forward at the newly selected revision and verify their sections.
 Read its [workflow architecture](https://github.com/tvproductions/gzlite/blob/8a7790edbf4817882c60cf27e09591d3f33e50b5/docs/architecture.md),
 [verification policy](https://github.com/tvproductions/gzlite/blob/8a7790edbf4817882c60cf27e09591d3f33e50b5/docs/engineering/verification-policy.md)
 and [adoption workflow](https://github.com/tvproductions/gzlite/blob/8a7790edbf4817882c60cf27e09591d3f33e50b5/docs/adoption-workflow.md)

@@ -112,6 +112,36 @@ class RecoveryTests(unittest.TestCase):
                     self.assertEqual(adapter.apply(retry), receipts[0])
                 self.assert_images(config, committed=True)
 
+    def test_finished_rollback_receipt_preserves_later_source_change(self):
+        config, adapter, plan_id = self.crash("rolled_back")
+        self.assert_images(config)
+        source = config.workspace_root / "a.py"
+        source.write_bytes(b"changed after rollback\n")
+
+        (receipt,) = adapter.recover()
+
+        self.assertEqual(receipt["status"], "rolled_back")
+        self.assertEqual(adapter.receipt(plan_id), receipt)
+        self.assertEqual(source.read_bytes(), b"changed after rollback\n")
+
+    def test_recovery_required_outcome_survives_crash_before_lockout(self):
+        for point in ("recovery_required", "recovery_required_receipt"):
+            with self.subTest(point=point):
+                config, adapter, plan_id = self.crash(point)
+                assert config.state_directory is not None
+                lockout = config.state_directory / "blocked.json"
+                self.assertFalse(lockout.exists())
+                source = config.workspace_root / "a.py"
+                self.assertEqual(source.read_bytes(), b"first = 10\r\n")
+
+                (receipt,) = adapter.recover()
+
+                self.assertEqual(receipt["status"], "recovery_required")
+                self.assertEqual(adapter.receipt(plan_id), receipt)
+                self.assertEqual(source.read_bytes(), b"first = 10\r\n")
+                self.assertTrue(lockout.is_file())
+                self.assertEqual(adapter.recover()[0]["status"], "recovery_required")
+
     def test_external_postimage_change_is_preserved_and_locks_mutations(self):
         config, adapter, _ = self.crash("replace:0")
         a = config.workspace_root / "a.py"

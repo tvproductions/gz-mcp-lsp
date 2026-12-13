@@ -59,18 +59,23 @@ class CrashingTransactions(Transactions):
                 os._exit(73)
 
     def _replace(self, source, name, target):
+        failed_restore = self._point in {"recovery_required", "recovery_required_receipt"}
         if (
-            self._point in {"rolling_back", "restore_intent:0", "restored:0", "rolled_back"}
-            and name == "0001.after"
-        ):
+            failed_restore
+            or self._point in {"rolling_back", "restore_intent:0", "restored:0", "rolled_back"}
+        ) and name == "0001.after":
             raise OSError("Test-only second replacement failure")
+        if failed_restore and name == "0000.before":
+            raise OSError("Test-only first restoration failure")
         super()._replace(source, name, target)
         if self._point == f"replace:{target.index}" and name.endswith(".after"):
             os._exit(73)
 
     def _write_receipt(self, descriptor, receipt):
         super()._write_receipt(descriptor, receipt)
-        if self._point == "receipt":
+        if self._point == "receipt" or (
+            self._point == "recovery_required_receipt" and receipt["status"] == "recovery_required"
+        ):
             os._exit(73)
 
 

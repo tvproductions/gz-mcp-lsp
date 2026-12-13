@@ -10,6 +10,7 @@ from dataclasses import replace
 from pathlib import Path
 from unittest.mock import patch
 
+from gz_mcp_lsp import _posix_files as posix
 from gz_mcp_lsp.config import Config
 from gz_mcp_lsp.edit_plan import plan_workspace_edit
 from gz_mcp_lsp.models import AdapterError, Json
@@ -240,6 +241,81 @@ class FilesystemTests(TransactionFixture):
         self.assertEqual(self.a.read_bytes(), b"first = 10\r\n")
         self.assertEqual(stat.S_IMODE(self.a.stat().st_mode), 0o640)
         self.assertEqual(stat.S_IMODE(self.b.stat().st_mode), 0o600)
+
+    def test_final_journal_replace_failure_rolls_back(self):
+        plan = self.plan()
+        before = self.images()
+        adapter = self.transactions()
+        write_journal = adapter._write_journal
+
+        def write(descriptor, record):
+            if record["phase"] == "committed":
+                with patch.object(os, "replace", side_effect=OSError("Journal replace failed")):
+                    write_journal(descriptor, record)
+            else:
+                write_journal(descriptor, record)
+
+        with patch.object(adapter, "_write_journal", side_effect=write):
+            receipt = adapter.apply(plan)
+
+        self.assertEqual(receipt["status"], "rolled_back")
+        self.assertEqual(self.images(), before)
+        self.assertEqual(self.transactions().receipt(plan.plan_id), receipt)
+
+    def test_final_journal_directory_sync_failure_requires_recovery(self):
+        plan = self.plan()
+        adapter = self.transactions()
+        write_journal = adapter._write_journal
+        sync = posix.sync
+
+        def write(descriptor, record):
+            if record["phase"] != "committed":
+                write_journal(descriptor, record)
+                return
+            with patch.object(os, "replace", wraps=os.replace) as replacement:
+
+                def sync_journal(fd, *, is_directory=False):
+                    if is_directory and replacement.called:
+                        raise OSError("Journal directory sync failed after replacement")
+                    sync(fd, is_directory=is_directory)
+
+                with patch.object(posix, "sync", side_effect=sync_journal):
+                    write_journal(descriptor, record)
+
+        with (
+            patch.object(adapter, "_write_journal", side_effect=write),
+            self.assertRaisesRegex(AdapterError, "Commit journal durability is uncertain") as error,
+        ):
+            adapter.apply(plan)
+
+        self.assertEqual(error.exception.code, "RECOVERY_REQUIRED")
+        self.assertEqual(self.a.read_bytes(), b"first = 10\r\n")
+        self.assertEqual(self.b.read_bytes(), b"second = 20\n")
+        restarted = self.transactions()
+        self.assertIsNone(restarted.receipt(plan.plan_id))
+        (receipt,) = restarted.recover()
+        self.assertEqual(receipt["status"], "committed")
+        self.assertEqual(restarted.receipt(plan.plan_id), receipt)
+
+    def test_receipt_write_failure_preserves_durable_commit(self):
+        plan = self.plan()
+        adapter = self.transactions()
+        with (
+            patch.object(adapter, "_write_receipt", side_effect=OSError("Receipt write failed")),
+            self.assertRaisesRegex(AdapterError, "Commit is durable") as error,
+        ):
+            adapter.apply(plan)
+
+        self.assertEqual(error.exception.code, "RECOVERY_REQUIRED")
+        before_recovery = self.images()
+        self.assertEqual(self.a.read_bytes(), b"first = 10\r\n")
+        self.assertEqual(self.b.read_bytes(), b"second = 20\n")
+        restarted = self.transactions()
+        self.assertIsNone(restarted.receipt(plan.plan_id))
+        (receipt,) = restarted.recover()
+        self.assertEqual(receipt["status"], "committed")
+        self.assertEqual(restarted.apply(replace(plan, expires_at=0)), receipt)
+        self.assertEqual(self.images(), before_recovery)
 
     def test_change_after_journal_before_replace_is_preserved(self):
         adapter = self.transactions()

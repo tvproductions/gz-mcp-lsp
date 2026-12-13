@@ -27,5 +27,5 @@ jobs:
           test -f dist/manual/tools/index.html
           test -f dist/pages/quickstart/index.html
           test ! -e dist/pages/tools/index.html
-          rg -F "$GZ_MCP_LSP_MANUAL_URL" dist/pages/index.html
-          rg -F "$GZ_MCP_LSP_PAGES_TITLE" dist/pages/index.html
+          grep -Fq -- "$GZ_MCP_LSP_MANUAL_URL" dist/pages/index.html
+          grep -Fq -- "$GZ_MCP_LSP_PAGES_TITLE" dist/pages/index.html

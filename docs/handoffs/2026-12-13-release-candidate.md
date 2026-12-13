@@ -44,6 +44,11 @@ own authorization. [Release scope](../../ROADMAP.md)
 
 ## Local evidence and remaining checks
 
+The first hosted docs run built both sites and then failed because the runner
+lacked ripgrep. The follow-up workflow uses standard grep for the same navigation
+checks. Verify both workflows for the latest push.
+[Initial docs run](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49123173056)
+
 - Managed CPython 3.14.10 and uv 0.13.15 on macOS arm64 passed the routine hooks,
   the sdist-to-wheel build, and isolated distribution verification. The routine
   suite ran 197 tests with one platform skip. Both MkDocs 1.6.1 builds passed in

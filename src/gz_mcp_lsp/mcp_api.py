@@ -206,7 +206,7 @@ def create_server(config: Config, session: Session) -> MCPServer:
 
     server = MCPServer(
         "gz-mcp-lsp",
-        version="0.2.0",
+        version="0.2.1",
         lifespan=lifespan,
         log_level="WARNING",
         instructions="Use exact file URIs and zero-based UTF-16 identifier positions.",

@@ -1,5 +1,25 @@
 # Roadmap
 
+## Patch release — 0.2.1
+
+The published baseline is `0.2.0`, annotated tag `v0.2.0` at
+`f1cc226d78d672c5bc79cb2e5484e7a8add0a63f`. The PyPI project description
+embedded in that release still calls it an unpublished candidate. This patch
+corrects the published install instructions under
+[R1 and R5](docs/superpowers/specs/2026-12-13-pre-1.0-release-readiness-design.md#requirements-and-backlog).
+PyPI populates a version's description on its first upload.
+[PyPI upload documentation](https://docs.pypi.org/api/upload/)
+
+- **Scope.** Package the corrected README, align package, lock, MCP and LSP
+  version mirrors, and point the release quickstart to the patch. Runtime
+  behavior, configuration, and dependency pins retain 0.2.0 compatibility.
+  New capabilities and dependency upgrades are outside this patch.
+- **Acceptance.** Inspect the wheel and sdist description metadata and verify
+  they contain the public install instructions. Run the repository gate and
+  strict docs builds. Qualify the retained artifacts from the exact candidate,
+  verify hosted CI, then check the public package description, download
+  digests, registry-installed Codex query and matching docs after publication.
+
 ## Released — 0.2.0
 
 On November 14 the maintainer requested readiness work for PyPI, GitHub Releases,

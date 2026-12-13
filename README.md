@@ -3,8 +3,6 @@
 An independent Python counterpart to Isaac Phi’s mcp-language-server, focused on
 reliable ty-backed semantic navigation for Codex through MCP.
 
-The intended path is:
-
 ```text
 Codex → MCP (stdio) → gz-mcp-lsp → LSP (stdio) → ty server
 ```
@@ -14,12 +12,10 @@ definition, references, diagnostics, hover, rename, file edits, document
 symbols, workspace symbols, and implementations. Requests use exact file
 URIs and zero-based UTF-16 identifier positions.
 
-Rename/edit use operator-enabled preview/apply with workspace containment,
-conflict checks and durable recovery; the design does not promise portable atomic
-multi-file changes. No request-time installation, network service, second language
-server or general-purpose LSP framework is planned. The complete milestone is
-accepted parity, semantic corrections/extensions, real Codex interoperability,
-engineering evidence, then a deliberate stop.
+Rename and file edits require operator enablement. Preview and apply enforce
+workspace containment and conflict checks, with durable recovery for interrupted
+writes. Other processes can observe intermediate states during multi-file edits.
+The adapter runs locally with preinstalled tools.
 
 Read the [revised architectural specification](docs/superpowers/specs/2026-10-28-semantic-navigation-design.md),
 [version-pinned parity assessment](docs/discovery/reference-parity.md),
@@ -29,7 +25,7 @@ Current [design-revision evidence](docs/evidence/2026-10-28-design-revision.md)
 is separate from the historical [initialization evidence](docs/evidence/2026-10-28-initialization.md).
 See the [license review](docs/discovery/licenses.md) for attribution/dependency boundaries.
 
-## Install 0.2.0
+## Install 0.2.1
 
 Install gz-mcp-lsp from PyPI in a fresh CPython 3.14 environment. Install ty
 in a separate environment. The [public quickstart](https://tvproductions.github.io/gz-mcp-lsp/quickstart/)
@@ -37,7 +33,7 @@ walks through the JSON settings and a read-only Codex definition query.
 
 ```bash
 uv venv --managed-python --python 3.14.11 /absolute/path/to/adapter-env
-uv pip install --python /absolute/path/to/adapter-env/bin/python 'gz-mcp-lsp==0.2.0'
+uv pip install --python /absolute/path/to/adapter-env/bin/python 'gz-mcp-lsp==0.2.1'
 uv venv --managed-python --python 3.14.11 /absolute/path/to/ty-env
 uv pip install --python /absolute/path/to/ty-env/bin/python 'ty==1.4.0'
 ```
@@ -50,9 +46,9 @@ adapter environment and `Scripts/ty.exe` in the ty environment. Use
 read-only mode. Ask Codex to find a known Python symbol's definition after the
 server connects.
 
-[PyPI](https://pypi.org/project/gz-mcp-lsp/0.2.0/)
-· [GitHub release](https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.2.0)
-· [Versioned manual](https://gz-mcp-lsp.readthedocs.io/en/v0.2.0/)
+[PyPI](https://pypi.org/project/gz-mcp-lsp/0.2.1/)
+· [GitHub release](https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.2.1)
+· [Versioned manual](https://gz-mcp-lsp.readthedocs.io/en/v0.2.1/)
 
 ## Development
 

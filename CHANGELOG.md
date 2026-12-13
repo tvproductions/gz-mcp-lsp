@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.2.1 — 2026-12-13
+
+- Correct the PyPI project description to show installation from PyPI.
+  Align the versioned quickstart with the patch release.
+
 ## 0.2.0 — 2026-12-13
 
 - Publish the first release on PyPI and GitHub Releases. Deploy the GitHub

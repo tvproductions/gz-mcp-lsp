@@ -1,19 +1,17 @@
 # Quickstart
 
-This walkthrough uses managed CPython 3.14.11, gz-mcp-lsp 0.2.0, and ty 1.4.0.
+This walkthrough uses managed CPython 3.14.11, gz-mcp-lsp 0.2.1, and ty 1.4.0.
 Install both executables before starting Codex. The examples use POSIX paths.
 On Windows, the equivalents are `Scripts/python.exe`, `Scripts/gz-mcp-lsp.exe`,
 and `Scripts/ty.exe` inside their respective environments.
 
 ## Install the adapter and ty
 
-Replace `/absolute/path/to` with a directory you control. Run the PyPI install
-when that version is available. For a local candidate rehearsal, pass the exact
-wheel path instead of `gz-mcp-lsp==0.2.0` to the first `uv pip install` command.
+Replace `/absolute/path/to` with a directory you control.
 
 ```bash
 uv venv --managed-python --python 3.14.11 /absolute/path/to/adapter-env
-uv pip install --python /absolute/path/to/adapter-env/bin/python 'gz-mcp-lsp==0.2.0'
+uv pip install --python /absolute/path/to/adapter-env/bin/python 'gz-mcp-lsp==0.2.1'
 uv venv --managed-python --python 3.14.11 /absolute/path/to/ty-env
 uv pip install --python /absolute/path/to/ty-env/bin/python 'ty==1.4.0'
 ```
@@ -64,7 +62,6 @@ result = run_shared_cli(3)
 Ask Codex to use the `gz-mcp-lsp` definition tool for `run_shared_cli` in
 `consumer.py` at line 2, character 9, using zero-based coordinates and the
 absolute file URI. The result should point to `shared.py` at identifier start
-line 0, character 4, and return the function declaration. The reviewed local
-wheel exercised the same query in the repository's public multi-package fixture.
+line 0, character 4, and return the function declaration.
 
 [Project repository and issue tracker](https://github.com/tvproductions/gz-mcp-lsp)

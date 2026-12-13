@@ -15,7 +15,7 @@ Evaluated October 18, 2026 against starter commit
 `1c107649154b9e62f87be6416f929b8c76234151` and current official Astral
 documentation. Status: proposal for review, not a new adoption requirement or
 an implemented conformance checker. This continues the
-[preserved assessment](../handoffs/2026-10-18-astral-guidance-evaluation.md)
+[preserved assessment](../provenance/gzlite-handoffs/2026-10-18-astral-guidance-evaluation.md)
 without changing its historical wording.
 
 The baseline is explicit and covers the core workflow well. Its main weakness

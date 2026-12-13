@@ -1,9 +1,7 @@
 # Documentation scope
 
-The [implementation handoff](handoff.md) is the current resume point: T0-T11 implemented,
-T12 measured on main but G5 blocked on qualified cognitive scoring; stop before T13. The
-[consolidation record](evidence/2026-11-01-main-consolidation.md) preserves both
-branch histories and the user-selected runtime. Git sync does not waive gaps.
+The [consolidation record](evidence/2026-11-01-main-consolidation.md) preserves
+both branch histories and the user-selected runtime.
 
 [Application settings](configuration.md) documents JSON settings, all nine tools and the mutation contract.
 The [T11 native receipt](evidence/2026-11-01-codex-acceptance.md) records installed
@@ -46,7 +44,9 @@ released v0.9.0 policies with product-owned overrides. They remain binding
 where applicable. Starter evidence predating this product is historical upstream
 evidence, not measurements of gz-mcp-lsp. `STARTER-README.md` and
 `STARTER-AGENTS.md` preserve original context; their relative links were written
-for the starter root. Product instructions take precedence on product scope.
+for the starter root. Product instructions take precedence on product scope. The [publisher
+provenance archive](provenance/gzlite-handoffs/INDEX.md) preserves nine
+exact inherited records outside project resume discovery.
 Template-only helper code, helper tests/resources and X-Plane packaging were
 removed from the product; they remain in the generated initial commit and the
 published starter. Use a separate released starter checkout for adoption commands.

@@ -3,10 +3,6 @@
 An independent Python counterpart to Isaac Phi’s mcp-language-server, focused on
 reliable ty-backed semantic navigation for Codex through MCP.
 
-**Status: plan approved on 2026-11-01; implementation complete through T11; the T12 cognitive check passes at ceiling 15.
-All nine tools have installed MCP/ty evidence and actual Codex invocation/approval checks;
-the full milestone remains unaccepted.**
-
 The intended path is:
 
 ```text
@@ -25,15 +21,6 @@ multi-file changes. No request-time installation, network service, second langua
 server or general-purpose LSP framework is planned. The complete milestone is
 accepted parity, semantic corrections/extensions, real Codex interoperability,
 engineering evidence, then a deliberate stop.
-
-Continue from the [project handoff](docs/handoff.md). The current discussion is
-pre-1.0 release readiness for PyPI, GitHub releases, GitHub Pages and Read the Docs,
-with a proposed version of at least 0.2.0; package metadata remains 0.1.0.
-The qualified cognitive check passes across `src`, `tests` and `tools`. Final
-engineering acceptance reconciliation and T13 remain open.
-See the [cognitive measurement receipt](docs/evidence/2026-12-06-cognitive-baseline.md).
-See the [releasability assessment](docs/evidence/2026-11-14-releasability-assessment.md) and
-[T11 acceptance evidence](docs/evidence/2026-11-01-codex-acceptance.md) for verification limits.
 
 Read the [revised architectural specification](docs/superpowers/specs/2026-10-28-semantic-navigation-design.md),
 [version-pinned parity assessment](docs/discovery/reference-parity.md),
@@ -79,9 +66,8 @@ complete authorized declaration source and saved-byte generation checks. See
 [navigation evidence](docs/evidence/2026-11-01-navigation.md) and
 [pull-diagnostic evidence](docs/evidence/2026-11-01-diagnostics.md). See the [T4 receipt](docs/evidence/2026-11-01-documents-hover.md)
 and [actual Codex checkpoint](docs/evidence/2026-11-01-codex-feasibility.md).
-There is no published installation, PyPI release or tag. Local Windows x86_64
-and Linux x86_64 gates pass; verify hosted platform results for the exact branch
-commit through the Actions link in the handoff.
+This installation path uses a locally built development wheel. The
+[CI workflow](.github/workflows/check.yml) defines the supported hosted checks.
 
 ## Codex registration (development)
 

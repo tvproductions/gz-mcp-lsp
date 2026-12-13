@@ -7,29 +7,13 @@ engineering policies in `docs/engineering/`, `docs/baseline-policy.md` and
 `docs/versioning.md` remain authoritative. Historical starter implementation
 instructions do not make its helper part of this product.
 
-## Current boundary
+## Project authority
 
-The user approved the revised plan on 2026-11-01 and directed execution of T0â€“T13
-within its linked specification. Implement all six reference tools (definition,
-references, diagnostics, hover, rename_symbol, edit_file) and the three bounded
-semantic extensions under the approved contracts and acceptance gates.
-Read `docs/superpowers/specs/2026-10-28-semantic-navigation-design.md`,
-`docs/discovery/reference-parity.md`, `docs/discovery/acceptance-matrix.md` and
-`docs/superpowers/plans/2026-10-28-reference-parity.md`. They are approved execution
-artifacts; see `docs/evidence/2026-11-01-execution.md` for approval, progress and
-remaining acceptance gaps. Resume through docs/handoff.md, one bounded stage
-per session; T11 is implemented; T12 measurements and current native evidence are recorded,
-and the locked `gz-mindload` 0.1.1 scorer passed qualification and the full corpus
-at ceiling 15. Final engineering acceptance reconciliation and T13 remain open.
-On November 14 the user directed pre-1.0 consumability discussion/design for PyPI,
-GitHub releases, GitHub Pages and Read the Docs, with a version of at least 0.2.0
-and cognitive qualification retained as an open gap. Resume that discussion from
-the handoff; do not stop independent readiness work at the unavailable engine or
-claim strict G5 passed. Metadata remains 0.1.0 until the bump is implemented.
-The user expects version advancement at completed backlog boundaries; the starter
-is handling its own shared policy correction separately. No starter changes,
-new publication implementation, tag or release follows from this handoff request.
-Earlier planning-only receipts remain historical.
+The approved product scope and acceptance criteria live in the
+[design specification](docs/superpowers/specs/2026-10-28-semantic-navigation-design.md),
+[parity assessment](docs/discovery/reference-parity.md),
+[acceptance matrix](docs/discovery/acceptance-matrix.md) and
+[implementation plan](docs/superpowers/plans/2026-10-28-reference-parity.md).
 
 Use adopted Superpowers for feature design and gz-skills gzs-router for portable
 engineering selection. The user explicitly selected lite through gzs-project-setup.
@@ -81,9 +65,8 @@ uv run --locked python tools/verify_distribution.py
 
 The four hooks are Ruff check, Ruff format, ty and unittest. The unittest hook
 runs tests/, including distribution, protocol, semantic/installed integrations
-and pure edit-planning tests. T0-T11 are implemented; runtime mutations remain
-disabled by default and unsupported on Windows. The final sync response records
-T11's exact-commit three-platform CI; T12/T13 strict acceptance remains pending.
+and pure edit-planning tests. Runtime mutations require explicit enablement and
+remain unsupported on Windows.
 Inherited utility tests remain outside routine CI and run explicitly:
 `uv run --locked --group hygiene python -m unittest discover -s tools/engineering -p 'test_*.py' -v`.
 Verify relevant effective configuration, interpreter/tool provenance and artifacts
@@ -160,25 +143,3 @@ version agreement, completed/remaining/deferred work and publication status.
 A selected target does not assert readiness or authorize publication. Use the
 canonical policy's required-version-decision-procedure; keep the record in
 existing project authorities rather than creating another tracker.
-
-### Historical November 1, 2026 local release-accounting review
-
-This historical review predates the November 14 readiness direction in ROADMAP.md
-and docs/handoff.md; that newer scope and at-least-0.2.0 direction remain current.
-
-Development metadata is 0.1.0; no local release tags or GitHub releases were found
-on 2026-11-01. The approved reference-parity plan and docs/handoff.md retain the
-T0-T13 acceptance scope (T11 implemented; T12/T13 pending at audit). Keep that
-first-release scope explicit in ROADMAP.md; do not infer a minor bump from task
-count. The inherited docs/versioning.md describes the starter, not this product
-release history. Future work outside the selected first-release requirements needs
-a separate release disposition.
-
-Reviewed source: starter base commit
-`8d090f88bf45b9a755808a62c1445beeb005daff` plus the authorized, uncommitted
-0.8.1 clarification. This is development guidance, not a published template
-upgrade. Reviewed `docs/versioning.md` SHA-256:
-`960cc4052cb87696980be23a393553079f254ac8105240dbcbac5244a52c4460`;
-`templates/AGENTS.skills-first.md` SHA-256:
-`0383bc3330756600b2d9e0ae2393af0143836b7e6bc3b5b8d407e39f361b51b4`.
-No adoption lock, component pin, plugin activation or product version is changed.

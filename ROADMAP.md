@@ -33,6 +33,12 @@ govern the future target of at least 0.2.0, with strict G5, T13 and release
 preparation still open.
 See the [December 7 maintenance receipt](docs/evidence/2026-12-07-dependency-update.md).
 
+The December 13 documentation cleanup clarifies product planning authority and
+archives inherited starter records. It changes no public contract and adds no
+release requirement. GitHub still listed no product tags or releases, and the
+PyPI product lookup returned 404. The development version remains 0.1.0 while
+the consumability scope and its acceptance gates are pending.
+
 ## Historical initial development scope: 0.1.0
 
 The following retains the earlier first-release decision; the direction above

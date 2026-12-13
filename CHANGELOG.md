@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Clarify the product's planning authorities and archive nine inherited GZ Lite
+  handoffs in `docs/provenance/gzlite-handoffs/` with their contents intact.
+
 - Refresh the MCP SDK's transitive dependencies to HTTPX2 and HTTPCore2 2.18.1
   and Uvicorn 0.56.0. Reconcile project-only duplicate plugin settings through
   GZ Lite 0.19.0.

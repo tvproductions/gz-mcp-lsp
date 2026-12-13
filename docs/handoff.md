@@ -11,9 +11,11 @@ records first-release acceptance.
 The [pending 0.2.2 patch](../ROADMAP.md#pending-patch--022) repairs the
 engineering guide and mutation recovery, including failure to persist the
 final commit decision. The local gate passed with 202 tests and one platform
-skip. Review the patch on `release/0.2.2` and use the read-only candidate
-workflow to qualify its exact artifacts. Published install instructions
-still describe 0.2.1.
+skip. Candidate branch `release/0.2.2` passed three-platform CI and the artifact
+rehearsal at `952ec6e`. The maintainer authorized integration and publication.
+The install instructions and changelog are aligned for `0.2.2`. Qualify the
+final integrated commit before tagging and promoting its reviewed artifacts.
+[Branch rehearsal](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49141633608)
 
 GitHub's description now matches the package summary. Dependabot PRs
 [#6](https://github.com/tvproductions/gz-mcp-lsp/pull/6) and

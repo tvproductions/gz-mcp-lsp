@@ -27,8 +27,9 @@ commit decision fails. The guide ships in the source archive.
 - **Remaining release acceptance.** Qualify the retained artifacts on the
   exact commit and verify hosted CI and delivery through the established
   release workflow.
-- **Publication.** `0.2.2` is the pending target. Public install instructions
-  continue to use the published release.
+- **Publication.** The maintainer authorized integration and publication of
+  `0.2.2` on December 13, 2026. The release instructions select `0.2.2` for
+  delivery after qualification.
 
 ## Patch release — 0.2.1
 

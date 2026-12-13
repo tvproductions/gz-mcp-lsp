@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.2.2 — 2026-12-13
+
 - Preserve completed rollback outcomes across a crash. Rebuild missing receipts
   and restore mutation lockout when the saved outcome requires operator recovery.
 - Roll back when the saved journal still shows a commit in progress. Report

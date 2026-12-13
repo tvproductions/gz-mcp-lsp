@@ -1,5 +1,8 @@
 # Project handoff
 
+The [post-0.2.3 handoff](handoffs/2026-12-13-post-0.2.3.md) is the current
+resume point.
+
 ## Current state — December 13, 2026
 
 The latest published version is `0.2.3`, tagged at

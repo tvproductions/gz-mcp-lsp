@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Advance the unpublished product to 0.2.0 for the first consumer release.
+  Document how to install the local candidate and register the default read-only
+  adapter with a separately provisioned ty. Add project URLs and verify that
+  the source archive retains the CLI source and build and test inputs.
+
 - Clarify the product's planning authorities and archive nine inherited GZ Lite
   handoffs in `docs/provenance/gzlite-handoffs/` with their contents intact.
 

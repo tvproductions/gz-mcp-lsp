@@ -1,7 +1,7 @@
 [project]
 name = "gz-mcp-lsp"
-version = "0.1.0"
-description = "LSP-to-MCP semantic navigation and guarded source changes (in development)"
+version = "0.2.0"
+description = "ty-backed semantic navigation and guarded Python source changes for Codex over MCP"
 readme = "README.md"
 requires-python = ">=3.14,<3.15"
 license = "MIT"
@@ -12,6 +12,11 @@ dependencies = [
 
 [project.scripts]
 gz-mcp-lsp = "gz_mcp_lsp.cli:main"
+
+[project.urls]
+Repository = "https://github.com/tvproductions/gz-mcp-lsp"
+Issues = "https://github.com/tvproductions/gz-mcp-lsp/issues"
+Releases = "https://github.com/tvproductions/gz-mcp-lsp/releases"
 
 [build-system]
 requires = ["uv_build==0.13.13"]
@@ -26,8 +31,8 @@ python-downloads-json-url = "https://raw.githubusercontent.com/astral-sh/uv/093e
 source-include = ["tests/**", "tools/**", "docs/**", "AGENTS.md", "AGENTS-gzlite.MD",
                   "CHANGELOG.md", "CONTRIBUTING.md", "SECURITY.md", ".python-version",
                   "uv.lock", ".pre-commit-config.yaml", ".github/**",
-                  ".gzlite/bundle.lock.json", ".codex/config.toml", ".agents/**",
-                  ".claude-plugin/marketplace.json", "bundle.json"]
+                  ".gzlite/bundle.lock.json", "bundle.json"]
+source-exclude = ["docs/provenance/gzlite-handoffs/**"]
 
 [tool.ruff]
 target-version = "py314"

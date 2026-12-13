@@ -45,7 +45,7 @@ where applicable. Starter evidence predating this product is historical upstream
 evidence, not measurements of gz-mcp-lsp. `STARTER-README.md` and
 `STARTER-AGENTS.md` preserve original context; their relative links were written
 for the starter root. Product instructions take precedence on product scope. The [publisher
-provenance archive](provenance/gzlite-handoffs/INDEX.md) preserves nine
+provenance archive](https://github.com/tvproductions/gz-mcp-lsp/blob/bb45ea89a19953ff556edd1b67f37f5218414876/docs/provenance/gzlite-handoffs/INDEX.md) preserves nine
 exact inherited records outside project resume discovery.
 Template-only helper code, helper tests/resources and X-Plane packaging were
 removed from the product; they remain in the generated initial commit and the

@@ -2,6 +2,11 @@
 
 ## Current state — December 13, 2026
 
+Observed at **18:02 UTC** on `main`. The starting checkout was clean and
+matched `origin/main` at `1373e70fc5d5da0d6cd21af7dd95c8b0e9547816`.
+[Product CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49143537739)
+· [Docs CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49143537876)
+
 The latest published version is `0.2.2`, tagged at
 `091dae070de3152e69d07b8bfa7d53a44ed0c274`. It repairs the active engineering
 guide and mutation recovery, including failure to persist the final commit
@@ -9,8 +14,19 @@ decision. The [roadmap](../ROADMAP.md#patch-release--022) records the exact
 commit checks, reviewed manifest and public delivery. The first-release
 [handoff](handoffs/2026-12-13-release-candidate.md) remains historical.
 
-No next product version is selected. The separate Read the Docs `latest`
-preview still serves 0.2.1. The tagged and stable manuals serve 0.2.2.
+The `latest` documentation preview now builds from `main` and its public
+quickstart installs `0.2.2`. The documentation root redirects to that preview.
+GitHub Pages and the tagged and stable manuals serve `0.2.2` as well.
+[Latest preview build](https://app.readthedocs.org/projects/gz-mcp-lsp/builds/36615778/)
+
+## Resume point
+
+Continue on the primary `main` checkout. The 0.2.2 release and its documentation
+follow-up are complete. There is no selected follow-on product scope or
+unpublished version. Package, lock, MCP and LSP version mirrors agree on `0.2.2`.
+On the next maintenance request, verify its current issue or scope before editing.
+Keep Backplane disabled and preserve the existing JSON configuration, stdio
+transport and operator-controlled mutation contract.
 
 GitHub's description now matches the package summary. Dependabot PRs
 [#6](https://github.com/tvproductions/gz-mcp-lsp/pull/6) and
@@ -26,9 +42,15 @@ a broken relative link in `docs/STARTER-README.md`. The project hook and CI
 remain the acceptance path.
 
 The locked ty 1.4.0 project check passed. The separate GZ Lite 0.22.0 strict
-profile reports 129 diagnostics on 0.2.2. Strict-profile adoption
-remains a maintenance follow-up. [GZ Lite #30](https://github.com/tvproductions/gzlite/issues/30)
-tracks upstream verifier compatibility.
+profile reports 129 diagnostics on 0.2.2. Strict-profile adoption remains a
+maintenance follow-up. [GZ Lite #30](https://github.com/tvproductions/gzlite/issues/30)
+remains open for optional verifier compatibility. The project gate continues
+to use the four existing hooks. When adopting a future starter revision,
+carry forward the [project-maintained policy links](README.md#documentation-scope).
+
+The current toolchain is managed CPython 3.14.11 and uv 0.13.15, with ty 1.4.0
+and MCP 2.3.0 from the lock. The [maintenance receipt](evidence/2026-12-13-dependency-update.md)
+records provenance and same-day dependency verification.
 
 ## Historical resume point — December 6, 2026 (America/Chicago)
 
@@ -78,7 +100,7 @@ the isolated semantic test fixture, and the stricter upstream ty profile trial
 reported 128 diagnostics. The current project gate remains in force. No tag
 or public publication of gz-mcp-lsp is authorized.
 
-## Findings and proposed work
+### Historical findings and proposed work
 
 The [assessment](evidence/2026-11-14-releasability-assessment.md) contains source
 references, service observations and recommendations. Carry forward:
@@ -99,7 +121,7 @@ references, service observations and recommendations. Carry forward:
   documentation; publication automation; rehearsal and registry-installed proof.
   These are recommendations, not completed or implementation-approved backlog.
 
-## Existing evidence and boundaries
+### Historical evidence and boundaries
 
 - [November 14 native receipt](evidence/2026-11-14-native-acceptance.md) and JSON:
   Codex 0.169.0/default gpt-6.1-sol with ty 0.0.104; fresh runtime-only installation
@@ -130,7 +152,7 @@ The runtime [specification](superpowers/specs/2026-10-28-semantic-navigation-des
 contracts. [ROADMAP.md](../ROADMAP.md) records the newer readiness direction and
 current metadata separately from the unimplemented target.
 
-## Environment and verification
+### Historical environment and verification
 
 Managed CPython **3.14.10**, standalone build **20261201**; uv/uv_build **0.13.13**,
 uv minimum **>=0.13.6**; MCP **2.3.0**; Ruff **0.17.6**; ty **1.2.0**.

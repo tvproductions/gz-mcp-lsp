@@ -38,14 +38,16 @@ commit decision fails. The guide ships in the source archive.
   publication on December 13, 2026. The GitHub and PyPI downloads matched
   the qualified files byte for byte. A fresh PyPI install passed the Codex
   definition query with the exact URI, identifier start and full declaration.
-  GitHub Pages and the tagged and stable manuals serve 0.2.2. The separate
-  Read the Docs `latest` preview still served 0.2.1 at closeout.
+  GitHub Pages and the tagged and stable manuals serve 0.2.2. The Read the Docs
+  `latest` preview was rebuilt from `main` at `1373e70` and its public quickstart
+  also installs 0.2.2.
   [Promotion](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49142856174)
   · [GitHub release](https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.2.2)
   · [PyPI](https://pypi.org/project/gz-mcp-lsp/0.2.2/)
   · [Pages run](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49143059441)
   · [Tagged manual build](https://app.readthedocs.org/projects/gz-mcp-lsp/builds/36615672/)
   · [Stable manual build](https://app.readthedocs.org/projects/gz-mcp-lsp/builds/36615671/)
+  · [Latest preview build](https://app.readthedocs.org/projects/gz-mcp-lsp/builds/36615778/)
 
 ## Patch release — 0.2.1
 

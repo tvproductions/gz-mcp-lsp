@@ -2,29 +2,21 @@
 
 ## Current state — December 13, 2026
 
-Observed at **18:02 UTC** on `main`. The starting checkout was clean and
-matched `origin/main` at `1373e70fc5d5da0d6cd21af7dd95c8b0e9547816`.
-[Product CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49143537739)
-· [Docs CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49143537876)
+The latest published version is `0.2.3`, tagged at
+`567c75f742d86ad39da6cd4633eeaf6d2fa8e215`. The patch adopts strict ty through
+the existing hook and repairs the fixture configuration and policy links.
+The [roadmap](../ROADMAP.md#patch-release--023) records the exact-commit checks,
+artifact manifest, native Codex acceptance and registry-installed quickstart.
 
-The latest published version is `0.2.2`, tagged at
-`091dae070de3152e69d07b8bfa7d53a44ed0c274`. It repairs the active engineering
-guide and mutation recovery, including failure to persist the final commit
-decision. The [roadmap](../ROADMAP.md#patch-release--022) records the exact
-commit checks, reviewed manifest and public delivery. The first-release
-[handoff](handoffs/2026-12-13-release-candidate.md) remains historical.
-
-The `latest` documentation preview now builds from `main` and its public
-quickstart installs `0.2.2`. The documentation root redirects to that preview.
-GitHub Pages and the tagged and stable manuals serve `0.2.2` as well.
-[Latest preview build](https://app.readthedocs.org/projects/gz-mcp-lsp/builds/36615778/)
+GitHub Pages and the tagged and stable manuals serve `0.2.3`. The documentation
+root redirects to the `latest` preview, which also serves the updated quickstart.
+[Latest preview build](https://app.readthedocs.org/projects/gz-mcp-lsp/builds/36616319/)
 
 ## Resume point
 
-Continue on the primary `main` checkout. The 0.2.2 release and its documentation
-follow-up are complete. [0.2.3 maintenance](../ROADMAP.md#pending-maintenance--023)
-selects strict ty adoption and the project-side verifier corrections.
-Package, lock, MCP and LSP version mirrors agree on unpublished `0.2.3`.
+Continue on the primary `main` checkout. Package, lock, MCP and LSP version
+mirrors agree on published `0.2.3`. The roadmap has no selected follow-on
+release.
 
 GitHub's description now matches the package summary. Dependabot PRs
 [#6](https://github.com/tvproductions/gz-mcp-lsp/pull/6) and

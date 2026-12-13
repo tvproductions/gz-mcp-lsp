@@ -1,6 +1,6 @@
 # Roadmap
 
-## Pending maintenance — 0.2.3
+## Patch release — 0.2.3
 
 The published baseline is [0.2.2](https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.2.2),
 tagged at `091dae070de3152e69d07b8bfa7d53a44ed0c274`. The patch addresses
@@ -18,18 +18,37 @@ settings and saved recovery formats retain their existing contracts.
   contracts, C901, Lizard, and qualified cognitive checks passed. The local
   adapter recovered both an interrupted replacement and a committed decision
   produced by 0.2.2, preserving the expected bytes and modes.
-- **Remaining.** Hosted checks and release qualification are pending. The
-  optional GZ Lite 0.22.0 verifier stops on the historical starter README.
+- **Optional verifier.** GZ Lite 0.22.0 stops on the historical starter README.
   A disposable copy with the ten archived Markdown documents reduced to
   headings passed the link check and reached a second blocker. The verifier
   requires its own exact unittest hook. This adopter uses the project's
   existing direct unittest hook. Archive and hook compatibility require
   upstream support.
-- **Version and publication.** Package, lock, MCP and LSP metadata agree on
-  `0.2.3`. The maintainer authorized publication to GitHub and PyPI and
-  deployment of the versioned docs once the release checks pass. The patch is
-  unpublished at this checkpoint. New capabilities, native plugin changes,
-  and starter version advancement are outside this scope.
+- **Final qualification.** Annotated tag `v0.2.3` resolves to
+  `567c75f742d86ad39da6cd4633eeaf6d2fa8e215`. Product CI passed on Linux,
+  macOS, and Windows. Docs CI and the retained artifact rehearsal also passed.
+  The exact hosted wheel passed seven native Codex read calls, disabled and
+  declined write controls, approved rename and edit, and four process-cleanup
+  scenarios. The reviewed manifest SHA-256 is
+  `f2d2b55febea90614c48c05e2a82a4a0341b4cfd420674a53689713316b88da6`.
+  [Product CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49146565306)
+  · [Docs CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49146565360)
+  · [Candidate artifact](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49146565329/artifacts/16690077025)
+- **Public delivery.** The maintainer authorized publication on December 13,
+  2026. GitHub and PyPI served byte-for-byte copies of the reviewed artifacts.
+  A fresh PyPI install completed the documented Codex definition query with
+  the exact URI, identifier start and complete declaration. The Pages quickstart
+  links to the tagged manual. The tagged, stable and latest manuals serve 0.2.3.
+  [Promotion](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49146831774)
+  · [GitHub release](https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.2.3)
+  · [PyPI](https://pypi.org/project/gz-mcp-lsp/0.2.3/)
+  · [Pages deployment](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49146850569)
+  · [Tagged manual build](https://app.readthedocs.org/projects/gz-mcp-lsp/builds/36616254/)
+  · [Stable manual build](https://app.readthedocs.org/projects/gz-mcp-lsp/builds/36616253/)
+  · [Latest preview build](https://app.readthedocs.org/projects/gz-mcp-lsp/builds/36616319/)
+- **Version and scope.** Package, lock, MCP and LSP metadata agree on `0.2.3`.
+  New capabilities, native plugin changes, and starter version advancement
+  were outside this patch.
 
 ## Patch release — 0.2.2
 

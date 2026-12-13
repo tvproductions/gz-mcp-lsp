@@ -51,6 +51,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          test "$GITHUB_REF_PROTECTED" = true
           [[ "$CANDIDATE_RUN" =~ ^[1-9][0-9]*$ ]]
           [[ "$EXPECTED_COMMIT" =~ ^[0-9a-f]{40}$ ]]
           [[ "$RELEASE_TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
@@ -62,8 +63,8 @@ jobs:
               .path == ".github/workflows/release-candidate.yml" and .event == "workflow_dispatch"
             ' > /dev/null
           gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/check.yml/runs" \
-            -f head_sha="$EXPECTED_COMMIT" -f status=success | jq -e --arg commit "$EXPECTED_COMMIT" '
-              any(.workflow_runs[]; .head_sha == $commit and .conclusion == "success")
+            -f head_sha="$EXPECTED_COMMIT" -f status=success -f event=push | jq -e --arg commit "$EXPECTED_COMMIT" '
+              any(.workflow_runs[]; .head_sha == $commit and .conclusion == "success" and .event == "push")
             ' > /dev/null
           case "$RELEASE_CHANNEL" in
             github) environments=(github-release) ;;
@@ -121,28 +122,40 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           test "$(git ls-remote --exit-code origin "refs/tags/$RELEASE_TAG^{}" | cut -f1)" = "$EXPECTED_COMMIT"
-          status=$(curl --silent --show-error --max-time 30 -H "Authorization: Bearer $GH_TOKEN" \
-            -o "$RUNNER_TEMP/github-release.json" -w '%{http_code}' \
-            "https://api.github.com/repos/$GITHUB_REPOSITORY/releases/tags/$RELEASE_TAG")
-          case "$status" in
-            200)
-              jq -e '.draft == false and .prerelease == false' "$RUNNER_TEMP/github-release.json" >/dev/null
-              jq '[.assets[] | {key: .name, value: (.digest | sub("^sha256:"; ""))}] | from_entries' \
-                "$RUNNER_TEMP/github-release.json" > "$RUNNER_TEMP/published.json"
-              ;;
-            404) printf '{}\n' > "$RUNNER_TEMP/published.json" ;;
-            *) printf 'GitHub release lookup returned HTTP %s\n' "$status" >&2; exit 1 ;;
-          esac
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100" | jq -c --arg tag "$RELEASE_TAG" '
+            [.[][] | select(.tag_name == $tag)] |
+            if length > 1 then error("more than one release matches the tag") else .[0] end
+            ' > "$RUNNER_TEMP/github-release.json"
+          release_id=$(jq -r '.id // empty' "$RUNNER_TEMP/github-release.json")
+          jq -e '. == null or (.prerelease == false and (.draft | type == "boolean"))' \
+            "$RUNNER_TEMP/github-release.json" >/dev/null
+          jq -e 'any(.assets[]?; .state != "uploaded") | not' "$RUNNER_TEMP/github-release.json" >/dev/null || {
+            printf 'Release has an unfinished asset upload. Resolve it before retrying.\n' >&2
+            exit 1
+          }
+          jq '[.assets[]? | {key: .name, value: (.digest | sub("^sha256:"; ""))}] | from_entries' \
+            "$RUNNER_TEMP/github-release.json" > "$RUNNER_TEMP/published.json"
           uv run --no-project --managed-python --python 3.14.10 python tools/release_artifacts.py missing \
             candidate "$EXPECTED_COMMIT" "$RELEASE_TAG" "$MANIFEST_SHA256" "$RUNNER_TEMP/published.json" \
             --with-manifest > "$RUNNER_TEMP/missing-assets"
-          files=()
-          while IFS= read -r name; do files+=("candidate/$name"); done < "$RUNNER_TEMP/missing-assets"
-          if [[ "$status" == 404 ]]; then
-            gh release create "$RELEASE_TAG" "${files[@]}" --repo "$GITHUB_REPOSITORY" \
-              --verify-tag --target "$EXPECTED_COMMIT" --generate-notes
-          elif ((${#files[@]})); then
-            gh release upload "$RELEASE_TAG" "${files[@]}" --repo "$GITHUB_REPOSITORY"
+          draft=$(jq -r '.draft // false' "$RUNNER_TEMP/github-release.json")
+          if [[ -z "$release_id" ]]; then
+            release_id=$(gh api --method POST "repos/$GITHUB_REPOSITORY/releases" \
+              -f tag_name="$RELEASE_TAG" -f target_commitish="$EXPECTED_COMMIT" \
+              -F generate_release_notes=true -F draft=true --jq '.id')
+            draft=true
+          fi
+          [[ "$release_id" =~ ^[1-9][0-9]*$ ]]
+          while IFS= read -r name; do
+            curl --silent --show-error --fail-with-body --max-time 180 \
+              -H "Authorization: Bearer $GH_TOKEN" -H 'Content-Type: application/octet-stream' \
+              --data-binary "@candidate/$name" \
+              "https://uploads.github.com/repos/$GITHUB_REPOSITORY/releases/$release_id/assets?name=$name" \
+              > /dev/null
+          done < "$RUNNER_TEMP/missing-assets"
+          if [[ "$draft" == true ]]; then
+            gh api --method PATCH "repos/$GITHUB_REPOSITORY/releases/$release_id" -F draft=false \
+              | jq -e '.draft == false' >/dev/null
           fi
   pypi:
     needs: verify

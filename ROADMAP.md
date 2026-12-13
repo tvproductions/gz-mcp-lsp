@@ -73,7 +73,11 @@ channel can upload. Each publishing job uses its own protected environment.
 Actionlint 1.7.12 and seven offline manifest tests passed. The tests cover the
 unchanged artifact set, commit and tag mismatches, a substituted manifest,
 changed or extra files, and partial publication with matching or conflicting
-digests. Hosted rehearsal and publisher configuration remain pending.
+digests. The local review corrected artifact staging, protected-branch and exact
+push-CI checks, and recovery of a matching interrupted draft. An offline GitHub
+rehearsal resumed the same draft ID and refused a conflicting digest before an
+upload. The hosted candidate workflow downloads and verifies its own handoff
+with read permissions. Hosted runs and publisher configuration remain pending.
 
 ## Historical initial development scope: 0.1.0
 

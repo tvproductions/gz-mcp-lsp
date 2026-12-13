@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Adopt GZ Lite v0.22.0 with project-scoped Codex preparation, Superpowers
+  v7.1.0 and gz-skills v0.16.0. The shared handoff workflow now runs Git sync
+  by default and accepts `handoff only` for a local save.
+
 - Clarify the product's planning authorities and archive nine inherited GZ Lite
   handoffs in `docs/provenance/gzlite-handoffs/` with their contents intact.
 

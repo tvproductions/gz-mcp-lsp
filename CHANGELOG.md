@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Refresh managed CPython to 3.14.11, uv and uv_build to 0.13.15, Ruff to
+  0.17.7, ty to 1.4.0, and ten transitive dependencies. Align the CI,
+  Read the Docs and quickstart pins with the maintained toolchain.
+
 - Adopt GZ Lite v0.22.0 with project-scoped Codex preparation, Superpowers
   v7.1.0 and gz-skills v0.16.0. The shared handoff workflow now runs Git sync
   by default and accepts `handoff only` for a local save.

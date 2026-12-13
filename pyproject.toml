@@ -19,13 +19,13 @@ Issues = "https://github.com/tvproductions/gz-mcp-lsp/issues"
 Releases = "https://github.com/tvproductions/gz-mcp-lsp/releases"
 
 [build-system]
-requires = ["uv_build==0.13.13"]
+requires = ["uv_build==0.13.15"]
 build-backend = "uv_build"
 
 [tool.uv]
 required-version = ">=0.13.6"
 python-preference = "only-managed"
-python-downloads-json-url = "https://raw.githubusercontent.com/astral-sh/uv/093e301bd35d6fa65f4d3498389c8b13478cdd72/crates/uv-python-managed/download-metadata.json"
+python-downloads-json-url = "https://raw.githubusercontent.com/astral-sh/uv/4beab086383cda16c11141168a697f9ef11197db/crates/uv-python-managed/download-metadata.json"
 
 [tool.uv.build-backend]
 source-include = ["tests/**", "tools/**", "docs/**", "AGENTS.md", "AGENTS-gzlite.MD",
@@ -45,8 +45,8 @@ select = ["E4", "E7", "E9", "F", "I", "UP", "B", "SIM", "RUF"]
 [dependency-groups]
 docs = ["mkdocs==1.6.1"]
 dev = [
-    "ruff==0.17.6",
-    "ty==1.2.0",
+    "ruff==0.17.7",
+    "ty==1.4.0",
     "pre-commit==4.7.0",
 ]
 hygiene = [

@@ -37,11 +37,11 @@ Build the candidate from a checkout with `uv build --no-sources`. Using CPython
 unpublished.
 
 ```bash
-uv venv --managed-python --python 3.14.10 /absolute/path/to/adapter-env
+uv venv --managed-python --python 3.14.11 /absolute/path/to/adapter-env
 uv pip install --python /absolute/path/to/adapter-env/bin/python \
   dist/gz_mcp_lsp-0.2.0-py3-none-any.whl
-uv venv --managed-python --python 3.14.10 /absolute/path/to/ty-env
-uv pip install --python /absolute/path/to/ty-env/bin/python 'ty==1.2.0'
+uv venv --managed-python --python 3.14.11 /absolute/path/to/ty-env
+uv pip install --python /absolute/path/to/ty-env/bin/python 'ty==1.4.0'
 ```
 
 On Windows, use `Scripts/python.exe` and `Scripts/gz-mcp-lsp.exe` in the
@@ -54,7 +54,7 @@ server connects.
 
 ## Development
 
-Use uv >=0.13.6 and managed CPython 3.14.10. CI pins uv 0.13.13. The exact interpreter
+Use uv >=0.13.6 and managed CPython 3.14.11. CI pins uv 0.13.15. The exact interpreter
 is in `.python-version`; dependencies and tools are resolved in `uv.lock`. This is a
 standalone `src/gz_mcp_lsp` package using uv_build. The unpublished `0.2.0`
 candidate has a separate version from GZ Lite.

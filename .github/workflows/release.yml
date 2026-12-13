@@ -88,10 +88,10 @@ jobs:
           path: candidate
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          version: '0.13.13'
-          python-version: '3.14.10'
+          version: '0.13.15'
+          python-version: '3.14.11'
           enable-cache: false
-      - run: uv run --no-project --managed-python --python 3.14.10 python tools/release_artifacts.py verify candidate "$EXPECTED_COMMIT" "$RELEASE_TAG" "$MANIFEST_SHA256"
+      - run: uv run --no-project --managed-python --python 3.14.11 python tools/release_artifacts.py verify candidate "$EXPECTED_COMMIT" "$RELEASE_TAG" "$MANIFEST_SHA256"
   github:
     needs: verify
     if: inputs.channel == 'github' || inputs.channel == 'both'
@@ -113,8 +113,8 @@ jobs:
           path: candidate
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          version: '0.13.13'
-          python-version: '3.14.10'
+          version: '0.13.15'
+          python-version: '3.14.11'
           enable-cache: false
       - name: Publish or resume GitHub release
         shell: bash
@@ -135,7 +135,7 @@ jobs:
           }
           jq '[.assets[]? | {key: .name, value: (.digest | sub("^sha256:"; ""))}] | from_entries' \
             "$RUNNER_TEMP/github-release.json" > "$RUNNER_TEMP/published.json"
-          uv run --no-project --managed-python --python 3.14.10 python tools/release_artifacts.py missing \
+          uv run --no-project --managed-python --python 3.14.11 python tools/release_artifacts.py missing \
             candidate "$EXPECTED_COMMIT" "$RELEASE_TAG" "$MANIFEST_SHA256" "$RUNNER_TEMP/published.json" \
             --with-manifest > "$RUNNER_TEMP/missing-assets"
           draft=$(jq -r '.draft // false' "$RUNNER_TEMP/github-release.json")
@@ -179,8 +179,8 @@ jobs:
           path: candidate
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
-          version: '0.13.13'
-          python-version: '3.14.10'
+          version: '0.13.15'
+          python-version: '3.14.11'
           enable-cache: false
       - name: Select only unpublished package files
         id: files
@@ -194,7 +194,7 @@ jobs:
             404) printf '{}\n' > "$RUNNER_TEMP/published.json" ;;
             *) printf 'PyPI lookup returned HTTP %s\n' "$status" >&2; exit 1 ;;
           esac
-          uv run --no-project --managed-python --python 3.14.10 python tools/release_artifacts.py missing \
+          uv run --no-project --managed-python --python 3.14.11 python tools/release_artifacts.py missing \
             candidate "$EXPECTED_COMMIT" "$RELEASE_TAG" "$MANIFEST_SHA256" "$RUNNER_TEMP/published.json" \
             > "$RUNNER_TEMP/missing-assets"
           mkdir upload

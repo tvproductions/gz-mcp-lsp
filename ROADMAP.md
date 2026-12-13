@@ -23,11 +23,13 @@ records the next acceptance checks.
   establish the development baseline. Consumer packaging and onboarding (R1) and
   documentation builds (R2) passed their branch checks. The candidate and promotion
   workflows are implemented.
-- **Included and remaining.** R3 requires the hosted artifact rehearsal and
-  publisher setup verification. R4 requires checks against the exact candidate
-  artifact and commit, including strict G5 and T13. R5 covers publication and a
-  clean install from PyPI with separately provisioned ty and a verified Codex
-  query using the published quickstart.
+- **Included and remaining.** The hosted R3 artifact rehearsal passed for
+  `c43bfcc` before the December 13 toolchain refresh.
+  [Rehearsal](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49125213682)
+  The refreshed inputs require a new artifact rehearsal and exact-commit CI.
+  Publisher setup verification, exact-artifact Codex checks, strict G5 and T13
+  remain open. R5 covers publication and a clean PyPI install with separately
+  provisioned ty and a verified Codex query using the published quickstart.
 - **Compatibility and exclusions.** Preserve all nine tool contracts, runtime
   settings, mutation safeguards and platform boundaries. Extra tools, a hosted
   runtime, another language server, Backplane adoption, custom domains and
@@ -39,7 +41,8 @@ number of functions above the cognitive ceiling from 19 to zero.
 See the [cognitive measurement receipt](docs/evidence/2026-12-06-cognitive-baseline.md).
 
 The [December 7 dependency maintenance](docs/evidence/2026-12-07-dependency-update.md)
-retains the same nine-tool scope. The December 13 documentation cleanup
+and [December 13 refresh](docs/evidence/2026-12-13-dependency-update.md)
+retain the same nine-tool scope. The December 13 documentation cleanup
 clarifies product planning authority and archives inherited starter records.
 
 ### Local 0.2.0 onboarding proof

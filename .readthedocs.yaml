@@ -5,5 +5,5 @@ build:
     python: '3.14'
   commands:
     - python -m venv .rtd-uv
-    - .rtd-uv/bin/python -m pip install uv==0.13.13
-    - .rtd-uv/bin/uv run --locked --managed-python --python 3.14.10 --only-group docs mkdocs build --strict --site-dir "$READTHEDOCS_OUTPUT/html"
+    - .rtd-uv/bin/python -m pip install uv==0.13.15
+    - .rtd-uv/bin/uv run --locked --managed-python --python 3.14.11 --only-group docs mkdocs build --strict --site-dir "$READTHEDOCS_OUTPUT/html"

@@ -15,6 +15,11 @@ to that exact SHA. Download the retained manifest, wheel, and sdist and verify
 their digests. This completes the hosted rehearsal in [Task 3](../superpowers/plans/2026-12-13-pre-1.0-release-readiness.md#task-3--prepare-and-rehearse-the-artifact-workflow-r3).
 Then use that artifact set for the exact-candidate checks in Task 4.
 
+The rehearsal passed for `c43bfcc`. The subsequent [dependency refresh](../evidence/2026-12-13-dependency-update.md)
+updated the reviewed interpreter, ty, and package inputs. After synchronization,
+verify push CI on the new commit and rehearse its artifact set before Task 4.
+[Prior rehearsal](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49125213682)
+
 ## Saved work
 
 - `5392249` advances the package, lock, MCP and LSP mirrors to `0.2.0`, documents

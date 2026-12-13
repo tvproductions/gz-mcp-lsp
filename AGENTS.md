@@ -36,8 +36,8 @@ No private source or project data in this public repository.
 
 ## Engineering and configuration
 
-Python 3.14 family; exact verified managed patch 3.14.10 in `.python-version` and CI.
-uv >=0.13.6 (CI pins 0.13.13), project-owned lock, src packaging and uv_build.
+Python 3.14 family; exact verified managed patch 3.14.11 in `.python-version` and CI.
+uv >=0.13.6 (CI pins 0.13.15), project-owned lock, src packaging and uv_build.
 Centralize Python/tool metadata in pyproject.toml. Application settings will be project-owned JSON;
 **no environment-variable-based application configuration**. This explicit product
 rule overrides inherited suggestions for environment overrides. Native host config

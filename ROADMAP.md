@@ -23,18 +23,22 @@ records the next acceptance checks.
   establish the development baseline. Consumer packaging and onboarding (R1) and
   documentation builds (R2) passed their branch checks. The candidate and promotion
   workflows are implemented.
-- **Included and remaining.** The hosted R3 artifact rehearsal passed for
-  `c43bfcc` before the December 13 toolchain refresh.
-  [Rehearsal](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49125213682)
-  The refreshed inputs require a new artifact rehearsal and exact-commit CI.
-  Publisher setup verification, exact-artifact Codex checks, strict G5 and T13
-  remain open. R5 covers publication and a clean PyPI install with separately
-  provisioned ty and a verified Codex query using the published quickstart.
+- **Candidate qualification.** The R3 artifact rehearsal, exact-commit hosted
+  checks, exact-artifact Codex checks, and strict G5 passed for `f1cc226`.
+  The maintainer accepted that exact commit for T13.
+  [Qualification evidence](docs/evidence/2026-12-13-release-qualification.md)
+- **Remaining delivery.** The protected GitHub ref and deployment environments
+  are configured. GitHub Pages is enabled with a manual workflow for the
+  accepted tag. Complete PyPI publisher registration and Read the Docs project
+  setup, then promote the reviewed artifacts and verify a clean PyPI install
+  with separately provisioned ty and a Codex query using the published quickstart.
 - **Compatibility and exclusions.** Preserve all nine tool contracts, runtime
   settings, mutation safeguards and platform boundaries. Extra tools, a hosted
   runtime, another language server, Backplane adoption, custom domains and
   nonessential CLI enhancements belong outside this release.
-- **Publication.** Unpublished. Implementation is underway. Publication requires explicit authorization.
+- **Publication.** The maintainer authorized publication of the accepted
+  `f1cc226` artifact set. The release remains unpublished while delivery
+  prerequisites are verified.
 
 `gz-mindload` 0.1.1 passed independent qualification. The remediation reduced the
 number of functions above the cognitive ceiling from 19 to zero.

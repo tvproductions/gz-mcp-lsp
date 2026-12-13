@@ -1,6 +1,8 @@
 # Parity, semantic and interoperability acceptance gates
 
-Design revision 2, 2026-10-28. **Execution is partial; the full milestone is NOT ACCEPTED.**
+Design revision 2, 2026-10-28. The maintainer accepted the bounded milestone for
+the December 13 `f1cc226` candidate. The following execution history retains its
+dated dispositions.
 Prerequisite wording reconciled 2026-11-01 against the
 [October 31 update receipt](../evidence/2026-10-31-dependency-update.md);
 no runtime row or human decision is accepted by this correction.
@@ -24,6 +26,12 @@ T6 adds local Windows/Linux P3/S6 diagnostic development evidence in the
 platform acceptance remains incomplete.
 The [specification](../superpowers/specs/2026-10-28-semantic-navigation-design.md)
 and [plan](../superpowers/plans/2026-10-28-reference-parity.md) are approved for execution.
+
+The [December 13 qualification record](../evidence/2026-12-13-release-qualification.md)
+reconciles the rows against the `f1cc226` candidate and supersedes the dated
+execution findings below for that candidate. It records strict G5, the current
+interpreter and plugin pins, the native exact-artifact tests, and the
+maintainer's T13 acceptance.
 
 For every future row retain: project commit, immutable fixture identity, Python/SDK/
 ty/host versions, command or native session, expected and observed results, exit

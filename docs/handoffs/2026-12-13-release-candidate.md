@@ -2,23 +2,20 @@
 
 ## Resume point
 
-Follow the combined, unpublished `0.2.0` candidate on `main`. The maintainer
-authorized a single PR integrating the release branch and GZ Lite v0.22.0,
-followed by a read-only artifact rehearsal on the merged commit. The release
-branch checkpoint `7ffb618630ac5c8b2337c64a825acb0158fa288b` passed the
-[three-platform product checks](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49123405960)
-and the [documentation checks](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49123405916).
+The unpublished `0.2.0` candidate is
+`f1cc226d78d672c5bc79cb2e5484e7a8add0a63f`. Its exact-commit hosted checks,
+artifact rehearsal, native H1–H3, quickstart and strict G5 passed. The
+[qualification record](../evidence/2026-12-13-release-qualification.md) gives
+the retained artifact IDs and digests, T13 review, and observed delivery gaps.
 
-For the merged commit, verify push CI for both workflows and match the successful
-[Build release candidate run](https://github.com/tvproductions/gz-mcp-lsp/actions/workflows/release-candidate.yml)
-to that exact SHA. Download the retained manifest, wheel, and sdist and verify
-their digests. This completes the hosted rehearsal in [Task 3](../superpowers/plans/2026-12-13-pre-1.0-release-readiness.md#task-3--prepare-and-rehearse-the-artifact-workflow-r3).
-Then use that artifact set for the exact-candidate checks in Task 4.
-
-The rehearsal passed for `c43bfcc`. The subsequent [dependency refresh](../evidence/2026-12-13-dependency-update.md)
-updated the reviewed interpreter, ty, and package inputs. After synchronization,
-verify push CI on the new commit and rehearse its artifact set before Task 4.
-[Prior rehearsal](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49125213682)
+The maintainer accepted the milestone and authorized publisher setup. GitHub
+branch protection, reviewer-protected release environments and Pages setup
+are verified. Resume with PyPI pending publisher registration and Read the Docs
+repository setup. The local Pages workflow is manual and selects the accepted
+annotated tag. Use the reviewed artifact set when publication is separately
+authorized.
+[Artifact rehearsal](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49128144029) ·
+[Task 5](../superpowers/plans/2026-12-13-pre-1.0-release-readiness.md#task-5--publish-and-verify-the-consumer-path-r5)
 
 ## Saved work
 

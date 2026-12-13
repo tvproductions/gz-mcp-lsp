@@ -1,8 +1,8 @@
 # Roadmap
 
-## Pending patch — 0.2.2
+## Patch release — 0.2.2
 
-The published baseline is `0.2.1`, annotated tag `v0.2.1` at
+The prior published baseline was `0.2.1`, annotated tag `v0.2.1` at
 `ebb2c3274c6420bff39cef48fe9c314582bc8714`. The patch corrects the
 [active engineering guide](AGENTS-gzlite.MD), which cited missing or older
 local copies of starter policies, and restores the
@@ -24,12 +24,28 @@ commit decision fails. The guide ships in the source archive.
   passed, with 202 tests and one platform skip in the unittest hook. The build,
   isolated wheel installation, C901, Lizard and qualified cognitive checks
   passed with managed Python 3.14.11 and uv 0.13.15.
-- **Remaining release acceptance.** Qualify the retained artifacts on the
-  exact commit and verify hosted CI and delivery through the established
-  release workflow.
-- **Publication.** The maintainer authorized integration and publication of
-  `0.2.2` on December 13, 2026. The release instructions select `0.2.2` for
-  delivery after qualification.
+- **Final qualification.** Annotated tag `v0.2.2` points to
+  `091dae070de3152e69d07b8bfa7d53a44ed0c274`. The three-platform product CI,
+  docs CI and artifact rehearsal passed for this commit. The exact hosted
+  wheel passed the native Codex read, approved and declined mutation, and
+  shutdown probes. All four import contracts and 29 engineering utility
+  tests passed. The accepted manifest SHA-256 was
+  `3a2243ced3caedc2a4c9dffbbe9a6f3c8ad9457e8e99488bb31c8b46201af33f`.
+  [Product CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49142553129)
+  · [Docs CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49142553193)
+  · [Candidate artifact](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49142575489/artifacts/16688212171)
+- **Published delivery.** The maintainer authorized integration and
+  publication on December 13, 2026. The GitHub and PyPI downloads matched
+  the qualified files byte for byte. A fresh PyPI install passed the Codex
+  definition query with the exact URI, identifier start and full declaration.
+  GitHub Pages and the tagged and stable manuals serve 0.2.2. The separate
+  Read the Docs `latest` preview still served 0.2.1 at closeout.
+  [Promotion](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49142856174)
+  · [GitHub release](https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.2.2)
+  · [PyPI](https://pypi.org/project/gz-mcp-lsp/0.2.2/)
+  · [Pages run](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49143059441)
+  · [Tagged manual build](https://app.readthedocs.org/projects/gz-mcp-lsp/builds/36615672/)
+  · [Stable manual build](https://app.readthedocs.org/projects/gz-mcp-lsp/builds/36615671/)
 
 ## Patch release — 0.2.1
 

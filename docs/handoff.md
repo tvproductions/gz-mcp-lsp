@@ -2,20 +2,15 @@
 
 ## Current state — December 13, 2026
 
-The first release and its acceptance checks are complete. The latest published
-version is `0.2.1`, at `ebb2c3274c6420bff39cef48fe9c314582bc8714`. The
-[roadmap](../ROADMAP.md#patch-release--021) records the patch and delivery
-verification, and the [release handoff](handoffs/2026-12-13-release-candidate.md)
-records first-release acceptance.
+The latest published version is `0.2.2`, tagged at
+`091dae070de3152e69d07b8bfa7d53a44ed0c274`. It repairs the active engineering
+guide and mutation recovery, including failure to persist the final commit
+decision. The [roadmap](../ROADMAP.md#patch-release--022) records the exact
+commit checks, reviewed manifest and public delivery. The first-release
+[handoff](handoffs/2026-12-13-release-candidate.md) remains historical.
 
-The [pending 0.2.2 patch](../ROADMAP.md#pending-patch--022) repairs the
-engineering guide and mutation recovery, including failure to persist the
-final commit decision. The local gate passed with 202 tests and one platform
-skip. Candidate branch `release/0.2.2` passed three-platform CI and the artifact
-rehearsal at `952ec6e`. The maintainer authorized integration and publication.
-The install instructions and changelog are aligned for `0.2.2`. Qualify the
-final integrated commit before tagging and promoting its reviewed artifacts.
-[Branch rehearsal](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49141633608)
+No next product version is selected. The separate Read the Docs `latest`
+preview still serves 0.2.1. The tagged and stable manuals serve 0.2.2.
 
 GitHub's description now matches the package summary. Dependabot PRs
 [#6](https://github.com/tvproductions/gz-mcp-lsp/pull/6) and
@@ -31,7 +26,7 @@ a broken relative link in `docs/STARTER-README.md`. The project hook and CI
 remain the acceptance path.
 
 The locked ty 1.4.0 project check passed. The separate GZ Lite 0.22.0 strict
-profile reports 129 diagnostics on the pending patch. Strict-profile adoption
+profile reports 129 diagnostics on 0.2.2. Strict-profile adoption
 remains a maintenance follow-up. [GZ Lite #30](https://github.com/tvproductions/gzlite/issues/30)
 tracks upstream verifier compatibility.
 

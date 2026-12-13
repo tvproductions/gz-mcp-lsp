@@ -2,7 +2,7 @@
 
 ## Patch release — 0.2.1
 
-The published baseline is `0.2.0`, annotated tag `v0.2.0` at
+The patch starts from `0.2.0`, annotated tag `v0.2.0` at
 `f1cc226d78d672c5bc79cb2e5484e7a8add0a63f`. The PyPI project description
 embedded in that release still calls it an unpublished candidate. This patch
 corrects the published install instructions under
@@ -19,6 +19,29 @@ PyPI populates a version's description on its first upload.
   strict docs builds. Qualify the retained artifacts from the exact candidate,
   verify hosted CI, then check the public package description, download
   digests, registry-installed Codex query and matching docs after publication.
+- **Published.** Annotated tag `v0.2.1` points to
+  `ebb2c3274c6420bff39cef48fe9c314582bc8714`. Product and documentation CI
+  passed for that commit. The retained wheel and source archive both contain
+  the corrected README. The installed wheel passed the Codex quickstart, and
+  comparison to 0.2.0 found two runtime version literals as the only changes in
+  the installed package sources. The dependency lock changed the project
+  version alone.
+  [Product CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49135785799)
+  · [Docs CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49135785750)
+  · [Candidate rehearsal](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49135785331)
+- **Public delivery.** GitHub and PyPI downloads matched the qualified files.
+  The public PyPI project page and API show the corrected description.
+  A fresh PyPI install on macOS arm64 passed the Codex definition query with
+  CPython 3.14.11, Codex CLI 0.177.4 and separately provisioned ty 1.4.0. It
+  resolved the exact `shared.py` URI, identifier start 0:4 and full declaration.
+  Pages deployment 8515849478 serves the patch quickstart, and Read the Docs
+  builds 36614666 and 36614665 serve the tagged and stable manuals.
+  [Promotion](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49135988414)
+  · [GitHub release](https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.2.1)
+  · [PyPI](https://pypi.org/project/gz-mcp-lsp/0.2.1/)
+  · [Pages quickstart](https://tvproductions.github.io/gz-mcp-lsp/quickstart/)
+  · [Tagged manual](https://gz-mcp-lsp.readthedocs.io/en/v0.2.1/)
+  · [Stable manual](https://gz-mcp-lsp.readthedocs.io/en/stable/)
 
 ## Released — 0.2.0
 

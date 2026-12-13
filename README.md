@@ -29,17 +29,15 @@ Current [design-revision evidence](docs/evidence/2026-10-28-design-revision.md)
 is separate from the historical [initialization evidence](docs/evidence/2026-10-28-initialization.md).
 See the [license review](docs/discovery/licenses.md) for attribution/dependency boundaries.
 
-## Try the 0.2.0 candidate locally
+## Install 0.2.0
 
-Build the candidate from a checkout with `uv build --no-sources`. Using CPython
-3.14, create a fresh virtual environment outside the checkout and install
-`dist/gz_mcp_lsp-0.2.0-py3-none-any.whl` into that environment. The candidate is
-unpublished.
+Install gz-mcp-lsp from PyPI in a fresh CPython 3.14 environment. Install ty
+in a separate environment. The [public quickstart](https://tvproductions.github.io/gz-mcp-lsp/quickstart/)
+walks through the JSON settings and a read-only Codex definition query.
 
 ```bash
 uv venv --managed-python --python 3.14.11 /absolute/path/to/adapter-env
-uv pip install --python /absolute/path/to/adapter-env/bin/python \
-  dist/gz_mcp_lsp-0.2.0-py3-none-any.whl
+uv pip install --python /absolute/path/to/adapter-env/bin/python 'gz-mcp-lsp==0.2.0'
 uv venv --managed-python --python 3.14.11 /absolute/path/to/ty-env
 uv pip install --python /absolute/path/to/ty-env/bin/python 'ty==1.4.0'
 ```
@@ -52,12 +50,16 @@ adapter environment and `Scripts/ty.exe` in the ty environment. Use
 read-only mode. Ask Codex to find a known Python symbol's definition after the
 server connects.
 
+[PyPI](https://pypi.org/project/gz-mcp-lsp/0.2.0/)
+· [GitHub release](https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.2.0)
+· [Versioned manual](https://gz-mcp-lsp.readthedocs.io/en/v0.2.0/)
+
 ## Development
 
 Use uv >=0.13.6 and managed CPython 3.14.11. CI pins uv 0.13.15. The exact interpreter
 is in `.python-version`; dependencies and tools are resolved in `uv.lock`. This is a
-standalone `src/gz_mcp_lsp` package using uv_build. The unpublished `0.2.0`
-candidate has a separate version from GZ Lite.
+standalone `src/gz_mcp_lsp` package using uv_build. Product and GZ Lite versions
+advance independently.
 
 ```bash
 git clone https://github.com/tvproductions/gz-mcp-lsp.git
@@ -91,10 +93,9 @@ This installation path uses a locally built development wheel. The
 
 ## Codex registration (development)
 
-The CLI, JSON schema and all nine tools exist in the development package.
+The CLI, JSON schema and all nine tools are available after installation.
 The [T11 acceptance record](docs/evidence/2026-11-01-codex-acceptance.md) distinguishes
 installed/runtime checks, native host approval protocol evidence and platform results.
-This example requires a separately installed development wheel.
 Provision the adapter and ty before registration; do not use request-time `uvx`
 or another launcher that may fetch dependencies.
 

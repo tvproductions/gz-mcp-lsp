@@ -1,12 +1,11 @@
-# 0.2.0 candidate qualification, December 13, 2026
+# 0.2.0 release qualification and delivery, December 13, 2026
 
 The technical candidate checks passed for
 `f1cc226d78d672c5bc79cb2e5484e7a8add0a63f`, including strict G5 in the approved
 platform scope. The maintainer accepted that commit for T13 and authorized
-publisher and documentation-host setup on December 13. Publication remains
-pending. The first release target stays
-`0.2.0`, with no prior product release or tag and no PyPI product record at
-the time of review. [Release scope](../../ROADMAP.md)
+publication. On December 13, the first release went live as `v0.2.0`. The
+public package bytes, documentation builds and clean PyPI installation passed
+the delivery checks below. [Release scope](../../ROADMAP.md)
 
 ## Exact candidate and artifact rehearsal
 
@@ -120,22 +119,57 @@ and repeated the candidate-sensitive gates at their user-visible seams.
   [Deployment environments](https://github.com/tvproductions/gz-mcp-lsp/settings/environments)
 - GitHub Pages is enabled in Actions mode with HTTPS enforced. The
   `github-pages` environment allows only `main` and requires maintainer review.
-  It has zero deployments. The local [manual Pages workflow](../../.github/workflows/pages-release.yml)
+  The [manual Pages workflow](../../.github/workflows/pages-release.yml)
   passed Actionlint, locally verified an annotated tag and rejected a mismatched
   commit, a lightweight tag and an unprotected ref. Its strict build passed with
-  the production Pages and tagged-manual URLs. [Pages settings](https://github.com/tvproductions/gz-mcp-lsp/settings/pages)
-- PyPI required additional authentication before the pending publisher could be
-  registered. The intended binding uses project `gz-mcp-lsp`, owner
+  the production Pages and tagged-manual URLs. GitHub registered it on protected
+  `main` at `5f4fab5`, where product and documentation push CI passed. The
+  deployment workflow selects the accepted tagged commit `f1cc226`.
+  [Pages settings](https://github.com/tvproductions/gz-mcp-lsp/settings/pages) ·
+  [Workflow commit checks](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49131687616) ·
+  [Documentation CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49131687745)
+- The maintainer registered a pending PyPI Trusted Publisher for
+  project `gz-mcp-lsp`, owner
   `tvproductions`, repository `gz-mcp-lsp`, workflow `release.yml` and
-  environment `pypi`. Package-name availability remains unconfirmed.
+  environment `pypi`. The first authorized upload created the PyPI project.
   [Pending Trusted Publishing](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/)
-- The authenticated Read the Docs account could not find the repository in its
-  GitHub App import list. Repository-specific app access and approval for the
-  initial public `latest` build are pending. The manual import option also
-  starts an initial build. [Read the Docs import](https://docs.readthedocs.com/platform/latest/intro/add-project.html)
+- Read the Docs imported the public Git repository manually. Build 36614087
+  passed from `main` at `5f4fab5`, and the public `latest` quickstart returned
+  the documented candidate instructions. A manual rebuild synced the release
+  tag and the tagged version was activated on Read the Docs.
+  [Read the Docs build](https://app.readthedocs.org/projects/gz-mcp-lsp/builds/36614087/) ·
+  [Preview quickstart](https://gz-mcp-lsp.readthedocs.io/en/latest/quickstart/)
 
-The maintainer authorized publication of the accepted `f1cc226` artifact set
-and documentation deployment. The release tag and artifact uploads wait for
-verification of the four delivery channels.
-[ADR-0001](../decisions/ADR-0001-001-release-artifact-provenance.md) ·
+## Published channels and registry install
+
+The remote annotated tag `v0.2.0` peels to
+`f1cc226d78d672c5bc79cb2e5484e7a8add0a63f`. The artifact guard and both
+reviewer-protected publication jobs passed in run 49133948627. The GitHub
+release is public and final. Its manifest, wheel and source archive matched the
+retained qualification downloads byte for byte. The PyPI 0.2.0 API reported
+the same wheel and source archive SHA-256 values as the manifest, and both
+public PyPI downloads also matched byte for byte.
+[Promotion run](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49133948627)
+· [GitHub release](https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.2.0)
+· [PyPI version](https://pypi.org/project/gz-mcp-lsp/0.2.0/)
+
+The protected Pages workflow ran from `main` at `5f4fab5`, built the
+accepted tag and published deployment 8515590464. The public landing page
+and quickstart returned HTTP 200, identified `0.2.0` and linked to the tagged
+manual. Read the Docs built the tagged manual in build 36614429 and the stable
+manual in build 36614398, both from the accepted tag. Both public URLs loaded.
+[Pages run](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49133951528)
+· [Quickstart](https://tvproductions.github.io/gz-mcp-lsp/quickstart/)
+· [Tagged manual](https://gz-mcp-lsp.readthedocs.io/en/v0.2.0/)
+· [Stable manual](https://gz-mcp-lsp.readthedocs.io/en/stable/)
+
+On macOS arm64, uv 0.13.15 installed `gz-mcp-lsp==0.2.0` from the PyPI
+simple index with an empty cache into a disposable managed CPython 3.14.11
+environment outside the checkout. The 29 installed distributions included
+MCP SDK 2.3.0, and `uv pip check` passed. A separate environment provided
+ty 1.4.0 at `d4c667b08`. Ephemeral Codex CLI 0.177.4 launched the installed
+adapter with explicit JSON settings and the synthetic workspace's space-containing
+path. Codex made exactly one `definition` call for `consumer.py` at line 2,
+character 9. It returned the exact `shared.py` URI, identifier start 0:4 and
+complete expected declaration, with distinct full and selection ranges.
 [Release plan](../superpowers/plans/2026-12-13-pre-1.0-release-readiness.md#task-5--publish-and-verify-the-consumer-path-r5)

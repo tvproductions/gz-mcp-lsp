@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.2.0 — 2026-12-13
+
+- Publish the first release on PyPI and GitHub Releases. Deploy the GitHub
+  Pages quickstart and the tagged and stable Read the Docs manual.
+
 - Refresh managed CPython to 3.14.11, uv and uv_build to 0.13.15, Ruff to
   0.17.7, ty to 1.4.0, and ten transitive dependencies. Align the CI,
   Read the Docs and quickstart pins with the maintained toolchain.
@@ -14,7 +19,7 @@
   shared Markdown. Add a candidate artifact workflow and verify the reviewed
   commit, manifest, and package digests before promotion.
 
-- Advance the unpublished product to 0.2.0 for the first consumer release.
+- Align package and protocol versions at 0.2.0 for the first consumer release.
   Document how to install the local candidate and register the default read-only
   adapter with a separately provisioned ty. Add project URLs and verify that
   the source archive retains the CLI source and build and test inputs.

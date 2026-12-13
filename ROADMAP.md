@@ -1,6 +1,6 @@
 # Roadmap
 
-## Proposed first release — 0.2.0
+## Released — 0.2.0
 
 On November 14 the maintainer requested readiness work for PyPI, GitHub Releases,
 GitHub Pages and Read the Docs, with a target of at least 0.2.0. On December 13
@@ -11,13 +11,12 @@ records the requirements and ordered backlog. The [implementation plan](docs/sup
 tracks implementation and qualification. The maintainer authorized integrating
 the release work and GZ Lite refresh through one PR, followed by a read-only
 artifact rehearsal on the merged commit. The [release candidate handoff](docs/handoffs/2026-12-13-release-candidate.md)
-records the next acceptance checks.
+records the preparation and closeout.
 
-- **Published baseline and target.** First release proposed at `0.2.0`. On
-  December 13, GitHub listed zero product releases or tags and PyPI returned
-  HTTP 404. The new package and documentation delivery requirements meet the
-  pre-1.0 minor target. Package, lock, MCP and LSP metadata agree on the unpublished
-  development version `0.2.0`. The unreleased changelog records the advance.
+- **Published baseline and version.** The prior published baseline was empty.
+  The new package and documentation delivery requirements set the pre-1.0
+  minor target at `0.2.0`. Package, lock, MCP and LSP metadata agree with the
+  published version and [changelog](CHANGELOG.md#020--2026-12-13).
 - **Included and completed.** T0–T11 implemented the nine-tool adapter. Outside-checkout
   builds, installed behavior, native-host receipts and the qualified cognitive check
   establish the development baseline. Consumer packaging and onboarding (R1) and
@@ -27,18 +26,20 @@ records the next acceptance checks.
   checks, exact-artifact Codex checks, and strict G5 passed for `f1cc226`.
   The maintainer accepted that exact commit for T13.
   [Qualification evidence](docs/evidence/2026-12-13-release-qualification.md)
-- **Remaining delivery.** The protected GitHub ref and deployment environments
-  are configured. GitHub Pages is enabled with a manual workflow for the
-  accepted tag. Complete PyPI publisher registration and Read the Docs project
-  setup, then promote the reviewed artifacts and verify a clean PyPI install
-  with separately provisioned ty and a Codex query using the published quickstart.
+- **Delivery acceptance.** Both registries serve the reviewed files. The Pages
+  quickstart, tagged manual and stable manual are live. A fresh PyPI install
+  with separately provisioned ty passed the published Codex definition query.
 - **Compatibility and exclusions.** Preserve all nine tool contracts, runtime
   settings, mutation safeguards and platform boundaries. Extra tools, a hosted
   runtime, another language server, Backplane adoption, custom domains and
   nonessential CLI enhancements belong outside this release.
 - **Publication.** The maintainer authorized publication of the accepted
-  `f1cc226` artifact set. The release remains unpublished while delivery
-  prerequisites are verified.
+  `f1cc226` artifact set. Annotated tag `v0.2.0` and the first public release
+  went live on December 13, 2026.
+  [GitHub release](https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.2.0)
+  · [PyPI](https://pypi.org/project/gz-mcp-lsp/0.2.0/)
+  · [Pages quickstart](https://tvproductions.github.io/gz-mcp-lsp/quickstart/)
+  · [Versioned manual](https://gz-mcp-lsp.readthedocs.io/en/v0.2.0/)
 
 `gz-mindload` 0.1.1 passed independent qualification. The remediation reduced the
 number of functions above the cognitive ceiling from 19 to zero.
@@ -61,16 +62,16 @@ installed wheel reported MCP server and LSP client version `0.2.0`.
 
 The source archive guard regression failed before the fix and passed with the
 CLI source requirement. The routine hooks, sdist-to-wheel build and isolated
-import check passed. The local Codex query verifies onboarding. Full candidate
-H1–H3, strict G5, T13 and published consumer verification remain pending.
+import check passed. The local Codex query verified onboarding before the
+candidate and public install checks recorded above.
 
 ### Documentation build proof
 
 The locked MkDocs 1.6.1 builds passed in strict mode on managed Python 3.14.10.
 A loopback check loaded the shared quickstart and its CSS under both the Pages
 project prefix and a tagged manual prefix. The manual contains the nine-tool
-reference and the Pages preview links to the matching manual version. Hosted
-builds and public availability remain release-channel checks.
+reference and the Pages preview links to the matching manual version. The
+release delivery checks verified both public hosts.
 
 ### Release workflow preparation
 
@@ -87,7 +88,7 @@ digests. The local review corrected artifact staging, protected-branch and exact
 push-CI checks, and recovery of a matching interrupted draft. An offline GitHub
 rehearsal resumed the same draft ID and refused a conflicting digest before an
 upload. The hosted candidate workflow downloads and verifies its own handoff
-with read permissions. Hosted runs and publisher configuration remain pending.
+with read permissions. The delivery checks above verified hosted promotion.
 
 ### December 13 GZ Lite refresh
 
@@ -109,7 +110,7 @@ The standalone refresh passed the local four-hook gate, sdist-to-wheel build,
 and isolated distribution check with managed CPython 3.14.10 and uv 0.13.15 at
 development version 0.1.0. That checkpoint included 189 tests with one platform
 skip and 29 separately run engineering utility tests. The combined candidate
-uses the 0.2.0 metadata and requires its own verification.
+uses the 0.2.0 metadata and passed its own verification.
 
 ## Historical initial development scope: 0.1.0
 
@@ -146,6 +147,6 @@ new PRD. Preserve all existing acceptance gates; no release publication is autho
 5. Prove actual installed Codex operation, regression behavior and engineering gates.
 6. Record full accepted milestone and deliberately stop.
 
-Cognitive qualification and gz-skills reconciliation remain named acceptance work,
-not waived or indefinitely removed. No release,
-second language server or further framework expansion follows from this roadmap.
+Cognitive qualification and gz-skills reconciliation passed for the released
+milestone. A second language server and further framework expansion remain
+outside the approved scope.

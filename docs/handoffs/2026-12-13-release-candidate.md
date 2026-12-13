@@ -1,21 +1,20 @@
 # Handoff — first release candidate
 
-## Resume point
+## Release closeout
 
-The unpublished `0.2.0` candidate is
-`f1cc226d78d672c5bc79cb2e5484e7a8add0a63f`. Its exact-commit hosted checks,
+The first public release, `v0.2.0`, is tagged at
+`f1cc226d78d672c5bc79cb2e5484e7a8add0a63f`. Exact-commit hosted checks,
 artifact rehearsal, native H1–H3, quickstart and strict G5 passed. The
 [qualification record](../evidence/2026-12-13-release-qualification.md) gives
-the retained artifact IDs and digests, T13 review, and observed delivery gaps.
+the retained artifact IDs and digests, T13 review, and delivery results.
 
-The maintainer accepted the milestone and authorized publisher setup. GitHub
-branch protection, reviewer-protected release environments and Pages setup
-are verified. Resume with PyPI pending publisher registration and Read the Docs
-repository setup. The local Pages workflow is manual and selects the accepted
-annotated tag. Use the reviewed artifact set when publication is separately
-authorized.
-[Artifact rehearsal](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49128144029) ·
-[Task 5](../superpowers/plans/2026-12-13-pre-1.0-release-readiness.md#task-5--publish-and-verify-the-consumer-path-r5)
+The maintainer accepted the milestone, registered the PyPI publisher and
+authorized publication. The protected promotion and Pages workflows passed.
+GitHub and PyPI downloads matched the qualified artifact files. Both the
+tagged and stable manuals are live, and the clean PyPI install passed the
+Codex quickstart.
+[GitHub release](https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.2.0)
+· [Delivery evidence](../evidence/2026-12-13-release-qualification.md#published-channels-and-registry-install)
 
 ## Saved work
 
@@ -35,14 +34,13 @@ candidate incorporates the approved GZ Lite v0.22.0 refresh. The [roadmap](../..
 records its provenance and the primary checkout's native discovery evidence.
 Backplane remains disabled.
 
-GitHub listed no product tags, releases, or open issues on December 13. The
-prior PyPI lookup returned 404. The approved target covers consumer packaging,
-user docs, artifact delivery, and published-install verification. Package,
-lock and both protocol mirrors agree on `0.2.0`. External service setup,
-deployment, tagging and publication require their own authorization.
+Before publication, GitHub listed no product tags or releases, and PyPI
+returned 404. The approved target covers consumer packaging, user docs,
+artifact delivery, and published-install verification. Package, lock and both
+protocol mirrors agree on `0.2.0`.
 [Release scope](../../ROADMAP.md)
 
-## Local evidence and remaining checks
+## Historical branch evidence
 
 The first hosted docs run built both sites and then failed because the runner
 lacked ripgrep. The follow-up release-branch checks passed using standard grep
@@ -64,14 +62,10 @@ for the same navigation checks.
   installed wheel and resolved the literal two-file quickstart. The wheel
   SHA-256 was `e03c218cdf7bb16861ff5c497b3c47f65c4de5d1357c51a995b607ac030568bf`
   at `91f2309`. Exec mode stopped both mutation previews before product delivery.
-  Still exercise native approved and denied mutations and verify failure cleanup
-  using the selected candidate. [Host acceptance rows](../discovery/acceptance-matrix.md#host-and-engineering-acceptance)
+  The selected candidate subsequently passed native approved and denied mutations
+  and failure cleanup. [Host acceptance rows](../discovery/acceptance-matrix.md#host-and-engineering-acceptance)
 - C901, Lizard, qualified cognitive scoring, import contracts, deptry and 29
   engineering utility tests passed locally. The host-resolved audit reported
-  zero affected dependencies among 110 audited selections. Carry forward strict
-  G5 and T13 reconciliation with candidate-matched evidence. Publisher ownership,
-  protected environments, public docs, and a registry-installed Codex check
-  remain open. [Previous project handoff](../handoff.md)
-
-Resume qualification from the verified merged artifact set. Use the project's
-Git sync and release workflows at their respective authorization boundaries.
+  zero affected dependencies among 110 audited selections. The release
+  qualification records the candidate-matched G5 and T13 reconciliation.
+  [Previous project handoff](../handoff.md)

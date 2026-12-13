@@ -1,8 +1,34 @@
-# Project handoff — December 6, 2026 (America/Chicago)
+# Project handoff
 
-For the release branch, resume from the [December 13 release candidate handoff](handoffs/2026-12-13-release-candidate.md).
+## Current state — December 13, 2026
 
-## Resume point: pre-1.0 release readiness and final engineering evidence
+The first release and its acceptance checks are complete. The latest published
+version is `0.2.1`, at `ebb2c3274c6420bff39cef48fe9c314582bc8714`. The
+[roadmap](../ROADMAP.md#patch-release--021) records the patch and delivery
+verification, and the [release handoff](handoffs/2026-12-13-release-candidate.md)
+records first-release acceptance. No next product version is selected.
+
+GitHub's description now matches the package summary. Dependabot PRs
+[#6](https://github.com/tvproductions/gz-mcp-lsp/pull/6) and
+[#7](https://github.com/tvproductions/gz-mcp-lsp/pull/7) were closed after
+confirming their proposed Pydantic, pydantic-core and CacheControl versions
+were already locked on `main`.
+
+At `712b3c4`, the pinned GZ Lite 0.22.0 freshen preview reported `current`
+and status reported `configured`. Its optional verifier still stops at
+`tests/fixtures/semantic_workspace/pyproject.toml`. In a disposable copy,
+removing only the fixture's empty `[tool.ty]` table advanced verification to
+a broken relative link in `docs/STARTER-README.md`. The project hook and CI
+remain the acceptance path.
+
+The locked ty 1.4.0 project check passed. A separate run using the GZ Lite
+0.22.0 strict analysis, rules and terminal settings reported 130 diagnostics
+across `src` (64), `tests` (40) and `tools` (26). The optional verifier and
+strict-profile adoption remain maintenance follow-ups. The verifier trial
+belongs with upstream starter compatibility, and the strict-profile result
+provides a baseline for separately scoped remediation.
+
+## Historical resume point — December 6, 2026 (America/Chicago)
 
 Observed **2026-12-07 00:25 UTC** on the primary checkout, branch **main**.
 The starting commit `7f90fded0325b39976dd72e5823395879d78f1b7` matched

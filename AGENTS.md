@@ -20,6 +20,7 @@ engineering selection. The user explicitly selected lite through gzs-project-set
 Keep Backplane disabled; preserve native manager caches and unrelated defaults.
 Use `gzl-update` from the project-pinned `gzlite` plugin for starter maintenance. No gzkit lifecycle.
 Project issues/PRs and review documents are the current planning authority.
+Project architectural decisions live in [docs/decisions](docs/decisions/).
 
 ## Product constraints
 

@@ -62,6 +62,19 @@ project prefix and a tagged manual prefix. The manual contains the nine-tool
 reference and the Pages preview links to the matching manual version. Hosted
 builds and public availability remain release-channel checks.
 
+### Release workflow preparation
+
+The maintainer approved [ADR-0001 edition 001](docs/decisions/ADR-0001-001-release-artifact-provenance.md)
+for one verified artifact set. The branch has a read-only candidate workflow
+and a separate promotion workflow. Promotion checks the candidate run, exact
+commit CI, annotated tag, approved manifest and file digests before either
+channel can upload. Each publishing job uses its own protected environment.
+
+Actionlint 1.7.12 and seven offline manifest tests passed. The tests cover the
+unchanged artifact set, commit and tag mismatches, a substituted manifest,
+changed or extra files, and partial publication with matching or conflicting
+digests. Hosted rehearsal and publisher configuration remain pending.
+
 ## Historical initial development scope: 0.1.0
 
 The following retains the earlier first-release decision; the direction above

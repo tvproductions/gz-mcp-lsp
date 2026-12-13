@@ -1,0 +1,18 @@
+site_name: gz-mcp-lsp manual
+site_url: !ENV [READTHEDOCS_CANONICAL_URL, 'http://127.0.0.1:8000/en/latest/']
+repo_url: https://github.com/tvproductions/gz-mcp-lsp
+docs_dir: docs/user
+theme:
+  name: mkdocs
+validation:
+  links:
+    anchors: warn
+nav:
+  - Overview: index.md
+  - Quickstart: quickstart.md
+  - Tools: tools.md
+  - Configuration: configuration.md
+  - Platforms: platforms.md
+  - Mutation and recovery: recovery.md
+  - Troubleshooting: troubleshooting.md
+  - Releases: https://github.com/tvproductions/gz-mcp-lsp/releases

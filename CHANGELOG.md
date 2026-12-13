@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- Adopt GZ Lite v0.22.0 with project-scoped Codex preparation, Superpowers
+  v7.1.0 and gz-skills v0.16.0. The shared handoff workflow now runs Git sync
+  by default and accepts `handoff only` for a local save.
+
+- Build the GitHub Pages quickstart and versioned Read the Docs manual from
+  shared Markdown. Add a candidate artifact workflow and verify the reviewed
+  commit, manifest, and package digests before promotion.
+
+- Advance the unpublished product to 0.2.0 for the first consumer release.
+  Document how to install the local candidate and register the default read-only
+  adapter with a separately provisioned ty. Add project URLs and verify that
+  the source archive retains the CLI source and build and test inputs.
+
 - Clarify the product's planning authorities and archive nine inherited GZ Lite
   handoffs in `docs/provenance/gzlite-handoffs/` with their contents intact.
 

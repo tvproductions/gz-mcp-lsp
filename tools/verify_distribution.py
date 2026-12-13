@@ -70,6 +70,9 @@ def verify_archives(wheel: Path, sdist: Path, version: str) -> None:
                 raise ValueError(f"Source archive is missing {notice}")
         if any("/.venv/" in name for name in names):
             raise ValueError("Source archive contains a development environment")
+        runtime_source = "src/gz_mcp_lsp/cli.py"
+        if f"gz_mcp_lsp-{version}/{runtime_source}" not in names:
+            raise ValueError(f"Source archive is missing {runtime_source}")
         if not any(name.endswith("/tests/README.md") for name in names):
             raise ValueError("Source archive lost the explicit product-test status")
 

@@ -9,11 +9,10 @@ The intended path is:
 Codex → MCP (stdio) → gz-mcp-lsp → LSP (stdio) → ty server
 ```
 
-The proposed scope is one workspace and one Astral ty process. Functional parity
-includes all six reference tools: definition, references, diagnostics, hover,
-rename_symbol and edit_file. Exact URI/identifier positions correct ambiguous
-name-resolution behavior. New tools are limited to document symbols, workspace
-symbols and implementations; hover carries semantic type information.
+The adapter serves one workspace through one Astral ty process. It provides
+definition, references, diagnostics, hover, rename, file edits, document
+symbols, workspace symbols, and implementations. Requests use exact file
+URIs and zero-based UTF-16 identifier positions.
 
 Rename/edit use operator-enabled preview/apply with workspace containment,
 conflict checks and durable recovery; the design does not promise portable atomic
@@ -30,12 +29,35 @@ Current [design-revision evidence](docs/evidence/2026-10-28-design-revision.md)
 is separate from the historical [initialization evidence](docs/evidence/2026-10-28-initialization.md).
 See the [license review](docs/discovery/licenses.md) for attribution/dependency boundaries.
 
+## Try the 0.2.0 candidate locally
+
+Build the candidate from a checkout with `uv build --no-sources`. Using CPython
+3.14, create a fresh virtual environment outside the checkout and install
+`dist/gz_mcp_lsp-0.2.0-py3-none-any.whl` into that environment. The candidate is
+unpublished.
+
+```bash
+uv venv --managed-python --python 3.14.10 /absolute/path/to/adapter-env
+uv pip install --python /absolute/path/to/adapter-env/bin/python \
+  dist/gz_mcp_lsp-0.2.0-py3-none-any.whl
+uv venv --managed-python --python 3.14.10 /absolute/path/to/ty-env
+uv pip install --python /absolute/path/to/ty-env/bin/python 'ty==1.2.0'
+```
+
+On Windows, use `Scripts/python.exe` and `Scripts/gz-mcp-lsp.exe` in the
+adapter environment and `Scripts/ty.exe` in the ty environment. Use
+`/absolute/path/to/ty-env/bin/ty` on POSIX. Put the absolute ty path in
+`settings.json` and the installed adapter's absolute path in Codex. The
+[Codex registration example](#codex-registration-development) starts in
+read-only mode. Ask Codex to find a known Python symbol's definition after the
+server connects.
+
 ## Development
 
 Use uv >=0.13.6 and managed CPython 3.14.10. CI pins uv 0.13.13. The exact interpreter
 is in `.python-version`; dependencies and tools are resolved in `uv.lock`. This is a
-standalone `src/gz_mcp_lsp` package using uv_build. Version `0.1.0` identifies the
-unreleased development package, independent of GZ Lite's version.
+standalone `src/gz_mcp_lsp` package using uv_build. The unpublished `0.2.0`
+candidate has a separate version from GZ Lite.
 
 ```bash
 git clone https://github.com/tvproductions/gz-mcp-lsp.git
@@ -58,8 +80,6 @@ are not semantic acceptance. Inherited
 engineering utility tests run separately, outside the routine gate. Deeper adoption/release
 analysis remains outside routine hooks and CI; see the evidence record.
 
-Install the development wheel with
-`uv pip install --python /path/to/clean/venv/bin/python dist/gz_mcp_lsp-0.1.0-py3-none-any.whl`.
 The development package declares official mcp==2.3.0 and provides the stdio CLI
 `gz-mcp-lsp --config /absolute/path/to/settings.json`. T6 implements definition, references, diagnostics and hover with exact URI/UTF-16 positions,
 complete authorized declaration source and saved-byte generation checks. See
@@ -128,19 +148,18 @@ upstream continuation, and is not affiliated with Astral or OpenAI.
 
 This repository was generated directly from
 [tvproductions/gz-skills-first-starter](https://github.com/tvproductions/gz-skills-first-starter).
-Its adopted published baseline is GZ Lite v0.19.0 at
-`300fdf596d9109bc78a12272b458358e31162a9f`, recorded in
+Its adopted published baseline is GZ Lite v0.22.0 at
+`8a7790edbf4817882c60cf27e09591d3f33e50b5`, recorded in
 `.gzlite/bundle.lock.json`. The inherited policy and analysis tools retain
 their provenance and notices. Historical starter documents describe that project,
 not delivered adapter behavior; see [documentation scope](docs/README.md).
 Superpowers and gz-skills remain independently owned native plugins; Backplane
 is deferred and disabled. The user selected the lite lane.
 
-The project selects Superpowers v7.0.2, gz-skills v0.15.1 and the `gzlite` plugin
-that supplies `gzl-update` through the `gzlite-0-19-0` marketplace pinned above.
-Backplane v0.4.0 remains disabled. See the
-[December 6 maintenance receipt](docs/evidence/2026-12-06-dependency-update.md)
-for rollback pins, verification and remaining acceptance gaps.
+The project selects Superpowers v7.1.0, gz-skills v0.16.0 and the `gzlite` plugin
+that supplies `gzl-update` through the `gzlite-0-22-0` marketplace.
+Backplane v0.4.0 remains disabled. The [documentation index](docs/README.md)
+links the active starter instructions and policies.
 
 Original project work and inherited starter material use the [MIT license](LICENSE).
 Upstream projects and future dependencies retain their own licenses; see [NOTICE](NOTICE).

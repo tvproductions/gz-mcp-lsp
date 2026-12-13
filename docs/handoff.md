@@ -1,5 +1,7 @@
 # Project handoff — December 6, 2026 (America/Chicago)
 
+For the release branch, resume from the [December 13 release candidate handoff](handoffs/2026-12-13-release-candidate.md).
+
 ## Resume point: pre-1.0 release readiness and final engineering evidence
 
 Observed **2026-12-07 00:25 UTC** on the primary checkout, branch **main**.

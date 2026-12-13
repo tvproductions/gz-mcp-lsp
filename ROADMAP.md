@@ -1,43 +1,108 @@
 # Roadmap
 
-## Current direction: pre-1.0 consumability, at least 0.2.0
+## Proposed first release — 0.2.0
 
-On November 14 the user requested discussion/evaluation of PyPI publication,
-GitHub releases, github.io docs, Read the Docs and repository readiness, with
-cognitive qualification left open. The development version should advance to
-**at least 0.2.0**; actual package/lock metadata remains **0.1.0** until that work
-is implemented. This is not 1.0 and does not select a major release or its PRD.
+On November 14 the maintainer requested readiness work for PyPI, GitHub Releases,
+GitHub Pages and Read the Docs, with a target of at least 0.2.0. On December 13
+the maintainer accepted GitHub Pages for discovery and quickstart and Read the Docs
+for the canonical versioned manual and approved the written design for
+implementation planning. The [release-readiness design](docs/superpowers/specs/2026-12-13-pre-1.0-release-readiness-design.md)
+records the requirements and ordered backlog. The [implementation plan](docs/superpowers/plans/2026-12-13-pre-1.0-release-readiness.md)
+tracks implementation and qualification. The maintainer authorized integrating
+the release work and GZ Lite refresh through one PR, followed by a read-only
+artifact rehearsal on the merged commit. The [release candidate handoff](docs/handoffs/2026-12-13-release-candidate.md)
+records the next acceptance checks.
 
-The [assessment](docs/evidence/2026-11-14-releasability-assessment.md) and
-[handoff](docs/handoff.md) record observations and the next design decision.
-The recommended work order is authority/version reconciliation, consumer
-installation/package polish, user documentation, publication automation, then a
-release rehearsal and actual registry-installed Codex checks. These are proposed
-readiness items, not completed or implementation-approved features. Pages versus
-RTD roles and the docs generator remain undecided. No public publication is
-authorized. Version subsequent completed backlog items appropriately rather than
-holding all work at one unpublished target.
+- **Published baseline and target.** First release proposed at `0.2.0`. On
+  December 13, GitHub listed zero product releases or tags and PyPI returned
+  HTTP 404. The new package and documentation delivery requirements meet the
+  pre-1.0 minor target. Package, lock, MCP and LSP metadata agree on the unpublished
+  development version `0.2.0`. The unreleased changelog records the advance.
+- **Included and completed.** T0–T11 implemented the nine-tool adapter. Outside-checkout
+  builds, installed behavior, native-host receipts and the qualified cognitive check
+  establish the development baseline. Consumer packaging and onboarding (R1) and
+  documentation builds (R2) passed their branch checks. The candidate and promotion
+  workflows are implemented.
+- **Included and remaining.** R3 requires the hosted artifact rehearsal and
+  publisher setup verification. R4 requires checks against the exact candidate
+  artifact and commit, including strict G5 and T13. R5 covers publication and a
+  clean install from PyPI with separately provisioned ty and a verified Codex
+  query using the published quickstart.
+- **Compatibility and exclusions.** Preserve all nine tool contracts, runtime
+  settings, mutation safeguards and platform boundaries. Extra tools, a hosted
+  runtime, another language server, Backplane adoption, custom domains and
+  nonessential CLI enhancements belong outside this release.
+- **Publication.** Unpublished. Implementation is underway. Publication requires explicit authorization.
 
 `gz-mindload` 0.1.1 passed independent qualification. The remediation reduced the
-number of functions above the cognitive ceiling from 19 to zero. Final engineering
-acceptance reconciliation and T13 remain open, and readiness work continues.
+number of functions above the cognitive ceiling from 19 to zero.
 See the [cognitive measurement receipt](docs/evidence/2026-12-06-cognitive-baseline.md).
-No new runtime capability, hosted runtime or second server is selected. The
-starter's shared policy correction is being handled independently upstream.
 
-The December dependency refreshes and GZ Lite updates maintain the existing
-nine-tool scope and public contracts. On December 7, GitHub had no product tags
-or releases, and PyPI had no product record. Package, runtime and lock metadata
-still agree on development version 0.1.0. The consumability requirements above
-govern the future target of at least 0.2.0, with strict G5, T13 and release
-preparation still open.
-See the [December 7 maintenance receipt](docs/evidence/2026-12-07-dependency-update.md).
+The [December 7 dependency maintenance](docs/evidence/2026-12-07-dependency-update.md)
+retains the same nine-tool scope. The December 13 documentation cleanup
+clarifies product planning authority and archives inherited starter records.
 
-The December 13 documentation cleanup clarifies product planning authority and
-archives inherited starter records. It changes no public contract and adds no
-release requirement. GitHub still listed no product tags or releases, and the
-PyPI product lookup returned 404. The development version remains 0.1.0 while
-the consumability scope and its acceptance gates are pending.
+### Local 0.2.0 onboarding proof
+
+A wheel installed outside the checkout in a fresh managed Python 3.14.10
+environment passed a read-only native Codex CLI 0.177.4 query with ty 1.2.0
+(`540d14e83`) on macOS arm64. The public synthetic workspace path contained a
+space. Codex called `definition` once at `package_a/__init__.py` position 2:9
+and returned `run_shared_cli` with the full expected declaration and identifier
+start 0:4 in `shared_runtime/__init__.py`. A separate handshake with the same
+installed wheel reported MCP server and LSP client version `0.2.0`.
+
+The source archive guard regression failed before the fix and passed with the
+CLI source requirement. The routine hooks, sdist-to-wheel build and isolated
+import check passed. The local Codex query verifies onboarding. Full candidate
+H1–H3, strict G5, T13 and published consumer verification remain pending.
+
+### Documentation build proof
+
+The locked MkDocs 1.6.1 builds passed in strict mode on managed Python 3.14.10.
+A loopback check loaded the shared quickstart and its CSS under both the Pages
+project prefix and a tagged manual prefix. The manual contains the nine-tool
+reference and the Pages preview links to the matching manual version. Hosted
+builds and public availability remain release-channel checks.
+
+### Release workflow preparation
+
+The maintainer approved [ADR-0001 edition 001](docs/decisions/ADR-0001-001-release-artifact-provenance.md)
+for one verified artifact set. The branch has a read-only candidate workflow
+and a separate promotion workflow. Promotion checks the candidate run, exact
+commit CI, annotated tag, approved manifest and file digests before either
+channel can upload. Each publishing job uses its own protected environment.
+
+Actionlint 1.7.12 and seven offline manifest tests passed. The tests cover the
+unchanged artifact set, commit and tag mismatches, a substituted manifest,
+changed or extra files, and partial publication with matching or conflicting
+digests. The local review corrected artifact staging, protected-branch and exact
+push-CI checks, and recovery of a matching interrupted draft. An offline GitHub
+rehearsal resumed the same draft ID and refused a conflicting digest before an
+upload. The hosted candidate workflow downloads and verifies its own handoff
+with read permissions. Hosted runs and publisher configuration remain pending.
+
+### December 13 GZ Lite refresh
+
+Applied the approved fingerprint
+`ced5f9ee7b7f63b97c08695b02a42ff5eec8949d72bce0943d3b22596f919b8b`
+from GZ Lite v0.19.0 to [v0.22.0](https://github.com/tvproductions/gzlite/releases/tag/v0.22.0)
+at `8a7790edbf4817882c60cf27e09591d3f33e50b5`. The starter reported `configured`
+with no pending managed files. The prior lock is archived byte for byte under
+`.gzlite/migrated/freshen-300fdf596d91/`. The rollback revision is
+`bb45ea89a19953ff556edd1b67f37f5218414876`.
+
+Guarded preparation with Codex CLI 0.177.4 verified `gzlite-0-22-0` at the
+project root and a nested directory. Fresh processes loaded GZ Lite v0.22.0,
+Superpowers v7.1.0 and gz-skills v0.16.0 from the selected marketplace. The
+outside-project discovery control and the user-wide config matched their
+baselines. The project retains the lite lane and disabled Backplane v0.4.0.
+
+The standalone refresh passed the local four-hook gate, sdist-to-wheel build,
+and isolated distribution check with managed CPython 3.14.10 and uv 0.13.15 at
+development version 0.1.0. That checkpoint included 189 tests with one platform
+skip and 29 separately run engineering utility tests. The combined candidate
+uses the 0.2.0 metadata and requires its own verification.
 
 ## Historical initial development scope: 0.1.0
 

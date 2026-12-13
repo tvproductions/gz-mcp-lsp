@@ -1,0 +1,31 @@
+name: Check documentation builds
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  docs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      READTHEDOCS_CANONICAL_URL: http://127.0.0.1:8000/en/v0.2.0/
+      GZ_MCP_LSP_PAGES_URL: http://127.0.0.1:8000/gz-mcp-lsp/
+      GZ_MCP_LSP_MANUAL_URL: http://127.0.0.1:8000/en/v0.2.0/
+      GZ_MCP_LSP_PAGES_TITLE: gz-mcp-lsp 0.2.0
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: '0.13.13'
+          python-version: '3.14.10'
+          enable-cache: false
+      - run: uv sync --locked --only-group docs
+      - run: uv run --locked --only-group docs mkdocs build --strict -f mkdocs.yml -d dist/manual
+      - run: uv run --locked --only-group docs mkdocs build --strict -f mkdocs.pages.yml -d dist/pages
+      - name: Check release navigation and the two site scopes
+        run: |
+          test -f dist/manual/quickstart/index.html
+          test -f dist/manual/tools/index.html
+          test -f dist/pages/quickstart/index.html
+          test ! -e dist/pages/tools/index.html
+          grep -Fq -- "$GZ_MCP_LSP_MANUAL_URL" dist/pages/index.html
+          grep -Fq -- "$GZ_MCP_LSP_PAGES_TITLE" dist/pages/index.html

@@ -45,21 +45,33 @@ SP's `using-superpowers` for development within those boundaries, gz-skills
 skills for project operations. Confirm actual plugin discovery before invoking
 upstream workflows. Read
 `docs/architecture.md#outer-loop-inner-loop-and-supplemental-disciplines`.
+Route routine maintenance and corrections through their owning workflows.
+Use SP design for unresolved choices that would change what gets built. Follow
+`docs/architecture.md#choose-the-workflow-that-owns-the-request`.
 The starter owns the `gzlite` plugin that provides `gzl-update`, its helper, configuration,
 provenance and policy. Keep generic workflows and skills upstream.
 
 Use direct `git` and `gh` commands. Use Python for substantive processing through
 `uv run --locked python`, honoring the exact managed pin and supported uv.
 Follow SP verification-before-completion and
-`docs/engineering/verification-policy.md`. Run each selected command in full,
-freshly, for changed behavior and affected consumers. Keep full checks for
-broad/uncertain changes, verification or dependency/workspace changes, and
-integration/release checkpoints. Keep affected/focused hook checks and full
-checks runnable. Add tests for meaningful defects at the owning seam. Review
-diff and references for documentation-only changes and use relevant changed-file,
-existing test and invented rendered checks for bounded presentation changes.
-Cite dated, input-matched historical evidence as such. Repeat affected checks
-when inputs or risk change and record scope and limits.
+`docs/engineering/verification-policy.md`. Run each selected check freshly for
+changed behavior and affected consumers. Use the full gate for broad or
+uncertain changes and integration/release checkpoints. Add tests for meaningful
+defects at the owning seam. Record decisions and results once in existing
+records. Link to them from handoffs and follow
+`docs/engineering/verification-policy.md#record-decisions-and-evidence-once`
+when deciding whether a separate artifact is needed.
+
+For `handoff` or `handoff + git sync`, save and verify the continuation, then
+use the project's Git sync procedure to run checks, commit, push and verify
+remote alignment. `handoff only` requests a local save and readback. If Git
+sync is blocked, retain the save and report the blocker. Resume from the
+project-selected continuation.
+See `docs/engineering/verification-policy.md#handoff-and-resume`.
+For a lite project that adopts the verified live continuation, use
+`gzlite records resume` to inspect and `gzlite records handoff` to save.
+Resolve selection, stale revision or recovery errors at the live record.
+See `docs/adoption-workflow.md#select-the-live-lite-continuation`.
 
 ## Adoption, decisions and native scope
 
@@ -77,8 +89,8 @@ existing planning and handoff authority without creating a ledger or gzkit
 lifecycle.
 
 During design, execution and review in either lane, follow the
-[identified ADR policy](https://github.com/tvproductions/gzlite/blob/300fdf596d9109bc78a12272b458358e31162a9f/docs/engineering/architectural-decisions.md). Preserve its
-[immutable canonical source](https://github.com/tvproductions/gzlite/blob/300fdf596d9109bc78a12272b458358e31162a9f/docs/engineering/architectural-decisions.md) and the version, full
+[identified ADR policy](https://github.com/tvproductions/gzlite/blob/8a7790edbf4817882c60cf27e09591d3f33e50b5/docs/engineering/architectural-decisions.md). Preserve its
+[immutable canonical source](https://github.com/tvproductions/gzlite/blob/8a7790edbf4817882c60cf27e09591d3f33e50b5/docs/engineering/architectural-decisions.md) and the version, full
 SHA, content hash and link/local choice in `.gzlite/bundle.lock.json`.
 Honor the selected working copy, preserve local adaptations and report source
 conflicts. Identify and retain the project's existing ADR collection and reuse
@@ -105,13 +117,26 @@ commands, use the reviewed starter's `uv run --locked gzlite run-opencode
 --project <root> -- <native arguments>` to make the packaged `gzl-update`
 available. Read `docs/adoption.md#opencode` for scope and discovery checks.
 
+At startup and after Git integration, check Codex source drift even when
+older skills load. If `.codex/config.source.toml` exists, run
+`gzlite codex-activation --project ROOT` from a trusted independent install.
+Before the first conversion pull, save the verified prior binding on each
+checkout using the reviewed starter's
+`docs/adoption.md#checkout-local-codex-activation` procedure. Follow it for
+bootstrap, separate authorized activation and recovery without skills.
+Keep status and recovery accessible. Report drift and defer work requiring
+the new selection until fresh discovery verifies it.
+
 ## Python baseline and configuration
 
-Use uv-managed Python N-1 (currently 3.14.x) and the 3.12.x XPPython3 host
-exception. Verify the latest compatible patch in the approved family against
-official sources at setup/adoption, release preparation and maintenance. Pin it
-exactly in `.python-version` and CI. Test the embedded runtime separately.
-Follow `docs/baseline-policy.md#allowed-python-families`. Keep uv compatibility
+Use only Astral `python-build-standalone` CPython for project-selected Python
+runtimes. Set `python-preference = "only-managed"` under `[tool.uv]` and verify
+the download source and executing interpreter. Use Python N-1 (currently
+3.14.x) or standalone 3.12.x for XPPython3. Verify the latest compatible patch
+against official sources at setup/adoption, release preparation and maintenance.
+Pin it exactly in `.python-version` and CI. Test the host-owned XPPython3
+embedded runtime separately. Follow `docs/baseline-policy.md#python-distribution`
+and `docs/baseline-policy.md#allowed-python-families`. Keep uv compatibility
 minimum-only, record CI's exact tested uv separately, and let supported callers
 use their actual version with recorded provenance. Keep exact package/backend
 locks and the Python pin independent of the uv executable floor. Follow

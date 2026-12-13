@@ -116,7 +116,7 @@ class Session:
                     "name": self.config.workspace_root.name,
                 }
             ],
-            "clientInfo": {"name": "gz-mcp-lsp", "version": "0.1.0"},
+            "clientInfo": {"name": "gz-mcp-lsp", "version": "0.2.0"},
             "capabilities": {
                 "general": {"positionEncodings": ["utf-16"]},
                 "workspace": {

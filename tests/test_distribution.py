@@ -107,6 +107,10 @@ class DistributionGuardTests(unittest.TestCase):
             with self.subTest(resource=resource), self.assertRaisesRegex(ValueError, "missing"):
                 self.check_artifacts(omit=resource)
 
+    def test_source_runtime_module_is_required(self):
+        with self.assertRaisesRegex(ValueError, "src/gz_mcp_lsp/cli.py"):
+            self.check_artifacts(omit_source="src/gz_mcp_lsp/cli.py")
+
     def test_source_license_notices_are_required(self):
         for resource in ("LICENSE", "NOTICE"):
             with self.subTest(resource=resource), self.assertRaisesRegex(ValueError, "missing"):
@@ -138,6 +142,8 @@ class DistributionGuardTests(unittest.TestCase):
                     archive.writestr(extra_wheel_file, "")
             with tarfile.open(sdist, "w:gz") as archive:
                 names = ["gz_mcp_lsp-0.1.0/tests/README.md"]
+                if omit_source != "src/gz_mcp_lsp/cli.py":
+                    names.append("gz_mcp_lsp-0.1.0/src/gz_mcp_lsp/cli.py")
                 names.extend(
                     f"gz_mcp_lsp-0.1.0/{name}"
                     for name in ("LICENSE", "NOTICE")

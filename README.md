@@ -148,19 +148,18 @@ upstream continuation, and is not affiliated with Astral or OpenAI.
 
 This repository was generated directly from
 [tvproductions/gz-skills-first-starter](https://github.com/tvproductions/gz-skills-first-starter).
-Its adopted published baseline is GZ Lite v0.19.0 at
-`300fdf596d9109bc78a12272b458358e31162a9f`, recorded in
+Its adopted published baseline is GZ Lite v0.22.0 at
+`8a7790edbf4817882c60cf27e09591d3f33e50b5`, recorded in
 `.gzlite/bundle.lock.json`. The inherited policy and analysis tools retain
 their provenance and notices. Historical starter documents describe that project,
 not delivered adapter behavior; see [documentation scope](docs/README.md).
 Superpowers and gz-skills remain independently owned native plugins; Backplane
 is deferred and disabled. The user selected the lite lane.
 
-The project selects Superpowers v7.0.2, gz-skills v0.15.1 and the `gzlite` plugin
-that supplies `gzl-update` through the `gzlite-0-19-0` marketplace pinned above.
-Backplane v0.4.0 remains disabled. See the
-[December 6 maintenance receipt](docs/evidence/2026-12-06-dependency-update.md)
-for rollback pins, verification and remaining acceptance gaps.
+The project selects Superpowers v7.1.0, gz-skills v0.16.0 and the `gzlite` plugin
+that supplies `gzl-update` through the `gzlite-0-22-0` marketplace.
+Backplane v0.4.0 remains disabled. The [documentation index](docs/README.md)
+links the active starter instructions and policies.
 
 Original project work and inherited starter material use the [MIT license](LICENSE).
 Upstream projects and future dependencies retain their own licenses; see [NOTICE](NOTICE).

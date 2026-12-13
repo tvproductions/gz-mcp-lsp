@@ -9,11 +9,12 @@ it is not another skill or an implementation of their discovery/workflow logic.
 
 ## Current project selection
 
-GZ Lite v0.15.0 selects gz-skills v0.15.1 at
-`217ae5eca2817b21c7668093929c9848b5ec60d8`. A direct dependency-update
+GZ Lite v0.22.0 selects gz-skills v0.16.0 at
+`cc58fd8f50b456f5ea2dca385a3d78147f8fd4f5`. A direct dependency-update
 invocation requests completed updates. Explicit freshness reviews stay read-only.
 Git synchronization and product release publication follow their own authority.
-See the [December 1 maintenance receipt](evidence/2026-12-01-dependency-update.md).
+The [pinned workflow instructions](https://github.com/tvproductions/gz-skills/tree/cc58fd8f50b456f5ea2dca385a3d78147f8fd4f5/skills)
+describe the selected skills.
 
 ## Workflow routing
 
@@ -78,9 +79,6 @@ installer; changed instruction bodies matched the release source. See the
 is distinct from fresh-session workflow execution and combined stack readiness.
 The release adds no comprehensive version-audit skill and preserves existing
 workflow scope and authorization boundaries. Adopter updates remain explicit.
-
-Authoritative current [workflow instructions](https://github.com/tvproductions/gz-skills/tree/217ae5eca2817b21c7668093929c9848b5ec60d8/skills)
-remain upstream-owned; this template supplies emphasis and policy bindings.
 
 ## Historical v0.6.0 inspection evidence
 

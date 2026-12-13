@@ -2,19 +2,18 @@
 
 ## Resume point
 
-Continue the unpublished `0.2.0` release on `release/pre-1.0`. The implementation
-checkpoint was `91f2309388f49d83ff8969240445b88e60b1aaf7` when this handoff was
-prepared at 14:40 UTC on December 13, 2026. The handoff save point follows that
-commit. Verify the branch tip and the exact push CI for `Check gz-mcp-lsp` and
-`Check documentation builds` before relying on hosted results.
+Follow the combined, unpublished `0.2.0` candidate on `main`. The maintainer
+authorized a single PR integrating the release branch and GZ Lite v0.22.0,
+followed by a read-only artifact rehearsal on the merged commit. The release
+branch checkpoint `7ffb618630ac5c8b2337c64a825acb0158fa288b` passed the
+[three-platform product checks](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49123405960)
+and the [documentation checks](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49123405916).
 
-The next bounded decision is how to integrate the release branch and the separate
-local GZ Lite refresh. After the intended integration is authorized and the
-read-only workflow is on the default branch, dispatch it for the exact candidate
-SHA. A passing run should build, upload, re-download and verify one manifest,
-wheel, and sdist set without publishing. This is Task 3 of the
-[implementation plan](../superpowers/plans/2026-12-13-pre-1.0-release-readiness.md#task-3--prepare-and-rehearse-the-artifact-workflow-r3).
-[GitHub workflow dispatch rules](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_dispatch)
+For the merged commit, verify push CI for both workflows and match the successful
+[Build release candidate run](https://github.com/tvproductions/gz-mcp-lsp/actions/workflows/release-candidate.yml)
+to that exact SHA. Download the retained manifest, wheel, and sdist and verify
+their digests. This completes the hosted rehearsal in [Task 3](../superpowers/plans/2026-12-13-pre-1.0-release-readiness.md#task-3--prepare-and-rehearse-the-artifact-workflow-r3).
+Then use that artifact set for the exact-candidate checks in Task 4.
 
 ## Saved work
 
@@ -29,24 +28,23 @@ wheel, and sdist set without publishing. This is Task 3 of the
   of a matching GitHub draft by release ID.
   [Approved ADR-0001](../decisions/ADR-0001-001-release-artifact-provenance.md)
 
-The project keeps the nine-tool contract and the lite lane. The release branch
-starts from the committed GZ Lite v0.19.0 configuration. The separate primary
-`main` checkout has an approved v0.22.0 refresh in its working tree. Preserve
-that change when choosing the combined candidate. Its native discovery evidence
-applies to that checkout. Backplane remains disabled.
+The project keeps the nine-tool contract and the lite lane. The combined
+candidate incorporates the approved GZ Lite v0.22.0 refresh. The [roadmap](../../ROADMAP.md#december-13-gz-lite-refresh)
+records its provenance and the primary checkout's native discovery evidence.
+Backplane remains disabled.
 
 GitHub listed no product tags, releases, or open issues on December 13. The
 prior PyPI lookup returned 404. The approved target covers consumer packaging,
 user docs, artifact delivery, and published-install verification. Package,
-lock and both protocol mirrors agree on `0.2.0`. The branch save is authorized.
-Integration, service setup, deployment, tagging and publication require their
-own authorization. [Release scope](../../ROADMAP.md)
+lock and both protocol mirrors agree on `0.2.0`. External service setup,
+deployment, tagging and publication require their own authorization.
+[Release scope](../../ROADMAP.md)
 
 ## Local evidence and remaining checks
 
 The first hosted docs run built both sites and then failed because the runner
-lacked ripgrep. The follow-up workflow uses standard grep for the same navigation
-checks. Verify both workflows for the latest push.
+lacked ripgrep. The follow-up release-branch checks passed using standard grep
+for the same navigation checks.
 [Initial docs run](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49123173056)
 
 - Managed CPython 3.14.10 and uv 0.13.15 on macOS arm64 passed the routine hooks,
@@ -73,6 +71,5 @@ checks. Verify both workflows for the latest push.
   protected environments, public docs, and a registry-installed Codex check
   remain open. [Previous project handoff](../handoff.md)
 
-Use one checkpoint per session. Start with branch CI and integration, then
-qualify the accepted artifact and native host behavior. Use the project's Git
-sync and release workflows at their respective authorization boundaries.
+Resume qualification from the verified merged artifact set. Use the project's
+Git sync and release workflows at their respective authorization boundaries.

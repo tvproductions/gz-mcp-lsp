@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Adopt GZ Lite v0.22.0 with project-scoped Codex preparation, Superpowers
+  v7.1.0 and gz-skills v0.16.0. The shared handoff workflow now runs Git sync
+  by default and accepts `handoff only` for a local save.
+
 - Build the GitHub Pages quickstart and versioned Read the Docs manual from
   shared Markdown. Add a candidate artifact workflow and verify the reviewed
   commit, manifest, and package digests before promotion.

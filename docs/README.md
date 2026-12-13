@@ -50,7 +50,10 @@ exact inherited records outside project resume discovery.
 Template-only helper code, helper tests/resources and X-Plane packaging were
 removed from the product; they remain in the generated initial commit and the
 published starter. Use a separate released starter checkout for adoption commands.
-The [December 1 migration](evidence/2026-12-01-dependency-update.md) sets the
-current GZ Lite baseline. See the [active workflow fragment](../AGENTS-gzlite.MD)
-and [bundle lock](../.gzlite/bundle.lock.json) for current starter operations.
-The copied adoption and update runbooks preserve the earlier starter's procedures.
+The [active workflow fragment](../AGENTS-gzlite.MD) and
+[bundle lock](../.gzlite/bundle.lock.json) identify the adopted GZ Lite release.
+Read its [workflow architecture](https://github.com/tvproductions/gzlite/blob/8a7790edbf4817882c60cf27e09591d3f33e50b5/docs/architecture.md),
+[verification policy](https://github.com/tvproductions/gzlite/blob/8a7790edbf4817882c60cf27e09591d3f33e50b5/docs/engineering/verification-policy.md)
+and [adoption workflow](https://github.com/tvproductions/gzlite/blob/8a7790edbf4817882c60cf27e09591d3f33e50b5/docs/adoption-workflow.md)
+in the reviewed starter source. The copied adoption and update runbooks preserve
+the earlier starter's procedures.

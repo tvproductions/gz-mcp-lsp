@@ -9,7 +9,8 @@ for the canonical versioned manual and approved the written design for
 implementation planning. The [release-readiness design](docs/superpowers/specs/2026-12-13-pre-1.0-release-readiness-design.md)
 records the requirements and ordered backlog. The [implementation plan](docs/superpowers/plans/2026-12-13-pre-1.0-release-readiness.md)
 is in execution on the release branch. The [assessment](docs/evidence/2026-11-14-releasability-assessment.md)
-and [handoff](docs/handoff.md) retain the earlier discussion.
+retains the earlier discussion. Use the [release candidate handoff](docs/handoffs/2026-12-13-release-candidate.md)
+to resume on the release branch.
 
 - **Published baseline and target.** First release proposed at `0.2.0`. On
   December 13, GitHub listed zero product releases or tags and PyPI returned

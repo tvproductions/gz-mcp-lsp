@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Build the GitHub Pages quickstart and versioned Read the Docs manual from
+  shared Markdown. Add a candidate artifact workflow and verify the reviewed
+  commit, manifest, and package digests before promotion.
+
 - Advance the unpublished product to 0.2.0 for the first consumer release.
   Document how to install the local candidate and register the default read-only
   adapter with a separately provisioned ty. Add project URLs and verify that

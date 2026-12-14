@@ -92,6 +92,20 @@ hooks, commit without bypass, push without force, observe exact-commit CI, and v
 alignment. Report remaining gaps independently of Git sync. Keep changelog and
 initialization evidence current. Do not manufacture CI receipt-only commit chains.
 
+## Artifact boundaries
+
+- `ROADMAP.md` tracks future intent from product strategy, backlog and milestones.
+  Describe intended outcomes. Reprioritize or cut them as plans change. Put planned
+  work here or in the issue tracker. Remove or archive each milestone when it ships.
+- `CHANGELOG.md` tracks verified, shipped changes from Git history, merged PRs and
+  release tags. Use the factual Keep a Changelog categories Added, Changed,
+  Deprecated, Removed, Fixed and Security as applicable. Add an entry only after the
+  corresponding change is implemented, committed and verified as shipped. Preserve
+  published entries.
+- Keep completed implementation details, acceptance checks and publication
+  receipts in the existing release evidence. These product rules govern
+  changelog timing when the starter's release procedure differs.
+
 ## Release planning and version advancement
 
 PRDs guide major releases; selected work and requirements drive minor releases;
@@ -101,11 +115,11 @@ and this project binding. Every major, including 1.0.0, requires a newly written
 PRD defining that major's outcomes, requirements and acceptance criteria.
 
 Before implementation planning, identify the release scope served by the work.
-Keep a current release-scope record in this project's existing backlog, roadmap
-or release authority: actual last published version/tag/revision (or evidence of
-no prior release), proposed next version, governing PRD/requirements/fixes,
-included completed and remaining work, deferred work, compatibility impact and
-acceptance gates. Reconcile completed changes into that record before closeout.
+Keep a current release-scope record in the project's existing release authority.
+Record the actual last published version, tag and revision or evidence of no
+prior release. Include the proposed next version, governing requirements or fixes,
+completed and remaining work, deferred work, compatibility and acceptance gates.
+Reconcile completed work into the release evidence before closeout.
 Missing scope/version evidence blocks release-preparation acceptance. Do not
 silently shrink approved scope or include the entire future backlog in one release.
 
@@ -116,8 +130,9 @@ or public deprecations require minor, and compatible fixes require patch. During
 fixes require patch. Multiple tasks in one release share its pending version.
 An initial unpublished 0.1.0 may cover an explicitly selected first-release scope;
 review scope growth instead of using unpublished status to avoid release accounting.
-Keep metadata/runtime mirrors, affected lock metadata and changelog aligned when
-the pending version is selected. Preserve published versions/tags, independent
+Keep metadata/runtime mirrors and affected lock metadata aligned when the
+pending version is selected. Update the changelog after verifying publication.
+Preserve published versions/tags, independent
 product/template/plugin versions and existing release gates. These instructions
 do not authorize publication or enable deferred Backplane.
 
@@ -131,8 +146,9 @@ Use the highest required increment and reset lower components: 1.4.2 becomes
 1.4.3 for fixes, 1.5.0 for compatible requirements, or 2.0.0 for a breaking
 major guided by a newly written PRD. During 0.x, requirements drive 0.4.2 to
 0.5.0; compatible fixes drive 0.4.3. Reuse an adequate pending target rather
-than incrementing once per task. Reconcile version mirrors and changelog in
-the same authorized change; do not ask the maintainer to choose routine numbers.
+than incrementing once per task. Reconcile version mirrors in the candidate and
+update the changelog at publication closeout. Derive routine version numbers
+from this policy.
 
 Require a finite release outcome, included requirements, exclusions and an
 acceptance gate, including for the initial 0.1.0. Assign future requirements

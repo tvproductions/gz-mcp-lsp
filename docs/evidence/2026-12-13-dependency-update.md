@@ -1,5 +1,9 @@
 # Dependency maintenance, December 13, 2026
 
+The [post-0.2.3 refresh](#post-023-refresh) below records the subsequent update-mode
+run against the pending 0.2.4 worktree. The [release record](2026-12-13-release-qualification.md#024-qualification-and-delivery)
+records the December 14 follow-up that resolved the gz-skills catalog gap.
+
 The maintainer invoked `gzs-update-dependencies` in update mode at
 `c43bfcc9ec42e649eb20c78e8e9ba6076d5298c6`. The starting checkout matched GitHub
 `main`. The three-platform product checks, docs checks, and artifact rehearsal
@@ -96,3 +100,68 @@ requires exact-commit hosted CI, a new artifact rehearsal, and exact-artifact
 Codex mutation and cleanup checks, strict G5, and T13. Publisher setup and
 published consumer verification remain open. Publication awaits explicit
 authorization.
+
+## Post-0.2.3 refresh
+
+Checked December 13, 2026 in America/Chicago (December 14 UTC) in update mode.
+The starting worktree at `90a643413867bdae4faa5f6e0827b76f12ddc012` already
+contained the approved GZ Lite 0.23.0 freshen and pending product 0.2.4 metadata.
+The published product baseline remains `v0.2.3` at
+`567c75f742d86ad39da6cd4633eeaf6d2fa8e215`. The
+[pending patch](2026-12-13-release-qualification.md#024-qualification-and-delivery) covers compatible tooling
+maintenance and preserves the nine-tool public contract.
+
+- **Python and uv.** CPython 3.14.11 is the latest stable patch in the approved
+  `>=3.14,<3.15` family. The latest stable upstream family is 3.15, with patch
+  3.15.3. The pinned uv download metadata selects standalone build 20261211
+  for the three CI platforms. uv and uv_build remain at their latest stable
+  0.13.15, with the uv compatibility floor at 0.13.6.
+  [Python downloads](https://www.python.org/downloads/)
+  · [Managed metadata](https://github.com/astral-sh/uv/blob/4beab086383cda16c11141168a697f9ef11197db/crates/uv-python-managed/download-metadata.json)
+  · [uv release](https://github.com/astral-sh/uv/releases/tag/0.13.15)
+- **Package graph.** The PyPI Simple Index reconfirmed all 115 version rows in
+  the existing [registry inventory](2026-12-13-dependency-update.json), including
+  MCP 2.3.0, ty 1.4.0, Ruff 0.17.7, gz-mindload 0.1.1, all locked groups and
+  platform branches, and uv and uv_build. Each selection matched the latest
+  non-yanked stable version compatible with the selected patch. `uv lock --upgrade`
+  reproduced the lock byte for byte, `uv lock --check` passed, `uv pip check`
+  passed, and `uv pip list --outdated --format json` returned `[]`.
+- **Advisories.** Strict pip-audit queried OSV for all 115 public selections
+  using a hash-bearing requirements export and including platform-marked
+  packages. It returned zero known advisories and zero skips. OSV mode checks
+  advisory records for the pinned versions and checks hash presence.
+- **Automation.** Seven action tags and their resolved SHAs match the existing
+  workflows. The local hooks use the project lock. The Read the Docs bootstrap
+  stays at uv 0.13.15 and its build runs with managed CPython 3.14.11.
+  [Checkout 7.0.1](https://github.com/actions/checkout/releases/tag/v7.0.1)
+  · [Setup uv 10.4.2](https://github.com/astral-sh/setup-uv/releases/tag/v10.4.2)
+  · [Upload artifact 7.0.2](https://github.com/actions/upload-artifact/releases/tag/v7.0.2)
+  · [Download artifact 8.0.2](https://github.com/actions/download-artifact/releases/tag/v8.0.2)
+  · [Upload Pages artifact 5.0.0](https://github.com/actions/upload-pages-artifact/releases/tag/v5.0.0)
+  · [Deploy Pages 5.0.1](https://github.com/actions/deploy-pages/releases/tag/v5.0.1)
+  · [PyPI publish 1.14.3](https://github.com/pypa/gh-action-pypi-publish/releases/tag/v1.14.3)
+- **Starter and discovery.** GZ Lite 0.23.0, Superpowers 7.1.0 and deferred
+  Backplane 0.4.0 match their latest published releases and the full pins in the
+  [bundle lock](../../.gzlite/bundle.lock.json). Read-only native verification
+  checked the marketplace checkout and installed sources, found all 37 expected
+  skills in fresh Codex CLI 0.177.4 processes at the root and under `src`, and
+  confirmed the outside-project control and user configuration. Backplane is
+  disabled and Codex is the configured host.
+- **Pending gz-skills update.** The effective installation remains `0.16.2`
+  at `a16178af1646932bb39c8960226807a2c40c136d`. The latest release, `0.16.3`
+  at `d61f9805e63b261508f5507802e07bb3b18d658b`, clarifies handoffs and skill
+  review procedures. The `0.16.3` tag's Codex catalog still selects `v0.16.2`.
+  The upstream default branch catalog selects the `v0.16.3` tag, while the
+  published GZ Lite catalog fixes the plugin at the full `0.16.2` SHA.
+  Moving ahead requires a separately reviewed catalog that selects the full
+  `0.16.3` SHA and preserves native project scope. Retain the verified bundle
+  in the meantime. The maintainer can revisit when a published GZ Lite bundle
+  carries the patch or a project-scoped full-SHA catalog is reviewed. Overall
+  dependency freshness remains incomplete.
+  [gz-skills 0.16.3](https://github.com/tvproductions/gz-skills/releases/tag/v0.16.3)
+  · [Published catalog](https://github.com/tvproductions/gz-skills/blob/d61f9805e63b261508f5507802e07bb3b18d658b/.agents/plugins/marketplace.json)
+  · [GZ Lite bundle](https://github.com/tvproductions/gzlite/blob/30427c5581e51d98cb6811907b911dd8a189d034/bundle.json)
+- **Local validation.** The four-hook gate passed with 202 tests and one
+  platform skip under managed CPython 3.14.11 and uv 0.13.15. The separately
+  run engineering suite passed all 29 tests. Fresh release-candidate and
+  hosted evidence are still pending for product 0.2.4.

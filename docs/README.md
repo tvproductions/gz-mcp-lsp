@@ -55,8 +55,8 @@ The [active workflow fragment](../AGENTS-gzlite.MD) and
 The fragment uses project-maintained links to the locked starter revision.
 When reviewing a `gzlite freshen` preview that replaces the fragment, carry
 the links forward at the newly selected revision and verify their sections.
-Read its [workflow architecture](https://github.com/tvproductions/gzlite/blob/8a7790edbf4817882c60cf27e09591d3f33e50b5/docs/architecture.md),
-[verification policy](https://github.com/tvproductions/gzlite/blob/8a7790edbf4817882c60cf27e09591d3f33e50b5/docs/engineering/verification-policy.md)
-and [adoption workflow](https://github.com/tvproductions/gzlite/blob/8a7790edbf4817882c60cf27e09591d3f33e50b5/docs/adoption-workflow.md)
+Read its [workflow architecture](https://github.com/tvproductions/gzlite/blob/30427c5581e51d98cb6811907b911dd8a189d034/docs/architecture.md),
+[verification policy](https://github.com/tvproductions/gzlite/blob/30427c5581e51d98cb6811907b911dd8a189d034/docs/engineering/verification-policy.md)
+and [adoption workflow](https://github.com/tvproductions/gzlite/blob/30427c5581e51d98cb6811907b911dd8a189d034/docs/adoption-workflow.md)
 in the reviewed starter source. The copied adoption and update runbooks preserve
 the earlier starter's procedures.

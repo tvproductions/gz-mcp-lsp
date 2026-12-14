@@ -1,7 +1,5 @@
 # Changelog
 
-## Unreleased
-
 ## 0.2.3 — 2026-12-13
 
 - Enable strict ty checks in the existing hook and resolve typing diagnostics

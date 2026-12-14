@@ -25,7 +25,7 @@ Current [design-revision evidence](docs/evidence/2026-10-28-design-revision.md)
 is separate from the historical [initialization evidence](docs/evidence/2026-10-28-initialization.md).
 See the [license review](docs/discovery/licenses.md) for attribution/dependency boundaries.
 
-## Install 0.2.3
+## Install 0.2.4
 
 Install gz-mcp-lsp from PyPI in a fresh CPython 3.14 environment. Install ty
 in a separate environment. The [public quickstart](https://tvproductions.github.io/gz-mcp-lsp/quickstart/)
@@ -33,7 +33,7 @@ walks through the JSON settings and a read-only Codex definition query.
 
 ```bash
 uv venv --managed-python --python 3.14.11 /absolute/path/to/adapter-env
-uv pip install --python /absolute/path/to/adapter-env/bin/python 'gz-mcp-lsp==0.2.3'
+uv pip install --python /absolute/path/to/adapter-env/bin/python 'gz-mcp-lsp==0.2.4'
 uv venv --managed-python --python 3.14.11 /absolute/path/to/ty-env
 uv pip install --python /absolute/path/to/ty-env/bin/python 'ty==1.4.0'
 ```
@@ -46,9 +46,9 @@ adapter environment and `Scripts/ty.exe` in the ty environment. Use
 read-only mode. Ask Codex to find a known Python symbol's definition after the
 server connects.
 
-[PyPI](https://pypi.org/project/gz-mcp-lsp/0.2.3/)
-· [GitHub release](https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.2.3)
-· [Versioned manual](https://gz-mcp-lsp.readthedocs.io/en/v0.2.3/)
+[PyPI](https://pypi.org/project/gz-mcp-lsp/0.2.4/)
+· [GitHub release](https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.2.4)
+· [Versioned manual](https://gz-mcp-lsp.readthedocs.io/en/v0.2.4/)
 
 ## Development
 
@@ -145,18 +145,19 @@ upstream continuation, and is not affiliated with Astral or OpenAI.
 
 This repository was generated directly from
 [tvproductions/gz-skills-first-starter](https://github.com/tvproductions/gz-skills-first-starter).
-Its adopted published baseline is GZ Lite v0.22.0 at
-`8a7790edbf4817882c60cf27e09591d3f33e50b5`, recorded in
+Its adopted published baseline is GZ Lite v0.23.0 at
+`30427c5581e51d98cb6811907b911dd8a189d034`, recorded in
 `.gzlite/bundle.lock.json`. The inherited policy and analysis tools retain
 their provenance and notices. Historical starter documents describe that project,
 not delivered adapter behavior; see [documentation scope](docs/README.md).
 Superpowers and gz-skills remain independently owned native plugins; Backplane
 is deferred and disabled. The user selected the lite lane.
 
-The project selects Superpowers v7.1.0, gz-skills v0.16.0 and the `gzlite` plugin
-that supplies `gzl-update` through the `gzlite-0-22-0` marketplace.
-Backplane v0.4.0 remains disabled. The [documentation index](docs/README.md)
-links the active starter instructions and policies.
+The `gzlite-0-23-0` marketplace supplies Superpowers v7.1.0 and the `gzlite`
+plugin for `gzl-update`. The project's Codex catalog selects gz-skills v0.16.3
+independently. Backplane v0.4.0 remains disabled.
+[gz-skills selection](docs/gz-skills-python.md#current-project-selection) ·
+[Starter instructions and policies](docs/README.md)
 
 Original project work and inherited starter material use the [MIT license](LICENSE).
 Upstream projects and future dependencies retain their own licenses; see [NOTICE](NOTICE).

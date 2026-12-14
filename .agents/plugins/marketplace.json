@@ -1,46 +1,15 @@
 {
-  "name": "skills-first-starter",
-  "interface": {
-    "displayName": "Skills-first development stack"
-  },
+  "name": "gz-mcp-lsp",
+  "interface": {"displayName": "gz-mcp-lsp"},
   "plugins": [
-    {
-      "name": "superpowers",
-      "source": {
-        "source": "url",
-        "url": "https://github.com/obra/superpowers.git",
-        "ref": "22f0b463e7a5e579904dd6211a520321035526f7"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_USE"
-      },
-      "category": "Developer Tools"
-    },
-    {
-      "name": "superpowers-backplane",
-      "source": {
-        "source": "url",
-        "url": "https://github.com/tvproductions/superpowers-backplane.git",
-        "ref": "0b18e34e65379e729d8fece97151a1bb8604b461"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_USE"
-      },
-      "category": "Developer Tools"
-    },
     {
       "name": "gz-skills",
       "source": {
         "source": "url",
         "url": "https://github.com/tvproductions/gz-skills.git",
-        "ref": "4c836e3db6d43c495863a2090daaea56585a6ea9"
+        "ref": "d61f9805e63b261508f5507802e07bb3b18d658b"
       },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_USE"
-      },
+      "policy": {"installation": "AVAILABLE", "authentication": "ON_USE"},
       "category": "Developer Tools"
     }
   ]

@@ -2,8 +2,8 @@
   "schema_version": 1,
   "starter": {
     "repository": "https://github.com/tvproductions/gzlite.git",
-    "version": "0.22.0",
-    "revision": "8a7790edbf4817882c60cf27e09591d3f33e50b5"
+    "version": "0.23.0",
+    "revision": "30427c5581e51d98cb6811907b911dd8a189d034"
   },
   "components": [
     {
@@ -25,9 +25,9 @@
     {
       "name": "gz-skills",
       "repository": "https://github.com/tvproductions/gz-skills",
-      "release": "v0.16.0",
-      "revision": "cc58fd8f50b456f5ea2dca385a3d78147f8fd4f5",
-      "status": "released",
+      "release": "v0.16.3",
+      "revision": "d61f9805e63b261508f5507802e07bb3b18d658b",
+      "status": "released; independently selected in the project Codex catalog",
       "enabled_by_default": true
     }
   ],

@@ -30,7 +30,7 @@ Codex quickstart.
   [Approved ADR-0001](../decisions/ADR-0001-001-release-artifact-provenance.md)
 
 The project keeps the nine-tool contract and the lite lane. The combined
-candidate incorporates the approved GZ Lite v0.22.0 refresh. The [roadmap](../../ROADMAP.md#december-13-gz-lite-refresh)
+candidate incorporates the approved GZ Lite v0.22.0 refresh. The [release record](../evidence/2026-12-13-release-qualification.md#december-13-gz-lite-refresh)
 records its provenance and the primary checkout's native discovery evidence.
 Backplane remains disabled.
 
@@ -38,7 +38,7 @@ Before publication, GitHub listed no product tags or releases, and PyPI
 returned 404. The approved target covers consumer packaging, user docs,
 artifact delivery, and published-install verification. Package, lock and both
 protocol mirrors agree on `0.2.0`.
-[Release scope](../../ROADMAP.md)
+[Release scope](../evidence/2026-12-13-release-qualification.md#released--020)
 
 ## Historical branch evidence
 

@@ -9,7 +9,10 @@ supersedes the audit's earlier patch-only target after upstream reconciliation.
 The [0.9.0 receipt](https://github.com/tvproductions/gz-skills-first-starter/blob/3f76acf0038b030bf5abd85ce4a419e890d3e420/docs/evidence/2026-11-08-0.9.0-release.md) records the authorized
 publication and acceptance inputs. Verify its immutable tag and GitHub release
 before treating this metadata as publication evidence.
-The adopting product's independent pending release scope is in [ROADMAP.md](../ROADMAP.md).
+The adopting product follows the artifact boundaries in [AGENTS.md](../AGENTS.md#artifact-boundaries).
+The [product roadmap](../ROADMAP.md) tracks future intent. The
+[release record](evidence/2026-12-13-release-qualification.md) keeps scope,
+qualification and delivery evidence. The product changelog records shipped changes.
 The 0.3 adoption contract removes starter-authored skills; see [migration](migration-0.3.md).
 Release 0.8.0 bundles three-host repository configuration, brownfield scope repair
 and mandatory adopter discipline. Its [release receipt](https://github.com/tvproductions/gz-skills-first-starter/blob/3f76acf0038b030bf5abd85ce4a419e890d3e420/docs/evidence/2026-10-31-0.8.0-release.md)

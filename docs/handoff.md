@@ -1,15 +1,16 @@
 # Project handoff
 
-The [post-0.2.3 handoff](handoffs/2026-12-13-post-0.2.3.md) is the current
-resume point.
+The [post-0.2.3 handoff](handoffs/2026-12-13-post-0.2.3.md) records the
+published baseline before the current starter refresh.
 
 ## Current state — December 13, 2026
 
 The latest published version is `0.2.3`, tagged at
 `567c75f742d86ad39da6cd4633eeaf6d2fa8e215`. The patch adopts strict ty through
 the existing hook and repairs the fixture configuration and policy links.
-The [roadmap](../ROADMAP.md#patch-release--023) records the exact-commit checks,
-artifact manifest, native Codex acceptance and registry-installed quickstart.
+The [release evidence](evidence/2026-12-13-release-qualification.md#patch-release--023)
+records the exact-commit checks, artifact manifest, native Codex acceptance
+and registry-installed quickstart.
 
 GitHub Pages and the tagged and stable manuals serve `0.2.3`. The documentation
 root redirects to the `latest` preview, which also serves the updated quickstart.
@@ -17,9 +18,10 @@ root redirects to the `latest` preview, which also serves the updated quickstart
 
 ## Resume point
 
-Continue on the primary `main` checkout. Package, lock, MCP and LSP version
-mirrors agree on published `0.2.3`. The roadmap has no selected follow-on
-release.
+Continue on the primary `main` checkout. The
+[0.2.4 release record](evidence/2026-12-13-release-qualification.md#024-qualification-and-delivery)
+records the scoped GZ Lite refresh. The published version is still `0.2.3`. Candidate installation
+instructions target `0.2.4` for the authorized release.
 
 GitHub's description now matches the package summary. Dependabot PRs
 [#6](https://github.com/tvproductions/gz-mcp-lsp/pull/6) and
@@ -27,24 +29,18 @@ GitHub's description now matches the package summary. Dependabot PRs
 confirming their proposed Pydantic, pydantic-core and CacheControl versions
 were already locked on `main`.
 
-The locked ty 1.4.0 check now passes with the strict profile. The prior trial
-reported 129 diagnostics on 0.2.2. The optional GZ Lite 0.22.0 verifier now
-passes the fixture configuration check and stops at an upstream-relative
-link in `docs/STARTER-README.md`. A disposable copy that retained the archive
-paths but used heading-only contents isolated a second failure. The starter
-rejects the direct unittest hook because it expects its own verifier entry.
-[GZ Lite #30](https://github.com/tvproductions/gzlite/issues/30) tracks optional
-verifier compatibility. The project's four hooks and CI provide its product
-gate.
-
-The same-revision GZ Lite status and freshen preview identify the
-project-maintained policy links in `AGENTS-gzlite.MD` as a template difference.
-The preview proposes replacing the guide. Carry forward those links when
-adopting a future starter revision. [Documentation scope](README.md#documentation-scope)
+The locked ty 1.4.0 check passes with the strict profile. The prior trial
+reported 129 diagnostics on 0.2.2. GZ Lite 0.23.0 adds opt-in verifier
+declarations for independent fixture manifests and archived Markdown.
+The project's four hooks and CI provide its product gate.
+[GZ Lite #30](https://github.com/tvproductions/gzlite/issues/30)
 
 The current toolchain is managed CPython 3.14.11 and uv 0.13.15, with ty 1.4.0
-and MCP 2.3.0 from the lock. The [maintenance receipt](evidence/2026-12-13-dependency-update.md)
-records provenance and same-day dependency verification.
+and MCP 2.3.0 from the lock. The [maintenance follow-up](evidence/2026-12-13-dependency-update.md#post-023-refresh)
+records the registry and advisory checks. The independently pinned
+[gz-skills 0.16.3 catalog](gz-skills-python.md#current-project-selection)
+clears the recorded freshness gap. Candidate CI and artifact rehearsal remain
+pending.
 
 ## Historical resume point — December 6, 2026 (America/Chicago)
 

@@ -1,5 +1,8 @@
 # Project handoff
 
+Resume [1.0 PRD discovery](handoffs/2026-12-14-1.0-prd-discovery.md) from the
+December 14 checkpoint.
+
 The [post-0.2.3 handoff](handoffs/2026-12-13-post-0.2.3.md) records the prior
 release checkpoint.
 
@@ -18,7 +21,8 @@ GitHub Pages and the tagged and stable manuals serve `0.2.4`.
 ## Resume point
 
 Continue on the primary `main` checkout. The [roadmap](../ROADMAP.md) holds
-future outcomes. The next release scope remains open for product selection.
+future outcomes. The next step is to define the public contract and acceptance
+criteria for the first stable release. The next release scope remains open.
 The [changelog](../CHANGELOG.md) records the shipped patch.
 
 GitHub's description now matches the package summary. Dependabot PRs

@@ -1,27 +1,25 @@
 # Project handoff
 
-The [post-0.2.3 handoff](handoffs/2026-12-13-post-0.2.3.md) records the
-published baseline before the current starter refresh.
+The [post-0.2.3 handoff](handoffs/2026-12-13-post-0.2.3.md) records the prior
+release checkpoint.
 
-## Current state — December 13, 2026
+## Current state — December 14, 2026
 
-The latest published version is `0.2.3`, tagged at
-`567c75f742d86ad39da6cd4633eeaf6d2fa8e215`. The patch adopts strict ty through
-the existing hook and repairs the fixture configuration and policy links.
-The [release evidence](evidence/2026-12-13-release-qualification.md#patch-release--023)
-records the exact-commit checks, artifact manifest, native Codex acceptance
-and registry-installed quickstart.
+The latest published version is `0.2.4`, tagged at
+`b959bbec2f81b5ce146234fb4f8d3436331cb07d`. GitHub Releases and PyPI serve the
+reviewed artifacts. The published Codex quickstart passed from a fresh PyPI
+install with separately provisioned ty.
+[Release evidence](evidence/2026-12-13-release-qualification.md#024-qualification-and-delivery)
 
-GitHub Pages and the tagged and stable manuals serve `0.2.3`. The documentation
-root redirects to the `latest` preview, which also serves the updated quickstart.
-[Latest preview build](https://app.readthedocs.org/projects/gz-mcp-lsp/builds/36616319/)
+GitHub Pages and the tagged and stable manuals serve `0.2.4`.
+[Quickstart](https://tvproductions.github.io/gz-mcp-lsp/quickstart/) ·
+[Tagged manual](https://gz-mcp-lsp.readthedocs.io/en/v0.2.4/)
 
 ## Resume point
 
-Continue on the primary `main` checkout. The
-[0.2.4 release record](evidence/2026-12-13-release-qualification.md#024-qualification-and-delivery)
-records the scoped GZ Lite refresh. The published version is still `0.2.3`. Candidate installation
-instructions target `0.2.4` for the authorized release.
+Continue on the primary `main` checkout. The [roadmap](../ROADMAP.md) holds
+future outcomes. The next release scope remains open for product selection.
+The [changelog](../CHANGELOG.md) records the shipped patch.
 
 GitHub's description now matches the package summary. Dependabot PRs
 [#6](https://github.com/tvproductions/gz-mcp-lsp/pull/6) and
@@ -39,8 +37,7 @@ The current toolchain is managed CPython 3.14.11 and uv 0.13.15, with ty 1.4.0
 and MCP 2.3.0 from the lock. The [maintenance follow-up](evidence/2026-12-13-dependency-update.md#post-023-refresh)
 records the registry and advisory checks. The independently pinned
 [gz-skills 0.16.3 catalog](gz-skills-python.md#current-project-selection)
-clears the recorded freshness gap. Candidate CI and artifact rehearsal remain
-pending.
+records the selected revision and the clean-checkout preparation procedure.
 
 ## Historical resume point — December 6, 2026 (America/Chicago)
 

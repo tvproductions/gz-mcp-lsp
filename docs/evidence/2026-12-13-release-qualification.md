@@ -236,6 +236,37 @@ verifier support for independent fixtures and archived Markdown.
   Publish the exact qualified artifacts through the approved promotion workflow,
   then verify the package registries, Pages and Read the Docs.
 
+### Verified 0.2.4 release
+
+Annotated tag `v0.2.4` resolves to `b959bbec2f81b5ce146234fb4f8d3436331cb07d`.
+The same commit passed product CI on Linux, macOS and Windows, with 202 tests
+per lane and 1, 1 and 31 platform skips respectively. Docs CI and the exact
+artifact rehearsal passed. The approved manifest SHA-256 is
+`f0b060c1c23c0fc28932e0f76114850a154b64bba7b27d424a831f2c3764576c`.
+[Product CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49234893512) ·
+[Docs CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49234893343) ·
+[Retained artifact](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49234936330/artifacts/16725719964)
+
+The exact hosted wheel passed the native Codex quickstart, seven read tools,
+disabled mutation calls, declined and approved writes, and four process cleanup
+cases. The qualified cognitive engine measured 646 functions with a maximum of
+15. Lizard measured 699 functions with a maximum of 20. C901, 29 utility tests,
+four import contracts and deptry passed. OSV found zero known advisories and
+zero skips across all 115 exact package and tool selections.
+
+The maintainer approved the protected GitHub, PyPI and Pages deployments for
+this source and manifest. GitHub and PyPI served byte-identical copies of the
+qualified wheel and sdist. A fresh install of `gz-mcp-lsp==0.2.4` from PyPI
+passed the documented Codex definition query with the exact target URI, start
+position 0:4 and complete declaration. The Pages quickstart and the tagged and
+stable manuals serve 0.2.4.
+[Promotion](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49235328142) ·
+[GitHub release](https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.2.4) ·
+[PyPI](https://pypi.org/project/gz-mcp-lsp/0.2.4/) ·
+[Pages deployment](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49235927579) ·
+[Tagged manual build](https://app.readthedocs.org/projects/gz-mcp-lsp/builds/36626607/) ·
+[Stable manual build](https://app.readthedocs.org/projects/gz-mcp-lsp/builds/36626606/)
+
 ## Patch release — 0.2.3
 
 The published baseline is [0.2.2](https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.2.2),

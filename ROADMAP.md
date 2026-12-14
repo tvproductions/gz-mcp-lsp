@@ -1,13 +1,5 @@
 # Roadmap
 
-## Ship the 0.2.4 maintenance patch
-
-Deliver the scoped engineering-stack refresh while preserving the nine-tool
-contract, JSON settings and recovery formats. Complete exact-commit CI, the
-hosted artifact rehearsal and native Codex checks, then verify the released
-packages and documentation.
-[Release scope and acceptance evidence](docs/evidence/2026-12-13-release-qualification.md#024-qualification-and-delivery)
-
 ## Choose the next product outcome
 
 Select a bounded outcome and acceptance criteria before assigning the next

@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.4] — 2026-12-14
+
+### Changed
+
+- Updated the project-scoped engineering bundle to GZ Lite 0.23.0 and pinned
+  gz-skills 0.16.3 through the project's Codex catalog.
+- Updated the packaged installation instructions and public quickstart to 0.2.4.
+
 ## 0.2.3 — 2026-12-13
 
 - Enable strict ty checks in the existing hook and resolve typing diagnostics
@@ -240,3 +248,5 @@
 
 Starter history remains in the initial generated commit and published starter;
 its versions and release receipts do not version or certify this product.
+
+[0.2.4]: https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.2.4

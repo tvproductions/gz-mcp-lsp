@@ -1,53 +1,56 @@
 # Project handoff
 
-Review the [proposed 1.0 PRD](requirements/1.0/prd.md) and
-[maintainer decision brief](requirements/1.0/maintainer-review.md).
-The [December 14 discovery handoff](handoffs/2026-12-14-1.0-prd-discovery.md)
-and [endorsed appraisal](discovery/2026-12-14-1.0-product-discovery-appraisal.md)
-preserve the discovery record.
-
-The [post-0.2.3 handoff](handoffs/2026-12-13-post-0.2.3.md) records the prior
-release checkpoint.
-
-## Current state — December 14, 2026
-
-The latest published version is `0.2.4`, tagged at
-`b959bbec2f81b5ce146234fb4f8d3436331cb07d`. GitHub Releases and PyPI serve the
-reviewed artifacts. The published Codex quickstart passed from a fresh PyPI
-install with separately provisioned ty.
-[Release evidence](evidence/2026-12-13-release-qualification.md#024-qualification-and-delivery)
-
-GitHub Pages and the tagged and stable manuals serve `0.2.4`.
-[Quickstart](https://tvproductions.github.io/gz-mcp-lsp/quickstart/) ·
-[Tagged manual](https://gz-mcp-lsp.readthedocs.io/en/v0.2.4/)
-
 ## Resume point
 
-The [roadmap](../ROADMAP.md) records the proposed 1.0.0 outcome and
-the published 0.2.4 baseline. The next decision is formal approval of
-the PRD and its remaining contract and qualification choices. The
-[traceability matrix](requirements/1.0/traceability.md) and
-[evidence-gap assessment](requirements/1.0/evidence-gaps.md) support that
-review. Implementation planning follows only after approval. The
-[changelog](../CHANGELOG.md) records the shipped patch.
+Resume on `main` with **`1.0-01`**, the schema and rename preview decision.
+Confirm the advertised mutation request shapes and decide whether the public
+rename preview exposes ty's requested document version. Then review
+`1.0-02` for apply authority and legacy receipts and `1.0-03` for the
+qualification boundaries and thresholds. Record the decisions and formal PRD
+approval before implementation planning. [Maintainer decision brief](requirements/1.0/maintainer-review.md#decisions-for-formal-review)
 
-GitHub's description now matches the package summary. Dependabot PRs
-[#6](https://github.com/tvproductions/gz-mcp-lsp/pull/6) and
-[#7](https://github.com/tvproductions/gz-mcp-lsp/pull/7) were closed after
-confirming their proposed Pydantic, pydantic-core and CacheControl versions
-were already locked on `main`.
+The maintainer reviewed the roadmap breakdown. It contains eight milestones
+and 40 labeled agent-turn definitions, with a completion check and requirement
+reference for each turn. Cite the ID plus the tool, platform or workload when a
+turn repeats. Use the traceability matrix and evidence-gap assessment to pick
+up the relevant scope and prior evidence. [Agent-turn backlog](../ROADMAP.md#proposed-agent-turns) ·
+[Traceability matrix](requirements/1.0/traceability.md) ·
+[Evidence-gap assessment](requirements/1.0/evidence-gaps.md)
 
-The locked ty 1.4.0 check passes with the strict profile. The prior trial
-reported 129 diagnostics on 0.2.2. GZ Lite 0.23.0 adds opt-in verifier
-declarations for independent fixture manifests and archived Markdown.
-The project's four hooks and CI provide its product gate.
+## Current state — December 15, 2026
+
+The proposed 1.0 PRD is on `main` from `e4fd0e1db409db732b76c78fc2345fd1bc41771f`.
+The push of that commit passed product CI on Linux, macOS and Windows and
+documentation CI. Formal PRD approval is pending. The approved discovery
+direction is recorded in the appraisal and the December 14 handoff.
+[Proposed PRD](requirements/1.0/prd.md) ·
+[Appraisal](discovery/2026-12-14-1.0-product-discovery-appraisal.md) ·
+[Discovery handoff](handoffs/2026-12-14-1.0-prd-discovery.md) ·
+[Product CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49553198556) ·
+[Docs CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49553198365)
+
+The latest published product is `0.2.4` at
+`b959bbec2f81b5ce146234fb4f8d3436331cb07d`. The published artifacts and docs
+passed release verification, including the fresh PyPI-installed Codex
+quickstart. Product metadata on `main` is `0.2.4`.
+[Release evidence](evidence/2026-12-13-release-qualification.md#verified-024-release) ·
+[Changelog](../CHANGELOG.md) · [Tagged manual](https://gz-mcp-lsp.readthedocs.io/en/v0.2.4/)
+
+The `maintenance/gzlite-0.25.0` worktree holds the uncommitted `0.2.5`
+patch for the starter update and eight transitive dependency updates. Local
+verification and project-scoped native skill discovery passed. Its remaining
+checks are exact-commit CI, artifact rehearsal and product release
+qualification. The receipt is in that worktree at
+`docs/evidence/2026-12-15-dependency-update.md`.
+
+### Toolchain on main
+
+Use managed CPython 3.14.11 and uv 0.13.15 for the reference gate. The lock
+selects ty 1.4.0 and MCP 2.3.0. `main` adopts GZ Lite 0.23.0 and independently
+pins gz-skills 0.16.3. Backplane is disabled. The four hooks and CI govern
+product verification. Revisit the optional GZ Lite verifier once it supports
+the project's direct unittest hook. [gz-skills selection](gz-skills-python.md#current-project-selection) ·
 [GZ Lite #30](https://github.com/tvproductions/gzlite/issues/30)
-
-The current toolchain is managed CPython 3.14.11 and uv 0.13.15, with ty 1.4.0
-and MCP 2.3.0 from the lock. The [maintenance follow-up](evidence/2026-12-13-dependency-update.md#post-023-refresh)
-records the registry and advisory checks. The independently pinned
-[gz-skills 0.16.3 catalog](gz-skills-python.md#current-project-selection)
-records the selected revision and the clean-checkout preparation procedure.
 
 ## Historical resume point — December 6, 2026 (America/Chicago)
 

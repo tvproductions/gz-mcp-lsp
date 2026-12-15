@@ -1,7 +1,10 @@
 # Project handoff
 
-Resume [1.0 PRD discovery](handoffs/2026-12-14-1.0-prd-discovery.md) from the
-December 14 checkpoint.
+Review the [proposed 1.0 PRD](requirements/1.0/prd.md) and
+[maintainer decision brief](requirements/1.0/maintainer-review.md).
+The [December 14 discovery handoff](handoffs/2026-12-14-1.0-prd-discovery.md)
+and [endorsed appraisal](discovery/2026-12-14-1.0-product-discovery-appraisal.md)
+preserve the discovery record.
 
 The [post-0.2.3 handoff](handoffs/2026-12-13-post-0.2.3.md) records the prior
 release checkpoint.
@@ -20,10 +23,13 @@ GitHub Pages and the tagged and stable manuals serve `0.2.4`.
 
 ## Resume point
 
-Continue on the primary `main` checkout. The [roadmap](../ROADMAP.md) holds
-future outcomes. The next step is to define the public contract and acceptance
-criteria for the first stable release. The next release scope remains open.
-The [changelog](../CHANGELOG.md) records the shipped patch.
+The [roadmap](../ROADMAP.md) records the proposed 1.0.0 outcome and
+the published 0.2.4 baseline. The next decision is formal approval of
+the PRD and its remaining contract and qualification choices. The
+[traceability matrix](requirements/1.0/traceability.md) and
+[evidence-gap assessment](requirements/1.0/evidence-gaps.md) support that
+review. Implementation planning follows only after approval. The
+[changelog](../CHANGELOG.md) records the shipped patch.
 
 GitHub's description now matches the package summary. Dependabot PRs
 [#6](https://github.com/tvproductions/gz-mcp-lsp/pull/6) and

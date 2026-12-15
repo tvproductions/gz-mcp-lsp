@@ -55,7 +55,7 @@ with their evidence and carry the result and source link into the next turn.
 
 | ID | Turn | Completion check | Reference |
 | --- | --- | --- | --- |
-| `1.0-01` | Resolve the schema and rename preview decision | Record the maintainer's decisions on advertised request constraints and the rename preview version field in the PRD and contract. | V1, V2 |
+| `1.0-01` | Resolve the schema and rename preview decision | **Complete.** The maintainer approved both choices on December 15, 2026. The PRD and contract record the decisions. | V1, V2, [decision record](docs/requirements/1.0/maintainer-review.md#decisions-for-formal-review) |
 | `1.0-02` | Resolve the write authority and legacy receipt decision | Record how apply binds to the originating tool and what an authorized lookup of a 0.2.4 durable receipt may return. | V6, V7 |
 | `1.0-03` | Confirm qualification boundaries and thresholds | Record the approved platform and filesystem eligibility, reviewer approach, and trial and measurement thresholds. Pin the exact host profiles before qualification. | V3–V6, V8 |
 

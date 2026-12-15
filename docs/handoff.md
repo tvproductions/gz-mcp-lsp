@@ -2,12 +2,18 @@
 
 ## Resume point
 
-Resume on `main` with **`1.0-01`**, the schema and rename preview decision.
-Confirm the advertised mutation request shapes and decide whether the public
-rename preview exposes ty's requested document version. Then review
-`1.0-02` for apply authority and legacy receipts and `1.0-03` for the
-qualification boundaries and thresholds. Record the decisions and formal PRD
-approval before implementation planning. [Maintainer decision brief](requirements/1.0/maintainer-review.md#decisions-for-formal-review)
+Resume on `main` with **`1.0-02`**, the apply authority and legacy receipt
+decision. Review and baseline verification are complete. Obtain the maintainer's
+decision on requiring the originating tool and retaining lookup for verified
+0.2.4 receipts. Record the outcome in the PRD and public contract, then move to
+`1.0-03` to confirm qualification boundaries and thresholds. Formal PRD approval
+is required before implementation planning. [Maintainer decision brief](requirements/1.0/maintainer-review.md#decisions-for-formal-review) ·
+[0.2.4 receipt evidence](requirements/1.0/evidence-gaps.md#published-024-durable-receipt-check)
+
+`1.0-01` is complete. The maintainer approved advertising the exact mutation
+request branches and adding ty's requested `document_version` to rename
+preview files. The PRD and public contract record the choices. V1 and V2
+remain open for candidate verification. [Published-wheel check](requirements/1.0/evidence-gaps.md#published-024-schema-and-preview-check)
 
 The maintainer reviewed the roadmap breakdown. It contains eight milestones
 and 40 labeled agent-turn definitions, with a completion check and requirement
@@ -19,15 +25,17 @@ up the relevant scope and prior evidence. [Agent-turn backlog](../ROADMAP.md#pro
 
 ## Current state — December 15, 2026
 
-The proposed 1.0 PRD is on `main` from `e4fd0e1db409db732b76c78fc2345fd1bc41771f`.
-The push of that commit passed product CI on Linux, macOS and Windows and
-documentation CI. Formal PRD approval is pending. The approved discovery
-direction is recorded in the appraisal and the December 14 handoff.
+Observed at 23:28 UTC. Before this handoff sync, `main` and `origin/main`
+matched at `a8f1f0f99bc219afb5d543ea3bb736f46067e174`. That roadmap checkpoint
+passed product CI on Linux, macOS and Windows and documentation CI. The
+proposed PRD entered `main` at `e4fd0e1db409db732b76c78fc2345fd1bc41771f`.
+Formal PRD approval is pending. The appraisal and December 14 handoff record
+the approved discovery direction.
 [Proposed PRD](requirements/1.0/prd.md) ·
 [Appraisal](discovery/2026-12-14-1.0-product-discovery-appraisal.md) ·
 [Discovery handoff](handoffs/2026-12-14-1.0-prd-discovery.md) ·
-[Product CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49553198556) ·
-[Docs CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49553198365)
+[Product CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49657205380) ·
+[Docs CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/49657204902)
 
 The latest published product is `0.2.4` at
 `b959bbec2f81b5ce146234fb4f8d3436331cb07d`. The published artifacts and docs

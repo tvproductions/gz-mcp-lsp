@@ -5,6 +5,7 @@ import os
 import sys
 import tempfile
 import unittest
+from dataclasses import asdict
 from pathlib import Path
 from unittest.mock import patch
 
@@ -16,7 +17,7 @@ class ConfigTests(unittest.TestCase):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
         self.directory = Path(self.temporary.name).resolve()
-        self.root = self.directory / "workspace"
+        self.root = self.directory / "workspace with spaces"
         self.root.mkdir()
         self.settings = self.directory / "settings.json"
 
@@ -40,8 +41,36 @@ class ConfigTests(unittest.TestCase):
         self.assertEqual(config.writable_roots, ())
         self.assertIsNone(config.state_directory)
         self.assertEqual(config.request_timeout_seconds, 20)
-        self.assertEqual(config.limits.file_bytes, 2 * 1024 * 1024)
-        self.assertEqual(config.limits.workspace_files, 10_000)
+        self.assertEqual(config.initialize_timeout_seconds, 20)
+        self.assertEqual(config.shutdown_timeout_seconds, 3)
+        self.assertEqual(config.kill_timeout_seconds, 2)
+        self.assertEqual(config.exclusions, ())
+        self.assertEqual(config.project_config_files, ("pyproject.toml", "ty.toml"))
+        self.assertEqual(
+            asdict(config.limits),
+            {
+                "header_bytes": 4096,
+                "frame_bytes": 16 * 1024 * 1024,
+                "file_bytes": 2 * 1024 * 1024,
+                "workspace_bytes": 64 * 1024 * 1024,
+                "workspace_files": 10_000,
+                "result_bytes": 1024 * 1024,
+                "in_flight_reads": 8,
+                "mutation_files": 100,
+                "mutation_edits": 1000,
+                "staged_bytes": 8 * 1024 * 1024,
+                "retained_state_bytes": 256 * 1024 * 1024,
+                "retained_plans": 32,
+                "plan_ttl_seconds": 600,
+            },
+        )
+
+    def test_canonical_workspace_path_with_spaces(self):
+        intermediate = self.root / "intermediate"
+        intermediate.mkdir()
+        config = self.load(workspace_root=str(intermediate / ".."))
+        self.assertEqual(config.workspace_root, self.root)
+        self.assertEqual(config.ty_executable, Path(sys.executable))
 
     def test_reject_unknown_config_and_env_override(self):
         """Only explicit JSON keys control the application."""
@@ -52,10 +81,24 @@ class ConfigTests(unittest.TestCase):
             {"mutations": {"approved": True}},
             {"limits": {"unknown": 1}},
             {"schema_version": True},
+            {"schema_version": 2},
+            {"workspace_root": []},
+            {"ty_executable": True},
             {"request_timeout_seconds": True},
+            {"initialize_timeout_seconds": "20"},
+            {"shutdown_timeout_seconds": None},
+            {"kill_timeout_seconds": []},
+            {"mutations": True},
+            {"mutations": {"enabled": 1}},
+            {"mutations": {"writable_roots": str(self.root)}},
+            {"state_directory": False},
+            {"exclusions": "ignored"},
+            {"project_config_files": [True]},
+            {"limits": []},
         ]:
-            with self.subTest(changes=changes), self.assertRaises(AdapterError):
+            with self.subTest(changes=changes), self.assertRaises(AdapterError) as caught:
                 self.load(**changes)
+            self.assertEqual(caught.exception.code, "INVALID_INPUT")
         with patch.dict(os.environ, {"GZ_MCP_LSP_WORKSPACE_ROOT": "/unrelated"}):
             self.assertEqual(self.load().workspace_root, self.root.resolve())
 

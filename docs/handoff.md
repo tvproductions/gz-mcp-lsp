@@ -2,11 +2,42 @@
 
 ## Resume point
 
-Resume [1.0-06, installed launch, settings and catalog checks](handoffs/2026-12-16-installed-contract.md)
-on `implementation/1.0-stable-contract`. The [approved PRD](requirements/1.0/prd.md)
-governs the pending 1.0.0 release against published 0.2.4.
+Resume `1.0-07` on `implementation/1.0-stable-contract`. Verify the 15
+domain codes, contextual retryability and redaction, and exercise empty
+success, cancellation, verified rollback and postcommit refresh failure.
+Reconcile the user-facing tools and recovery references with those outcomes.
+[Implementation plan](superpowers/plans/2026-12-16-stable-contract.md#task-1--installed-contract-10-04-through-10-07-v1v2) ·
+[Approved public contract](requirements/1.0/public-contract.md#typed-failures-and-retryability)
+
+Published `v0.2.4` points to `b959bbec2f81b5ce146234fb4f8d3436331cb07d`.
+Package, lock, MCP and LSP versions agree on the pending `1.0.0` target.
+The [approved PRD](requirements/1.0/prd.md) governs that target and preserves
+documented 0.2.4 workflows and safe recovery. Candidate qualification and
+publication remain open. Starter maintenance remains separate.
 
 ## Implementation evidence
+
+**`1.0-06` complete, December 16.** The development wheel, installed outside
+the checkout, launched through the `gz-mcp-lsp` console entry point. The
+suite checked all nine tool names and annotations, both advertised mutation
+branches, canonical paths with spaces, settings defaults, and typed startup
+errors for malformed settings and a missing ty executable. It checked
+structured and JSON text results, default write disablement, and all 12
+required-field null substitutions with writes enabled. All 12 returned
+`INVALID_INPUT` and preserved the workspace bytes. A deliberate wrong
+expectation failed all 12 assertions. The focused suite passed 12 tests on
+macOS arm64 with managed Python 3.14.11, uv 0.13.16, MCP 2.3.0, and ty 1.4.0.
+Independent review passed. A startup probe with a shadow package on
+`PYTHONPATH` confirmed the probe still used the installed wheel. The local
+locked gate passed with 208 tests passing and the Windows-only startup
+control skipped. The source-independent build, isolated distribution
+verification, both strict documentation builds, and scoped C901, Lizard
+and qualified cognitive checks passed. An earlier hook run rejected
+concurrent edits and the settled tree passed on rerun. Exact-candidate and
+native platform checks remain open. Codex could not load the pinned
+GZ Lite marketplace snapshot in this checkout, so native skill discovery
+remains unverified.
+[Prior checkpoint](handoffs/2026-12-16-installed-contract.md)
 
 **`1.0-05` complete, December 16.** Commit `fa3a405` exposes ty's requested
 `document_version` per rename target. Independent review passed. All 27

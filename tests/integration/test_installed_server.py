@@ -1,10 +1,16 @@
 """Full installed CLI contract over real ty using a three-package synthetic fixture."""
 
+import hashlib
 import json
 import os
 import shutil
 import subprocess
+import sys
 from pathlib import Path
+
+from mcp import types
+from mcp.client import Client
+from mcp.client.stdio import StdioServerParameters, get_default_environment
 
 from tests.integration.mutation_support import InstalledMutationCase
 from tests.integration.test_mutations import edit_range
@@ -20,6 +26,9 @@ class InstalledServerTests(InstalledMutationCase):
 
     async def asyncSetUp(self):
         await super().asyncSetUp()
+        self.root = self.root.rename(self.base / "workspace with spaces")
+        self.configure(enabled=os.name != "nt")
+        self.cli = self.python.with_name("gz-mcp-lsp.exe" if os.name == "nt" else "gz-mcp-lsp")
         shutil.copytree(
             self.checkout / "tests/fixtures/acceptance_workspace", self.root, dirs_exist_ok=True
         )
@@ -31,11 +40,71 @@ class InstalledServerTests(InstalledMutationCase):
         self.module = self.root / "shared_runtime/__init__.py"
         self.caller = self.root / "package_a/__init__.py"
 
+    def client(self):
+        return Client(
+            StdioServerParameters(
+                command=str(self.cli),
+                args=["--config", str(self.settings)],
+                cwd=str(self.outside),
+            )
+        )
+
+    def assert_matching_text(self, response):
+        self.assertIsNotNone(response.structured_content)
+        self.assertEqual(len(response.content), 1)
+        content = response.content[0]
+        self.assertIsInstance(content, types.TextContent)
+        self.assertEqual(json.loads(content.text), response.structured_content)
+
+    def minimal_settings(self):
+        return {
+            "schema_version": 1,
+            "workspace_root": str(self.root),
+            "ty_executable": str(self.ty),
+        }
+
     def sites(self, locations):
         return sorted(
             (item["uri"], item["range"]["start"]["line"], item["range"]["start"]["character"])
             for item in locations
         )
+
+    def assert_catalog(self, tools, previews):
+        self.assertCountEqual(
+            [tool.name for tool in tools],
+            [
+                "definition",
+                "references",
+                "diagnostics",
+                "hover",
+                "rename_symbol",
+                "edit_file",
+                "document_symbols",
+                "workspace_symbols",
+                "implementations",
+            ],
+        )
+        for tool in tools:
+            with self.subTest(tool=tool.name):
+                annotations = tool.annotations
+                if annotations is None:
+                    self.fail(f"{tool.name} has no annotations")
+                self.assertIs(annotations.read_only_hint, tool.name not in previews)
+                self.assertIs(annotations.destructive_hint, tool.name in previews)
+                self.assertIs(annotations.open_world_hint, False)
+                if tool.name in previews:
+                    branches = tool.input_schema["oneOf"]
+                    self.assertCountEqual(
+                        [branch["properties"]["action"]["const"] for branch in branches],
+                        ["preview", "apply"],
+                    )
+                    for branch in branches:
+                        action = branch["properties"]["action"]["const"]
+                        required = (
+                            previews[tool.name] if action == "preview" else {"action", "plan_id"}
+                        )
+                        self.assertCountEqual(branch["required"], required)
+                        self.assertIs(branch["additionalProperties"], False)
 
     async def test_runtime_only_origin_and_full_read_contract_with_disabled_mutations(self):
         origin = subprocess.run(
@@ -57,32 +126,29 @@ class InstalledServerTests(InstalledMutationCase):
         )
         installed = json.loads(origin.stdout)
         self.assertEqual(installed["development"], [])
-        installed_origin_root = (
-            Path(installed["origin"]).resolve().parents[3 if os.name == "nt" else 4]
-        )
         clean_environment_root = Path(installed["prefix"]).resolve()
+        self.assertTrue(clean_environment_root.is_relative_to(self.outside))
+        self.assertFalse(self.outside.is_relative_to(self.checkout))
         self.assertTrue(Path(installed["origin"]).resolve().is_relative_to(clean_environment_root))
-        self.assertFalse(Path(installed["origin"]).resolve().is_relative_to(self.checkout))
-        self.assertEqual(installed_origin_root, clean_environment_root)
-        self.configure(enabled=False)
+        self.assertTrue(self.cli.resolve().is_relative_to(clean_environment_root))
+        self.assertTrue(self.cli.is_file())
+        settings = self.minimal_settings() | {
+            "workspace_root": str(self.root / ".." / self.root.name)
+        }
+        self.settings.write_text(json.dumps(settings), encoding="utf-8")
+        previews = self.mutation_previews()
         before = self.images()
         async with self.client() as client:
-            self.assertEqual(
-                {tool.name for tool in (await client.list_tools()).tools},
-                {
-                    "definition",
-                    "references",
-                    "diagnostics",
-                    "hover",
-                    "rename_symbol",
-                    "edit_file",
-                    "document_symbols",
-                    "workspace_symbols",
-                    "implementations",
-                },
-            )
+            self.assert_catalog((await client.list_tools()).tools, previews)
             query = {"uri": self.caller.as_uri(), "position": {"line": 2, "character": 9}}
-            definition = await self.call(client, "definition", query)
+            response = await client.call_tool("definition", query)
+            self.assertFalse(response.is_error)
+            self.assert_matching_text(response)
+            definition = response.structured_content
+            self.assertEqual(definition["position_encoding"], "utf-16")
+            self.assertTrue(definition["complete"])
+            self.assertIn("documents", definition)
+            self.assertIn("workspace_generation", definition)
             target = definition["result"]["locations"][0]
             self.assertEqual(target["uri"], self.module.as_uri())
             self.assertEqual(target["selection_range"]["start"], {"line": 0, "character": 4})
@@ -134,10 +200,83 @@ class InstalledServerTests(InstalledMutationCase):
                 [item["range"]["start"]["line"] for item in implementations["result"]["locations"]],
                 [4, 9, 14],
             )
-            for name in ("edit_file", "rename_symbol"):
-                response = await client.call_tool(name, {"action": "apply", "plan_id": "0" * 64})
-                self.assertTrue(response.is_error)
-                self.assertEqual(response.structured_content["error"]["code"], "MUTATIONS_DISABLED")
+            for name, preview in previews.items():
+                for arguments in (preview, {"action": "apply", "plan_id": "0" * 64}):
+                    with self.subTest(tool=name, action=arguments["action"]):
+                        response = await client.call_tool(name, arguments)
+                        self.assertTrue(response.is_error)
+                        self.assert_matching_text(response)
+                        self.assertEqual(
+                            response.structured_content["error"]["code"], "MUTATIONS_DISABLED"
+                        )
+        self.assertEqual(before, self.images())
+        self.assertFalse(self.state.exists())
+
+    def test_startup_rejects_invalid_settings_and_missing_executable(self):
+        settings_cases = (
+            {"unknown": True},
+            {"mutations": {"enabled": "false"}},
+            {"ty_executable": str(self.base / "absent ty")},
+        )
+        for overrides in settings_cases:
+            with self.subTest(overrides=list(overrides)):
+                settings = self.minimal_settings() | overrides
+                self.settings.write_text(json.dumps(settings), encoding="utf-8")
+                launch = subprocess.run(
+                    [str(self.cli), "--config", str(self.settings)],
+                    cwd=self.outside,
+                    env=get_default_environment(),
+                    input="",
+                    capture_output=True,
+                    text=True,
+                    encoding="utf-8",
+                    check=False,
+                    timeout=20,
+                )
+                self.assertEqual(launch.returncode, 2, launch.stderr)
+                self.assertEqual(launch.stdout, "")
+                error = json.loads(launch.stderr)["error"]
+                self.assertEqual(error["code"], "INVALID_INPUT")
+                self.assertIsInstance(error["message"], str)
+
+    def mutation_previews(self):
+        return {
+            "rename_symbol": {
+                "action": "preview",
+                "uri": self.module.as_uri(),
+                "position": {"line": 0, "character": 4},
+                "new_name": "renamed_cli",
+            },
+            "edit_file": {
+                "action": "preview",
+                "uri": self.module.as_uri(),
+                "expected_hash": hashlib.sha256(self.module.read_bytes()).hexdigest(),
+                "edits": [edit_range(1, 19, 1, 20, "2")],
+            },
+        }
+
+    async def test_enabled_mutations_reject_null_for_each_required_field(self):
+        if sys.platform not in {"darwin", "linux"}:
+            self.skipTest("Requires the installed POSIX mutation profile")
+        before = self.images()
+        async with self.client() as client:
+            for tool, preview in self.mutation_previews().items():
+                valid = await client.call_tool(tool, preview)
+                self.assertFalse(valid.is_error, valid.content)
+                self.assert_matching_text(valid)
+                apply = {
+                    "action": "apply",
+                    "plan_id": valid.structured_content["result"]["plan_id"],
+                }
+                for arguments in (preview, apply):
+                    for field in arguments:
+                        with self.subTest(tool=tool, action=arguments["action"], field=field):
+                            response = await client.call_tool(tool, arguments | {field: None})
+                            self.assertTrue(response.is_error)
+                            self.assert_matching_text(response)
+                            self.assertEqual(
+                                response.structured_content["error"]["code"], "INVALID_INPUT"
+                            )
         self.assertEqual(before, self.images())
 
     async def test_both_mutations_change_only_expected_package_bytes(self):

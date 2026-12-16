@@ -2,20 +2,44 @@
 
 ## Resume point
 
-Resume minor release preparation on `release/0.3.0`. This branch starts
-at `b538ed5` and carries the installed contract slice. Published `v0.2.4`
-points to `b959bbec2f81b5ce146234fb4f8d3436331cb07d`. Package, lock, MCP and
-LSP versions target `0.3.0`. Close the candidate gates in the roadmap,
-including versioned install instructions, exact-commit CI, release artifact
-rehearsal and native smoke. Publication requires separate authorization.
-[Selected release scope](../ROADMAP.md#minor-releases-toward-100)
+Resume at step 1 of the [0.3.0 release sequence](../ROADMAP.md#qualify-and-release-030)
+on `release/0.3.0`. Align the candidate install examples in
+[README.md](../README.md) and the [quickstart](user/quickstart.md), then
+review the complete diff from `v0.2.4` against the selected interface scope.
+Freeze a candidate only after that review. Its qualification still needs
+artifact rehearsal, exact-commit CI, comparison with the published wheel
+and native Codex smoke. Obtain explicit candidate acceptance after those
+gates pass. Publication requires separate authorization.
 
-The follow-up minor covers originating-tool apply and receipt lookup. Its
-development implementation is already on `implementation/1.0-stable-contract`
-at `03d4241`. Finish upgrade qualification for that slice on the selected
-write profiles. The stable branch continues at `1.0-07` under the full
-[1.0 PRD](requirements/1.0/prd.md) and
-[implementation plan](superpowers/plans/2026-12-16-stable-contract.md).
+## December 16 save point
+
+Observed at 23:25 UTC before this sync. The release branch was at
+`4c32c69d7b1d158d457de900f6ded9fcae85be39` with the revised roadmap in the
+worktree. The package, lock, MCP server and LSP client report `0.3.0`.
+The local gate, source-independent build, isolated install and both strict
+docs builds passed on that revision with managed Python 3.14.11 and
+uv 0.13.16. The published baseline is still
+[`v0.2.4`](https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.2.4)
+at `b959bbec2f81b5ce146234fb4f8d3436331cb07d`. The hosted checks for
+this handoff establish the branch checkpoint. Exact release qualification
+also needs the candidate and product evidence above.
+
+The maintainer selected intermediate minors on the way to the approved
+1.0.0. The roadmap records the installed interface, write authority, typed
+outcomes, direct ty comparisons, freshness and lifecycle, and native Codex
+support as release slices. The active version is 0.3.0. Derive each later
+number from the published baseline and complete selected scope at intake.
+[Minor release sequence](../ROADMAP.md#minor-releases-toward-100) ·
+[1.0 PRD](requirements/1.0/prd.md)
+
+The write-authority implementation is local to the
+`implementation/1.0-stable-contract` branch at
+`03d4241f1f3f526e5645c0407d007c4256392f24`. Its remote tip was
+`f565cf0c1ae62f4e3cfd519d0424f18a2a7189a1` at observation. Local checks and
+the macOS 0.2.4 recovery probe passed. Linux and exact-candidate upgrade
+qualification are open. The stable branch resumes at `1.0-07`. The
+separate starter maintenance worktree still carries its unpublished 0.2.5
+scope. [Stable implementation plan](superpowers/plans/2026-12-16-stable-contract.md)
 
 ## Implementation evidence
 

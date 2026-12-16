@@ -13,25 +13,60 @@ release under the 0.x policy. Documented requests, settings, and recovery
 formats remain compatible. No migration is required.
 
 The local `release/0.3.0` branch starts at `b538ed5`, after the installed
-contract checks. The package, lock, MCP and LSP versions target 0.3.0.
-Before accepting an exact candidate, align the candidate install examples,
-run existing engineering and artifact gates, and verify catalog shapes,
-rename preview versions, installed CLI behavior, and documented 0.2.4
-workflows affected by the slice. Record exact-commit CI across Linux, macOS
-and Windows, both docs builds, and the applicable native Codex smoke.
-[Local status](docs/handoff.md#resume-point) ·
-[Release gates and evidence](docs/evidence/2026-12-13-release-qualification.md)
+contract checks. The package, lock, MCP and LSP versions target 0.3.0. The
+local gate, source-independent build, isolated installation and docs builds
+passed on `4c32c69`. [Local status](docs/handoff.md#resume-point)
+
+### Qualify and release 0.3.0
+
+1. Finish the versioned install examples and review the complete candidate
+   diff against the published baseline and the selected slice.
+2. Identify the exact commit and rehearse delivery. Retain the wheel, sdist and
+   manifest with their digests. Check that the artifacts install outside the
+   source checkout and that both strict docs builds pass.
+3. Qualify that candidate. Require engineering checks and exact-commit CI
+   on Linux, macOS and Windows. Compare the published and candidate wheels
+   for the affected workflows. Exercise installed schema discovery, supplied
+   and absent rename preview versions, and the applicable native Codex smoke.
+4. Record the gate results and obtain explicit acceptance of the identified
+   candidate. Publication requires a separate authorization.
+5. Promote the reviewed artifacts, verify registry hashes, a clean
+   registry install and published docs, then record verified shipment.
+   Use that release as the baseline for the next version decision.
+
+[Release evidence](docs/evidence/2026-12-13-release-qualification.md) ·
+[Artifact provenance](docs/decisions/ADR-0001-001-release-artifact-provenance.md)
 
 **Following minor.** Package originating-tool apply and receipt lookup with
 verified legacy recovery. The starting estimate is 0.4.0 if 0.3.0 publishes
 first. The new authority rule changes which tools can apply live previews
 and retrieve new receipts. Include `1.0-22`, `1.0-27` and the affected
-upgrade checks in `1.0-28`. Require published-wheel replay on macOS and
-Linux, valid same-tool retries, zero writes on denied calls or receipt
-lookups, and the existing release gates. Recheck the published baseline and
-complete scope when selecting that release.
+upgrade checks in `1.0-28`. Qualify the changed preflight and restart paths
+with the applicable cases in `1.0-23` through `1.0-26`, then replay
+documented same-tool workflows under `1.0-30`. Require published-wheel
+replay on macOS and Linux, valid same-tool retries, zero writes on denied
+calls or receipt lookups, and the existing release gates. Recheck the
+published baseline and complete scope when selecting that release.
 
-The separate 0.2.5 maintenance worktree remains outside these two slices.
+### Planned minors after the write-authority slice
+
+Each minor below adds a documented behavior or support commitment on the way
+to 1.0.0. The versions describe the expected sequence if each bundle ships
+in this order. Derive the pending version from the actual published baseline
+and selected scope when each bundle is picked up.
+
+| Expected version | User-facing commitment | Release completion check |
+| --- | --- | --- |
+| 0.5.0 | Clients can handle a documented set of domain errors, contextual retryability and transaction outcomes. | Check all 15 domain codes at the tool boundary, including redaction and the distinctions among empty success, cancellation, rollback and a committed write with failed semantic refresh. Publish the error and recovery reference. [`1.0-07`](#stabilize-the-installed-interface) |
+| 0.6.0 | Installed semantic results preserve the documented ty projections on the qualified profile, including exact locations, diagnostic report semantics, symbol hierarchy and rename previews. | Match direct ty and independently authored expectations for all seven reads and rename preview. Show that the comparator rejects each of the five deliberate mismatches. [`1.0-08`–`1.0-13`](#compare-installed-mcp-with-direct-ty) |
+| 0.7.0 | Publish the saved-workspace freshness and process lifecycle guarantees, enforced resource limits, and measured operating profiles. | Pass the applicable freshness scenarios, 20 race repetitions per platform, boundary controls, teardown and offline checks, and record the approved workload measurements. [`1.0-14`–`1.0-21`](#qualify-freshness-concurrency-and-limits) |
+| 0.8.0 | Publish native Codex support for the qualified Linux, macOS and Windows profiles, including guarded writes on Linux and macOS and read-only operation on Windows. | Verify native discovery and reads, run 12 controlled sessions per platform, and check approval, denial and cleanup on the applicable profiles against the exact installed release candidate. [`1.0-31`–`1.0-35`](#qualify-native-codex) |
+
+Qualify each selected bundle on its exact candidate using the existing
+release gates. Carry the original 0.2.4 compatibility and recovery corpus
+into the stable release checks alongside the then-published baseline.
+
+The separate 0.2.5 maintenance worktree remains outside these slices.
 Its order relative to the minor releases is a separate decision.
 
 ## 1.0.0 stable contract

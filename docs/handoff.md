@@ -2,14 +2,11 @@
 
 ## Resume point
 
-The maintainer [approved the 1.0 PRD and appendices](requirements/1.0/maintainer-review.md#formal-approval)
-on December 16, 2026. The pending version is 1.0.0 against published 0.2.4.
-Continue on `implementation/1.0-stable-contract` with **`1.0-06`**, installed
-launch, settings and catalog coverage. Include the required-field null cases
-from 1.0-04. Use the selected subagent workflow and
-[implementation plan](superpowers/plans/2026-12-16-stable-contract.md).
-The approved target remains 1.0.0 against published 0.2.4. Exact-candidate
-qualification, acceptance and publication remain open.
+Resume [1.0-06, installed launch, settings and catalog checks](handoffs/2026-12-16-installed-contract.md)
+on `implementation/1.0-stable-contract`. The [approved PRD](requirements/1.0/prd.md)
+governs the pending 1.0.0 release against published 0.2.4.
+
+## Implementation evidence
 
 **`1.0-05` complete, December 16.** Commit `fa3a405` exposes ty's requested
 `document_version` per rename target. Independent review passed. All 27

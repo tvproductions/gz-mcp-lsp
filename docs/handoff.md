@@ -4,10 +4,22 @@
 
 The maintainer [approved the 1.0 PRD and appendices](requirements/1.0/maintainer-review.md#formal-approval)
 on December 16, 2026. The pending version is 1.0.0 against published 0.2.4.
-Review the [implementation plan](superpowers/plans/2026-12-16-stable-contract.md)
-and choose an execution method before starting `1.0-04`. No feature work or
-candidate qualification has been completed under this plan. Candidate acceptance
-and publication require separate decisions.
+Continue on `implementation/1.0-stable-contract` with **`1.0-05`**, the nullable
+ty document version in rename previews. Use the selected subagent workflow and
+[implementation plan](superpowers/plans/2026-12-16-stable-contract.md).
+Candidate acceptance and publication require separate decisions.
+
+**`1.0-04` complete, December 16.** Commit `5fc4217` aligned both mutation
+catalog schemas with the existing preview and apply guards. Independent review
+approved scope and quality. The regression failed on both missing branches
+before the change. All 13 focused tests, the four hooks, build and distribution
+verification passed on macOS arm64 with managed Python 3.14.11 and uv 0.13.16.
+An isolated development wheel rejected all 21 malformed schema fixtures.
+Both tools preserved source during preview and applied the expected bytes
+in a disposable workspace with spaces. Replacing each required field with null
+in turn produced 12 INVALID_INPUT responses and no writes. Add those live null
+checks to the persistent installed catalog suite in `1.0-06`. Exact-candidate
+qualification remains open.
 
 `1.0-03` is complete. On December 16 the maintainer approved the platform,
 reviewer, trial and measurement requirements. Pin exact profiles before

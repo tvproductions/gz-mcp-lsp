@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- [Roadmap](../../../ROADMAP.md#proposed-agent-turns) turns 1.0-01 through 1.0-03 are approved. Execute one remaining ID and one named tool, platform or workload per repeat. This plan awaits execution review.
+- [Roadmap](../../../ROADMAP.md#proposed-agent-turns) turns 1.0-01 through 1.0-03 are approved. Execute one remaining ID and one named tool, platform or workload per repeat. The maintainer selected subagent-driven execution in a separate worktree on December 16, 2026.
 - One workspace, one ty child per adapter, stdio only, operator JSON, no environment overrides, no installation during requests. Preserve paths with spaces and exact URI/zero-based UTF-16 positions.
 - Mutations default off. Require independent operator authority, host approval and qualified local storage. Preserve explicit recovery and Windows denial. No new tools, transports or servers.
 - Use the matrix rows as the fixture inventory. For each coding turn add the named unittest, run the indicated command before and after the change, then review the diff and commit the tested unit with hooks enabled. Require a specific failing assertion for a behavior change. For existing behavior retain passing evidence and prove the test detects a deliberately wrong expected value.
@@ -34,7 +34,7 @@ Production paths below are relative to `src/gz_mcp_lsp/`. Keep schema presentati
 
 ### Task 1 — Installed contract (1.0-04 through 1.0-07, V1/V2)
 
-- [ ] **1.0-04** Add `test_mutation_catalog_branches` to `tests/test_mcp_api.py`. Inspect SDK tools/list for both tools. For each branch assert the following against its advertised object schema.
+- [x] **1.0-04** Add `test_mutation_catalog_branches` to `tests/test_mcp_api.py`. Inspect SDK tools/list for both tools. For each branch assert the following against its advertised object schema.
 
 ```python
 self.assertEqual(branch["properties"]["action"]["const"], action)
@@ -42,7 +42,7 @@ self.assertEqual(set(branch["required"]), set(valid_arguments))
 self.assertIs(branch["additionalProperties"], False)
 ```
 
-- [ ] Run `uv run --locked python -m unittest tests.test_mcp_api tests.test_sdk_contract -v`. Expect the 0.2.4 optional-field catalog to lack disjoint branches. In `mcp_api.py` expose `_mutation_schema(name: str) -> dict[str, Json]` via the SDK catalog response. Keep top-level object type, flat requests and disjoint oneOf branches. Apply requires exactly action and plan_id. Preview requires action and uri plus position/new_name or expected_hash/edits. Close nested objects, constrain hashes and IDs to 64 lowercase hex characters and offsets to nonnegative integers. Keep raw guards for boolean/float forms, keyword checks and dynamic limits. Test mixed keys, explicit nulls, extra nested keys and both valid branches through SDK calls. Re-run to green.
+- [x] Run `uv run --locked python -m unittest tests.test_mcp_api tests.test_sdk_contract -v`. Expect the 0.2.4 optional-field catalog to lack disjoint branches. In `mcp_api.py` expose `_mutation_schema(name: str) -> dict[str, Json]` via the SDK catalog response. Keep top-level object type, flat requests and disjoint oneOf branches. Apply requires exactly action and plan_id. Preview requires action and uri plus position/new_name or expected_hash/edits. Close nested objects, constrain hashes and IDs to 64 lowercase hex characters and offsets to nonnegative integers. Keep raw guards for boolean/float forms, keyword checks and dynamic limits. Test mixed keys, explicit nulls, extra nested keys and both valid branches through SDK calls. Re-run to green.
 - [ ] **1.0-05** In `tests/test_edit_plan.py` and `tests/test_mutations.py` add `test_requested_document_version`. For matching versions 0 and 7, null and unversioned changes, assert `self.assertEqual(file["document_version"], requested)`. Assert a mismatch raises CONFLICT and direct edits omit the field. Run `uv run --locked python -m unittest tests.test_edit_plan tests.test_mutations -v`. After observing the missing projection, carry `PlannedFile.document_version: int | None` from the validated edit through `Mutations._retain` only for rename. Preserve snapshot version and charge result bytes. Repeat the suite.
 - [ ] **1.0-06** Extend `tests/integration/test_installed_server.py` and `tests/test_config.py` for the exact nine names, annotations, settings defaults, invalid keys/types, nonexistent executable, canonical paths with spaces, disabled mutations and text/structured equality. Run `uv run --locked python -m unittest tests.test_config tests.integration.test_installed_server -v`. Require installed origins outside the checkout.
 - [ ] **1.0-07** In `tests/test_mcp_api.py` parameterize `test_domain_outcomes` over the contract's 15 codes. Assert code, redaction and retryability including both TIMEOUT and WORKSPACE_BUSY variants. Check empty success, cancellation outside the envelope, rollback and postcommit refresh failure separately. Reuse the 1.0-04 command. Update `docs/user/tools.md` and `docs/user/recovery.md` with these distinctions.

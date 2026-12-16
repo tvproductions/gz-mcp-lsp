@@ -4,10 +4,21 @@
 
 The maintainer [approved the 1.0 PRD and appendices](requirements/1.0/maintainer-review.md#formal-approval)
 on December 16, 2026. The pending version is 1.0.0 against published 0.2.4.
-Continue on `implementation/1.0-stable-contract` with **`1.0-05`**, the nullable
-ty document version in rename previews. Use the selected subagent workflow and
+Continue on `implementation/1.0-stable-contract` with **`1.0-06`**, installed
+launch, settings and catalog coverage. Include the required-field null cases
+from 1.0-04. Use the selected subagent workflow and
 [implementation plan](superpowers/plans/2026-12-16-stable-contract.md).
-Candidate acceptance and publication require separate decisions.
+The approved target remains 1.0.0 against published 0.2.4. Exact-candidate
+qualification, acceptance and publication remain open.
+
+**`1.0-05` complete, December 16.** Commit `fa3a405` exposes ty's requested
+`document_version` per rename target. Independent review passed. All 27
+focused tests and the full local gate passed on the committed revision.
+Fixtures covered versions 0 and 7, null, unversioned edits, conflict and the
+exact result byte limit. With ty 1.4.0 and an isolated development wheel on
+macOS arm64, both targets of a two-file rename reported null as requested
+and retained snapshot version 1. Direct edit previews omitted the field.
+The preview left the two targets and same-name decoy unchanged.
 
 **`1.0-04` complete, December 16.** Commit `5fc4217` aligned both mutation
 catalog schemas with the existing preview and apply guards. Independent review

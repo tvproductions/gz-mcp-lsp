@@ -71,6 +71,42 @@ def _position_arguments(operation: str, raw: object) -> bool:
     )
 
 
+def _closed_object(**properties: Json) -> dict[str, Json]:
+    return {
+        "type": "object",
+        "properties": properties,
+        "required": list(properties),
+        "additionalProperties": False,
+    }
+
+
+def _mutation_schema(name: str) -> dict[str, Json]:
+    token: Json = {"type": "string", "pattern": "^[0-9a-f]{64}$", "minLength": 64, "maxLength": 64}
+    offset: Json = {"type": "integer", "minimum": 0}
+    position = _closed_object(line=offset, character=offset)
+    fields: dict[str, Json] = {"action": {"const": "preview"}, "uri": {"type": "string"}}
+    if name == "rename_symbol":
+        fields.update(position=position, new_name={"type": "string", "minLength": 1})
+    elif name == "edit_file":
+        span = _closed_object(start=position, end=position)
+        edit = _closed_object(range=span, new_text={"type": "string"})
+        fields.update(expected_hash=token, edits={"type": "array", "items": edit})
+    else:
+        raise ValueError("Unknown mutation tool")
+    apply = _closed_object(action={"const": "apply"}, plan_id=token)
+    return {"type": "object", "oneOf": [_closed_object(**fields), apply]}
+
+
+class _AdapterServer(MCPServer):
+    async def list_tools(self) -> list[types.Tool]:
+        """Describe the flat tagged calls enforced by the raw-argument middleware."""
+        tools = await super().list_tools()
+        for tool in tools:
+            if tool.name in {"rename_symbol", "edit_file"}:
+                tool.input_schema = _mutation_schema(tool.name)
+        return tools
+
+
 def _mutation_arguments(name: str, raw: object) -> bool:
     if not isinstance(raw, dict):
         return False
@@ -210,7 +246,7 @@ def create_server(config: Config, session: Session) -> MCPServer:
             finally:
                 await documents.close()
 
-    server = MCPServer(
+    server = _AdapterServer(
         "gz-mcp-lsp",
         version="1.0.0",
         lifespan=lifespan,

@@ -8,6 +8,7 @@ from types import SimpleNamespace
 from typing import Any, cast
 from unittest.mock import AsyncMock
 
+from jsonschema import Draft202012Validator
 from mcp import types
 from mcp.client import Client
 from mcp.server.context import ServerRequestContext
@@ -248,6 +249,86 @@ class MutationLifecycleTests(unittest.IsolatedAsyncioTestCase):
             self.assertNotIn("recover", self.tx.calls)
             self.assertEqual(self.source.read_bytes(), b"value = 1\n")
 
+    async def test_mutation_catalog_branches(self):
+        uri = self.source.as_uri()
+        token = "ab" * 32
+        apply = {"action": "apply", "plan_id": token}
+        point = {"line": 0, "character": 0}
+        span = {"start": point, "end": point}
+        edit = {"range": span, "new_text": ""}
+        rename = {"action": "preview", "uri": uri, "position": point, "new_name": "Δ"}
+        direct = {"action": "preview", "uri": uri, "edits": [edit], "expected_hash": token}
+
+        invalid_rename = [
+            rename | {"position": point | {"extra": 1}},
+            rename | {"position": point | {"line": -1}},
+            rename | {"position": point | {"character": True}},
+            rename | {"position": {"line": 0}},
+        ]
+        invalid_edit = [
+            direct | {"edits": [item]}
+            for item in (
+                edit | {"extra": 1},
+                edit | {"new_text": 0},
+                {"range": span},
+                edit | {"range": {"start": point}},
+                edit | {"range": span | {"extra": 1}},
+                edit | {"range": span | {"end": point | {"extra": 1}}},
+                edit | {"range": span | {"start": point | {"line": -1}}},
+            )
+        ]
+        invalid_tokens = ("a" * 63, "A" * 64, token + "\n")
+        cases = (
+            ("rename_symbol", rename, invalid_rename),
+            (
+                "edit_file",
+                direct,
+                [*invalid_edit, *(direct | {"expected_hash": t} for t in invalid_tokens)],
+            ),
+        )
+        async with Client(self.server()) as client:
+            catalog = {tool.name: tool.input_schema for tool in (await client.list_tools()).tools}
+            for name, preview, malformed in cases:
+                with self.subTest(tool=name):
+                    schema = catalog[name]
+                    self.assertEqual(schema["type"], "object")
+                    self.assertIn("oneOf", schema)
+                    self.assertEqual(len(schema["oneOf"]), 2)
+                    validator = Draft202012Validator(schema)
+                    for valid in (apply, preview):
+                        action = valid["action"]
+                        matches = [
+                            b
+                            for b in schema["oneOf"]
+                            if b["properties"]["action"]["const"] == action
+                        ]
+                        self.assertEqual(len(matches), 1)
+                        branch = matches[0]
+                        self.assertEqual(branch["type"], "object")
+                        self.assertEqual(set(branch["properties"]), set(valid))
+                        self.assertEqual(set(branch["required"]), set(valid))
+                        self.assertIs(branch["additionalProperties"], False)
+                        self.assertTrue(validator.is_valid(valid))
+                        for key in valid:
+                            self.assertFalse(
+                                validator.is_valid({k: v for k, v in valid.items() if k != key})
+                            )
+                            self.assertFalse(validator.is_valid(valid | {key: None}))
+                    invalid = [
+                        apply | {"uri": uri},
+                        preview | {"plan_id": None},
+                        *(apply | {"plan_id": t} for t in invalid_tokens),
+                        *malformed,
+                    ]
+                    for arguments in invalid:
+                        with self.subTest(arguments=arguments):
+                            self.assertFalse(validator.is_valid(arguments))
+                            result = await client.call_tool(name, arguments)
+                            self.assertTrue(result.is_error)
+                            self.assertEqual(
+                                result.structured_content["error"]["code"], "INVALID_INPUT"
+                            )
+
     async def test_mutation_annotations_and_mutually_exclusive_raw_fields(self):
         async with Client(self.server()) as client:
             tools = {tool.name: tool for tool in (await client.list_tools()).tools}
@@ -265,7 +346,11 @@ class MutationLifecycleTests(unittest.IsolatedAsyncioTestCase):
                     result = await client.call_tool(name, arguments)
                     self.assertTrue(result.is_error)
                     self.assertEqual(result.structured_content["error"]["code"], "INVALID_INPUT")
-            for position in ({"line": True, "character": 0}, {"line": "0", "character": 0}):
+            for position in (
+                {"line": True, "character": 0},
+                {"line": "0", "character": 0},
+                {"line": 0.0, "character": 0},
+            ):
                 result = await client.call_tool(
                     "rename_symbol",
                     {

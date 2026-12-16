@@ -22,6 +22,12 @@ base and resulting hashes, and the proposed changes. Each direct edit contains
 `range` and `new_text` against the original saved file. Send only the action
 and plan ID when applying. See [Mutation and recovery](recovery.md).
 
+Tool discovery advertises separate preview and apply request shapes for each
+mutation tool. Each rename preview entry in `result.files` includes
+`document_version`, the integer version ty requested or `null` for an
+unversioned edit. `documents[].version` reports the adapter's synchronized
+snapshot version.
+
 Successful tool results use a shared envelope with `schema_version`, `operation`,
 `position_encoding`, `result`, `workspace_generation`, `documents`, and `complete`.
 Results depend on the saved workspace and server capabilities. Empty matches

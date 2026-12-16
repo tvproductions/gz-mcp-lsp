@@ -1,13 +1,47 @@
 # Roadmap
 
-## Pending 1.0.0 stable contract
+## Minor releases toward 1.0.0
 
 Published baseline: [0.2.4](https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.2.4)
-at `b959bbec2f81b5ce146234fb4f8d3436331cb07d`. The [approved 1.0 PRD](docs/requirements/1.0/prd.md)
+at `b959bbec2f81b5ce146234fb4f8d3436331cb07d`.
+
+**Next minor, 0.3.0.** Ship the installed mutation request schemas and expose
+ty's requested document version on rename previews. This bundle includes the
+approved schema and rename preview choices in `1.0-01` and work in
+`1.0-04` through `1.0-06`. The additive rename result field makes this a minor
+release under the 0.x policy. Documented requests, settings, and recovery
+formats remain compatible. No migration is required.
+
+The local `release/0.3.0` branch starts at `b538ed5`, after the installed
+contract checks. The package, lock, MCP and LSP versions target 0.3.0.
+Before accepting an exact candidate, align the candidate install examples,
+run existing engineering and artifact gates, and verify catalog shapes,
+rename preview versions, installed CLI behavior, and documented 0.2.4
+workflows affected by the slice. Record exact-commit CI across Linux, macOS
+and Windows, both docs builds, and the applicable native Codex smoke.
+[Local status](docs/handoff.md#resume-point) ·
+[Release gates and evidence](docs/evidence/2026-12-13-release-qualification.md)
+
+**Following minor.** Package originating-tool apply and receipt lookup with
+verified legacy recovery. The starting estimate is 0.4.0 if 0.3.0 publishes
+first. The new authority rule changes which tools can apply live previews
+and retrieve new receipts. Include `1.0-22`, `1.0-27` and the affected
+upgrade checks in `1.0-28`. Require published-wheel replay on macOS and
+Linux, valid same-tool retries, zero writes on denied calls or receipt
+lookups, and the existing release gates. Recheck the published baseline and
+complete scope when selecting that release.
+
+The separate 0.2.5 maintenance worktree remains outside these two slices.
+Its order relative to the minor releases is a separate decision.
+
+## 1.0.0 stable contract
+
+The [approved 1.0 PRD](docs/requirements/1.0/prd.md)
 governs the first stable release. The maintainer endorsed the
 [discovery appraisal](docs/discovery/2026-12-14-1.0-product-discovery-appraisal.md)
 and its ten scope decisions. The maintainer approved the PRD and appendices on
-December 16, 2026. Package, lock, MCP and LSP versions target 1.0.0.
+December 16, 2026. The `implementation/1.0-stable-contract` branch targets
+1.0.0. The minor releases carry selected changes forward into that outcome.
 
 Stabilize the existing nine-tool CLI/MCP interface, saved-workspace freshness,
 typed failures and safe recovery. Preserve documented 0.2.4 workflows.

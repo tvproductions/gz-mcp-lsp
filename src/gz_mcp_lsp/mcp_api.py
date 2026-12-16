@@ -248,7 +248,7 @@ def create_server(config: Config, session: Session) -> MCPServer:
 
     server = _AdapterServer(
         "gz-mcp-lsp",
-        version="1.0.0",
+        version="0.3.0",
         lifespan=lifespan,
         log_level="WARNING",
         instructions="Use exact file URIs and zero-based UTF-16 identifier positions.",

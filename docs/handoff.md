@@ -2,18 +2,20 @@
 
 ## Resume point
 
-Resume `1.0-07` on `implementation/1.0-stable-contract`. Verify the 15
-domain codes, contextual retryability and redaction, and exercise empty
-success, cancellation, verified rollback and postcommit refresh failure.
-Reconcile the user-facing tools and recovery references with those outcomes.
-[Implementation plan](superpowers/plans/2026-12-16-stable-contract.md#task-1--installed-contract-10-04-through-10-07-v1v2) ·
-[Approved public contract](requirements/1.0/public-contract.md#typed-failures-and-retryability)
+Resume minor release preparation on `release/0.3.0`. This branch starts
+at `b538ed5` and carries the installed contract slice. Published `v0.2.4`
+points to `b959bbec2f81b5ce146234fb4f8d3436331cb07d`. Package, lock, MCP and
+LSP versions target `0.3.0`. Close the candidate gates in the roadmap,
+including versioned install instructions, exact-commit CI, release artifact
+rehearsal and native smoke. Publication requires separate authorization.
+[Selected release scope](../ROADMAP.md#minor-releases-toward-100)
 
-Published `v0.2.4` points to `b959bbec2f81b5ce146234fb4f8d3436331cb07d`.
-Package, lock, MCP and LSP versions agree on the pending `1.0.0` target.
-The [approved PRD](requirements/1.0/prd.md) governs that target and preserves
-documented 0.2.4 workflows and safe recovery. Candidate qualification and
-publication remain open. Starter maintenance remains separate.
+The follow-up minor covers originating-tool apply and receipt lookup. Its
+development implementation is already on `implementation/1.0-stable-contract`
+at `03d4241`. Finish upgrade qualification for that slice on the selected
+write profiles. The stable branch continues at `1.0-07` under the full
+[1.0 PRD](requirements/1.0/prd.md) and
+[implementation plan](superpowers/plans/2026-12-16-stable-contract.md).
 
 ## Implementation evidence
 

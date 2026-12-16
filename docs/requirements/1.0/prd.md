@@ -1,14 +1,14 @@
 # gz-mcp-lsp 1.0 product requirements
 
-**Proposed, 2026-12-15.** The maintainer endorsed the ten discovery decisions. This PRD and its proposed acceptance rules require formal approval before implementation planning.
+**Approved, 2026-12-16.** The maintainer endorsed the ten discovery decisions and approved [1.0-01 through 1.0-03](maintainer-review.md#decisions-for-formal-review). The maintainer formally approved this PRD and its appendices for implementation planning on December 16, 2026.
 
 ## Product outcome
 
 A developer using Codex can find Python declarations, references, types, symbols, implementations and diagnostics in the saved workspace, then review and apply a bounded source transformation on a qualified write platform. A consumer can distinguish a precise result, an empty result, a stale observation, and a failed operation using the installed MCP interface. An operator can tell which bytes committed, which were restored and when to intervene after an interrupted write.
 
-The published baseline is [0.2.4](https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.2.4) at `b959bbec2f81b5ce146234fb4f8d3436331cb07d`. Proposed **1.0.0** establishes the first stable CLI, settings, MCP schema and behavioral contract, plus reproducible qualification of that contract. Existing package, lock, MCP and LSP runtime metadata agree on 0.2.4. This draft selects a proposed major outcome under the [versioning policy](../../../AGENTS.md#release-planning-and-version-advancement). The [roadmap](../../../ROADMAP.md) owns its release scope.
+The published baseline is [0.2.4](https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.2.4) at `b959bbec2f81b5ce146234fb4f8d3436331cb07d`. The pending major **1.0.0** establishes the first stable CLI, settings, MCP schema and behavioral contract, plus reproducible qualification of that contract. Package, lock, MCP and LSP runtime metadata target 1.0.0 under the [versioning policy](../../../AGENTS.md#release-planning-and-version-advancement). The [roadmap](../../../ROADMAP.md) owns its release scope.
 
-The [independent appraisal](../../discovery/2026-12-14-1.0-product-discovery-appraisal.md) supplies scope and rationale. The [approved architectural specification](../../superpowers/specs/2026-10-28-semantic-navigation-design.md), [reference-parity assessment](../../discovery/reference-parity.md) and [acceptance matrix](../../discovery/acceptance-matrix.md) retain their implementation and historical roles. The [public contract](public-contract.md) is normative when this PRD is approved. The [traceability matrix](traceability.md) retains every appraisal criterion, scenario, verification obligation, gate and decision. The [gap assessment](evidence-gaps.md) records the observed baseline and open qualification work.
+The [independent appraisal](../../discovery/2026-12-14-1.0-product-discovery-appraisal.md) supplies scope and rationale. The [approved architectural specification](../../superpowers/specs/2026-10-28-semantic-navigation-design.md), [reference-parity assessment](../../discovery/reference-parity.md) and [acceptance matrix](../../discovery/acceptance-matrix.md) retain their implementation and historical roles. The [public contract](public-contract.md) is normative. The [traceability matrix](traceability.md) retains every appraisal criterion, scenario, verification obligation, gate and decision. The [gap assessment](evidence-gaps.md) records the observed baseline and open qualification work.
 
 ## Stakeholders and responsibilities
 
@@ -22,7 +22,7 @@ The [independent appraisal](../../discovery/2026-12-14-1.0-product-discovery-app
 
 ## Requirements and acceptance
 
-The applicable rows below and all associated scenarios in the [matrix](traceability.md) must pass. “Shall” establishes a release requirement. Verification thresholds proposed here become binding on PRD approval. Profiles with application-specific cases are listed in the contract.
+The applicable rows below and all associated scenarios in the [matrix](traceability.md) must pass. “Shall” establishes a release requirement. The thresholds approved in `1.0-03` govern candidate qualification for this release. Profiles with application-specific cases are listed in the contract.
 
 ### Interface and semantic behavior
 
@@ -55,7 +55,7 @@ The applicable rows below and all associated scenarios in the [matrix](traceabil
 
 ### Write safety and recovery
 
-- **AC-30.** Pass M-01 through M-17 on each supported write platform. Exercise operator disablement, host denial, immutable preview, authority, generation, filesystem identity, bytes/modes, failure and crash transitions, replay, synchronization and quota.
+- **AC-30.** Pass M-01 through M-17 on each supported write platform. Exercise operator disablement, host denial, immutable preview, authority, generation, filesystem identity, bytes/modes, failure and crash transitions, replay, synchronization and quota. Only the originating tool may apply a live plan or retrieve a new receipt. Either authorized mutation tool may retrieve a verified 0.2.4 receipt in the same workspace and private state. Reject corrupt or unverifiable records. All lookups shall preserve source. Verify both directions across restart and upgrade under M-04 and M-14. See the [1.0-02 decision](maintainer-review.md#decisions-for-formal-review).
 - **AC-31.** Require zero unexpected source byte changes in every negative control. Assert complete file-set and byte/mode maps, including decoys and external-writer changes that must survive.
 - **AC-32.** For every injected interruption, return or durably recover a truthful committed, no-op, verified rollback or recovery-required outcome. A lost response stays uncertain to the caller until receipt lookup or recovery. Recovery lockout shall prevent new mutation admission. Review can use the substate receipts. Neither ambiguous durability nor partial restoration qualifies as verified rollback.
 - **AC-33.** With recovery artifacts present, disabled startup shall never restore source. Windows enabled startup shall reject before restoration. Run both controls on their applicable platform profiles.
@@ -63,7 +63,7 @@ The applicable rows below and all associated scenarios in the [matrix](traceabil
 ### Compatibility and operating profile
 
 - Compare the documented 0.2.4 consumer corpus against the published wheel and exact candidate. Include valid JSON examples, all nine tools, coordinate semantics, both mutation tools, source status, envelopes, approval annotations and safe upgrade recovery. Use 0.2.4-generated interrupted/committed receipts and journals as the upgrade oracle. Retained committed decisions shall never replay. Corrupt/conflicting/unsupported state shall fail closed. Expired in-memory previews require a fresh review. The private storage format remains implementation-owned.
-- Qualify Linux x86_64, macOS arm64 and Windows x86_64 for reads and native Codex. Qualify Linux x86_64 and macOS arm64 for writes and recovery on recorded durable local volumes. Preserve Windows read-only behavior. Record exact OS/architecture, filesystem/mount, managed Python, runtime dependency lock, ty, Codex host and artifact identity. The reference versions are CPython 3.14.11, MCP SDK 2.3.0, ty 1.4.0 and Codex CLI 0.177.4. Treat a changed dependency, host or platform as a new qualification input.
+- Qualify Linux x86_64, macOS arm64 and Windows x86_64 for reads and native Codex. Prove writes and recovery on at least one durable local filesystem and mount profile each for Linux x86_64 and macOS arm64. Require additional evidence for every added profile. Preserve Windows read-only behavior. Before qualification, pin the exact OS/architecture, filesystem/mount, managed Python, runtime dependency lock, ty, Codex CLI, model, reviewer method and artifact identity. The reference versions are CPython 3.14.11, MCP SDK 2.3.0, ty 1.4.0 and Codex CLI 0.177.4. Treat a changed dependency, host or platform as a new qualification input.
 - Characterize installed operation at approximately 100 files/1 MiB, 1,000/8 MiB, 5,000/32 MiB and just within 10,000/64 MiB of tracked saved source. Measure cold initialization, first and warm calls, changed-workspace calls, concurrency and teardown. Record 30 warm samples per representative operation and profile, plus median, p95, max, peak memory, timeouts and process count. Include all seven reads and preview on the write profiles, recording commit/recovery observations on disposable copies. Record machine configuration, workload/response sizes, repetitions and failures. Capacity is a bound. The measurements establish an operating profile without a universal latency SLO.
 
 ## Product gates
@@ -89,4 +89,4 @@ Retain the four-hook gate (Ruff check, Ruff format, strict ty, unittest), locked
 
 First stable scope is the nine-tool local Python adapter. It excludes another language server, new MCP tools, code actions, execute-command or arbitrary shell, generic filesystem operations, generalized LSP framework, native Windows writes, remote transport, hosted or multi-tenant runtime, unsaved overlays, background indexing, request-time installation, unqualified hosts, general agent effectiveness, cross-file atomicity, hostile external-writer safety and automatic conflict resolution. WSL is a separate launch boundary. Windows-mounted filesystem writes require distinct qualification. Starter maintenance, the mutable Read the Docs preview, gzkit/gzfactory integration and Backplane adoption remain separate.
 
-Approve this PRD and its identified contract decisions before implementation planning. Candidate acceptance and release publication each require their own later authorization. See the [maintainer review](maintainer-review.md).
+Approval covers requirements and implementation planning. Candidate acceptance and release publication each require their own later authorization. See the [maintainer review](maintainer-review.md).

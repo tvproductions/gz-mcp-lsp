@@ -1,10 +1,10 @@
 # Documentation scope
 
-The proposed [1.0 PRD](requirements/1.0/prd.md) links the stable contract,
+The approved [1.0 PRD](requirements/1.0/prd.md) links the stable contract,
 requirements traceability and evidence-gap assessment. The independent
 [discovery appraisal](discovery/2026-12-14-1.0-product-discovery-appraisal.md)
 preserves the endorsed rationale. The [maintainer review](requirements/1.0/maintainer-review.md)
-identifies the decisions pending before implementation planning.
+records formal approval. See the [implementation plan](superpowers/plans/2026-12-16-stable-contract.md).
 
 The [consolidation record](evidence/2026-11-01-main-consolidation.md) preserves
 both branch histories and the user-selected runtime.

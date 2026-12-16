@@ -671,7 +671,7 @@ wheels = [
 
 [[package]]
 name = "gz-mcp-lsp"
-version = "0.2.4"
+version = "1.0.0"
 source = { editable = "." }
 dependencies = [
     { name = "mcp" },

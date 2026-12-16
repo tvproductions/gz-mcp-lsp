@@ -1,13 +1,13 @@
 # Roadmap
 
-## Proposed 1.0.0 stable contract
+## Pending 1.0.0 stable contract
 
 Published baseline: [0.2.4](https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.2.4)
-at `b959bbec2f81b5ce146234fb4f8d3436331cb07d`. The [proposed 1.0 PRD](docs/requirements/1.0/prd.md)
-governs the pending major outcome for review. The maintainer endorsed the
+at `b959bbec2f81b5ce146234fb4f8d3436331cb07d`. The [approved 1.0 PRD](docs/requirements/1.0/prd.md)
+governs the first stable release. The maintainer endorsed the
 [discovery appraisal](docs/discovery/2026-12-14-1.0-product-discovery-appraisal.md)
-and its ten scope decisions. Formal PRD approval is pending. Package, lock,
-MCP and LSP metadata still agree on 0.2.4.
+and its ten scope decisions. The maintainer approved the PRD and appendices on
+December 16, 2026. Package, lock, MCP and LSP versions target 1.0.0.
 
 Stabilize the existing nine-tool CLI/MCP interface, saved-workspace freshness,
 typed failures and safe recovery. Preserve documented 0.2.4 workflows.
@@ -16,15 +16,15 @@ with guarded writes on the qualified Linux and macOS profiles. The shipped
 adapter and its 0.2.4 evidence form the baseline. The PRD's ten product gates
 and existing engineering gates govern acceptance.
 
-### Proposed 1.0 backlog
+### 1.0 backlog
 
-PRD approval comes first. The remaining items carry the proposed 1.0 scope
+The [implementation plan](docs/superpowers/plans/2026-12-16-stable-contract.md) carries the approved scope
 through qualification and release. References V1–V8 identify the verification
 obligations in the [traceability matrix](docs/requirements/1.0/traceability.md#verification-obligations-v1-through-v8).
 
 | Work item | Complete when | Reference |
 | --- | --- | --- |
-| Approve the 1.0 contract | The maintainer approves the PRD, resolves the rename preview version and legacy receipt decisions, and confirms the qualification profiles and thresholds. | [Decisions for formal review](docs/requirements/1.0/maintainer-review.md#decisions-for-formal-review) |
+| Approve the 1.0 contract | **Complete.** The maintainer approved the PRD including all three decisions. | [Decisions for formal review](docs/requirements/1.0/maintainer-review.md#decisions-for-formal-review) |
 | Stabilize the nine-tool interface | Advertised mutation schemas agree with accepted inputs. The approved rename preview contract is in place, and installed tools pass the schema, settings, error and receipt checks. | V1, V2 |
 | Prove semantic equivalence | All required comparisons between direct ty and installed MCP pass for the seven read tools and rename preview. Independent fixture expectations pass, and the comparator rejects all five deliberate mismatches. | V2 |
 | Qualify freshness, concurrency and limits | All 11 saved-workspace scenarios pass where applicable on Linux, macOS and Windows. Race repetitions show zero stale successes, leaked waiters or overlapping ty processes. Bounds and operating measurements are recorded. | V5 |
@@ -56,11 +56,10 @@ with their evidence and carry the result and source link into the next turn.
 | ID | Turn | Completion check | Reference |
 | --- | --- | --- | --- |
 | `1.0-01` | Resolve the schema and rename preview decision | **Complete.** The maintainer approved both choices on December 15, 2026. The PRD and contract record the decisions. | V1, V2, [decision record](docs/requirements/1.0/maintainer-review.md#decisions-for-formal-review) |
-| `1.0-02` | Resolve the write authority and legacy receipt decision | Record how apply binds to the originating tool and what an authorized lookup of a 0.2.4 durable receipt may return. | V6, V7 |
-| `1.0-03` | Confirm qualification boundaries and thresholds | Record the approved platform and filesystem eligibility, reviewer approach, and trial and measurement thresholds. Pin the exact host profiles before qualification. | V3–V6, V8 |
+| `1.0-02` | Resolve the write authority and legacy receipt decision | **Complete.** The maintainer approved tool binding and verified 0.2.4 receipt lookup on December 16, 2026. | V6, V7, [decision record](docs/requirements/1.0/maintainer-review.md#decisions-for-formal-review) |
+| `1.0-03` | Confirm qualification boundaries and thresholds | **Complete.** The maintainer approved the qualification boundaries and thresholds on December 16, 2026. Pin exact profiles before qualification. | V3–V6, V8, [decision record](docs/requirements/1.0/maintainer-review.md#decisions-for-formal-review) |
 
-Record explicit maintainer approval of the resulting PRD before implementation
-planning and execution. [Decisions for formal review](docs/requirements/1.0/maintainer-review.md#decisions-for-formal-review)
+[Formal approval](docs/requirements/1.0/maintainer-review.md#formal-approval) authorizes planning. Review the implementation plan before execution.
 
 #### Stabilize the installed interface
 

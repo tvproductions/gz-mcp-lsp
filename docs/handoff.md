@@ -2,13 +2,22 @@
 
 ## Resume point
 
-Resume on `main` with **`1.0-02`**, the apply authority and legacy receipt
-decision. Review and baseline verification are complete. Obtain the maintainer's
-decision on requiring the originating tool and retaining lookup for verified
-0.2.4 receipts. Record the outcome in the PRD and public contract, then move to
-`1.0-03` to confirm qualification boundaries and thresholds. Formal PRD approval
-is required before implementation planning. [Maintainer decision brief](requirements/1.0/maintainer-review.md#decisions-for-formal-review) ·
-[0.2.4 receipt evidence](requirements/1.0/evidence-gaps.md#published-024-durable-receipt-check)
+The maintainer [approved the 1.0 PRD and appendices](requirements/1.0/maintainer-review.md#formal-approval)
+on December 16, 2026. The pending version is 1.0.0 against published 0.2.4.
+Review the [implementation plan](superpowers/plans/2026-12-16-stable-contract.md)
+and choose an execution method before starting `1.0-04`. No feature work or
+candidate qualification has been completed under this plan. Candidate acceptance
+and publication require separate decisions.
+
+`1.0-03` is complete. On December 16 the maintainer approved the platform,
+reviewer, trial and measurement requirements. Pin exact profiles before
+qualification. V3–V6 and V8 remain open for candidate evidence.
+[Decision record](requirements/1.0/maintainer-review.md#decisions-for-formal-review)
+
+`1.0-02` is complete. On December 16 the maintainer approved originating-tool
+binding for live apply and new receipt lookup, with authorized lookup through
+either tool for verified 0.2.4 receipts. V6 and V7 remain open for candidate
+verification. [0.2.4 receipt evidence](requirements/1.0/evidence-gaps.md#published-024-durable-receipt-check)
 
 `1.0-01` is complete. The maintainer approved advertising the exact mutation
 request branches and adding ty's requested `document_version` to rename
@@ -23,7 +32,7 @@ up the relevant scope and prior evidence. [Agent-turn backlog](../ROADMAP.md#pro
 [Traceability matrix](requirements/1.0/traceability.md) ·
 [Evidence-gap assessment](requirements/1.0/evidence-gaps.md)
 
-## Current state — December 15, 2026
+## Historical checkpoint — December 15, 2026
 
 Observed at 23:28 UTC. Before this handoff sync, `main` and `origin/main`
 matched at `a8f1f0f99bc219afb5d543ea3bb736f46067e174`. That roadmap checkpoint

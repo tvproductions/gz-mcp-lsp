@@ -50,6 +50,7 @@ class PlannedFile:
     before: Snapshot
     after: bytes
     edits: tuple[PlannedEdit, ...]
+    document_version: int | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -320,7 +321,7 @@ def _plan_files(
             raise AdapterError(
                 "LIMIT_EXCEEDED", "Before/after images exceed the staging byte budget"
             )
-        files.append(PlannedFile(uri, snapshot, after, edits))
+        files.append(PlannedFile(uri, snapshot, after, edits, document_version=version))
     return tuple(files)
 
 

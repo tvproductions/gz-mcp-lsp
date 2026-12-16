@@ -105,6 +105,23 @@ class EditPlanTests(unittest.TestCase):
                 {"changes": {}, "documentChanges": []}, {self.uri: self.snapshot}, "generation"
             )
 
+    def test_requested_document_version(self):
+        for requested, observed in ((0, 0), (7, 7), (None, 7)):
+            with self.subTest(requested=requested):
+                plan = self.plan_workspace_edit(
+                    {
+                        "documentChanges": [
+                            {"textDocument": {"uri": self.uri, "version": requested}, "edits": []}
+                        ]
+                    },
+                    {self.uri: replace(self.snapshot, version=observed)},
+                    "generation",
+                )
+                file = plan.files[0]
+                self.assertTrue(hasattr(file, "document_version"))
+                self.assertEqual(file.document_version, requested)
+                self.assertEqual(file.before.version, observed)
+
     def test_versions_and_digest(self):
         """Versions, preimages, exact edits and confirmation labels are bound to identity."""
 

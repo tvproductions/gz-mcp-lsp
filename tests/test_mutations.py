@@ -192,6 +192,85 @@ class MutationTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(invalid.exception.code, "INVALID_INPUT")
         self.assertEqual(self.a.read_bytes(), b"value = 1\n")
 
+    async def test_requested_document_version(self):
+        a, b = self.a.as_uri(), self.b.as_uri()
+        snapshots = {
+            a: replace(self.documents.workspace.read(a), version=0),
+            b: replace(self.documents.workspace.read(b), version=7),
+        }
+        direct = await self.preview()
+        self.assertNotIn("document_version", direct["result"]["files"][0])
+
+        with patch.object(self.mutations, "_snapshot", side_effect=snapshots.__getitem__):
+            for edit, expected in (
+                (
+                    {
+                        "documentChanges": [
+                            {"textDocument": {"uri": b, "version": 7}, "edits": []},
+                            {"textDocument": {"uri": a, "version": 0}, "edits": []},
+                        ]
+                    },
+                    {a: 0, b: 7},
+                ),
+                (
+                    {
+                        "documentChanges": [
+                            {"textDocument": {"uri": b, "version": None}, "edits": []}
+                        ]
+                    },
+                    {b: None},
+                ),
+                ({"changes": {b: []}}, {b: None}),
+            ):
+                with self.subTest(edit=edit):
+                    self.rpc.edit = edit
+                    preview = await self.mutations.preview_rename(a, Position(0, 0), "renamed")
+                    files = preview["result"]["files"]
+                    self.assertEqual({file["uri"] for file in files}, set(expected))
+                    for file in files:
+                        self.assertIn("document_version", file)
+                        self.assertEqual(file["document_version"], expected[file["uri"]])
+                    self.assertEqual(
+                        {doc["uri"]: doc["version"] for doc in preview["documents"]},
+                        {uri: snapshots[uri].version for uri in expected},
+                    )
+
+            self.rpc.edit = {
+                "documentChanges": [
+                    {"textDocument": {"uri": a, "version": 0}, "edits": []},
+                    {"textDocument": {"uri": b, "version": 8}, "edits": []},
+                ]
+            }
+            with self.assertRaises(AdapterError) as conflict:
+                await self.mutations.preview_rename(a, Position(0, 0), "renamed")
+            self.assertEqual(conflict.exception.code, "CONFLICT")
+
+    async def test_requested_version_counts_toward_preview_budget(self):
+        from gz_mcp_lsp.results import encoded_size
+
+        uri = self.a.as_uri()
+        name = "renamed" * 100
+        self.rpc.edit = {"changes": {uri: [{"range": self.rpc.prepare, "newText": name}]}}
+        with patch("gz_mcp_lsp.edit_plan.time.time", return_value=2_000_000_000):
+            preview = await self.mutations.preview_rename(uri, Position(0, 0), name)
+            self.assertIn("document_version", preview["result"]["files"][0])
+            size = encoded_size(preview)
+            self.mutations.config = replace(
+                self.config, limits=replace(self.config.limits, result_bytes=size)
+            )
+            self.assertEqual(
+                await self.mutations.preview_rename(uri, Position(0, 0), name), preview
+            )
+
+            self.mutations.plans.clear()
+            self.mutations.config = replace(
+                self.config, limits=replace(self.config.limits, result_bytes=size - 1)
+            )
+            with self.assertRaises(AdapterError) as limited:
+                await self.mutations.preview_rename(uri, Position(0, 0), name)
+            self.assertEqual(limited.exception.code, "RESULT_LIMIT")
+            self.assertFalse(self.mutations.plans)
+
     async def test_annotations_remain_destructive(self):
         self.rpc.edit = {
             "documentChanges": [

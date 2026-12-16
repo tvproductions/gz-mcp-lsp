@@ -103,15 +103,16 @@ class Mutations:
                     tofile=file.uri,
                 )
             )
-            files.append(
-                {
-                    "uri": file.uri,
-                    "before_hash": file.before.sha256,
-                    "after_hash": planned["after_hash"],
-                    "diff": diff,
-                    "edits": [cast("Json", asdict(edit)) for edit in file.edits],
-                }
-            )
+            entry: dict[str, Json] = {
+                "uri": file.uri,
+                "before_hash": file.before.sha256,
+                "after_hash": planned["after_hash"],
+                "diff": diff,
+                "edits": [cast("Json", asdict(edit)) for edit in file.edits],
+            }
+            if operation == "rename_symbol":
+                entry["document_version"] = file.document_version
+            files.append(entry)
         preview: Json = {
             "action": "preview",
             "plan_id": plan.plan_id,

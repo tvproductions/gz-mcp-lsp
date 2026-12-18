@@ -309,6 +309,58 @@ across the 115 exact selections, with zero skips.
 [ty](https://github.com/astral-sh/ty/releases/tag/1.5.0) ·
 [GZ Lite](https://github.com/tvproductions/gzlite/releases/tag/v0.27.0)
 
+### 0.3.0 candidate verification
+
+The candidate is `5927abf283b3976cc5db0322d96208833481cfad` from
+`release/0.3.0`. The normal commit hooks, source-independent build, isolated
+distribution check and both strict documentation builds passed. Exact-commit
+CI ran 209 tests per lane with zero failures. Linux and macOS each skipped a
+Windows-only check. Windows skipped 32 POSIX write and recovery checks and
+ran its denial controls. The build and rehearsal jobs verified the retained
+artifact set. The independent download passed manifest verification against
+the exact commit and archive identity and content checks.
+[Product CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50403897015) ·
+[Docs CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50403896984) ·
+[Rehearsal](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50403897355) ·
+[Retained artifact](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50403897355/artifacts/17274740302)
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `release-manifest.json` | `65f9da1bc9a0f2a9e17141538bd8a293527518436e83bcbade6ea5b3c1156617` |
+| `gz_mcp_lsp-0.3.0-py3-none-any.whl` | `9a6b2f0156871d40263f3530203468024edc0fcb0aa2f3994944055bc11f5662` |
+| `gz_mcp_lsp-0.3.0.tar.gz` | `711458ed441643da1affaefbb471bd940fffcc8c9e6bab92e62e8bdcf66cf4d5` |
+
+Both verified wheels ran from separate runtime-only installs outside the
+checkout with managed CPython 3.14.11, MCP 2.3.0 and ty 1.4.0. Both preserved
+the nine-tool catalog and annotations, quickstart definition, disabled mutation
+responses, and exact approved rename and edit bytes and modes. The candidate
+catalog accepted both valid branches and rejected the checked malformed
+requests. Real ty rename previews yielded `null` per target. With a controlled
+explicit LSP version over the same ty edits, the candidate reported version
+1 and both wheels rejected version 2 as a conflict. Preview and rejected
+requests preserved all fixture bytes.
+
+Native Codex CLI 0.179.0 with gpt-6.2-sol on macOS arm64 discovered the installed
+catalog and used the wheel in the quickstart definition and a rename preview.
+Programmatic approval admitted the preview, which returned both target
+versions and preserved source. The hosted wheel hash matches the native
+probe's wheel hash. The user Codex configuration hash matched before and after.
+
+Deeper checks passed C901, the 42-fixture cognitive qualification and corpus
+measurement (661 functions, maximum 15), Lizard (714 functions, maximum 20),
+29 engineering utility tests, four import contracts and deptry. The focused
+coverage run exercised 48 tests and measured 86% combined statement and
+branch coverage across configuration, edit planning, the MCP interface and
+mutations. The advisory audit found no known advisories, and the dependency
+and license inputs match 0.2.4. Bandit reported nine low-severity findings.
+The measured Bandit, cohesion, Vulture and docstring findings retain their
+advisory disposition under project policy.
+
+Strict release acceptance remains blocked by the freshness results above.
+The maintainer has yet to accept the candidate or authorize publication.
+The artifact expires March 18, 2027. Any changed candidate inputs must be
+requalified under the release sequence before acceptance.
+
 ## Patch release — 0.2.3
 
 The published baseline is [0.2.2](https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.2.2),

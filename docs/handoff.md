@@ -3,13 +3,18 @@
 ## Resume point
 
 Use `release/0.3.0` for the [0.3.0 release sequence](../ROADMAP.md#qualify-and-release-030).
-The [README](../README.md), [quickstart](user/quickstart.md) and docs CI now
-target 0.3.0. The review against `v0.2.4` confirmed the selected interface
-changes and unchanged dependencies and recovery formats. Use the exact
-candidate run and manifest for artifact rehearsal, wheel comparison and native
-Codex checks. Resolve the [freshness findings](evidence/2026-12-13-release-qualification.md#030-candidate-scope)
-before strict acceptance. Candidate acceptance and publication each require
-explicit maintainer authorization.
+The [README](../README.md), [quickstart](user/quickstart.md) and docs CI target
+0.3.0. The exact candidate at `5927abf283b3976cc5db0322d96208833481cfad`
+passed three-platform CI, both docs builds, artifact rehearsal, the affected
+0.2.4 wheel comparisons and native macOS Codex smoke. Keep that candidate
+identity and its retained manifest together.
+[Candidate verification](evidence/2026-12-13-release-qualification.md#030-candidate-verification)
+
+Resume with the maintainer's disposition of the
+[freshness findings](evidence/2026-12-13-release-qualification.md#030-candidate-scope).
+They block strict acceptance. Requalify any changed inputs and obtain explicit
+candidate acceptance. Publication is a separate authorization. `0.2.4` at
+`b959bbe` remains the published baseline.
 
 ## December 16 save point
 

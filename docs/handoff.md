@@ -2,20 +2,43 @@
 
 ## Resume point
 
-Use `release/0.3.0` for the [0.3.0 release sequence](../ROADMAP.md#qualify-and-release-030).
-The [README](../README.md), [quickstart](user/quickstart.md) and docs CI target
-0.3.0. The exact candidate at `5927abf283b3976cc5db0322d96208833481cfad`
-passed three-platform CI, both docs builds, artifact rehearsal, the affected
-0.2.4 wheel comparisons and native macOS Codex smoke. Keep that candidate
-identity and its retained manifest together.
-[Candidate verification](evidence/2026-12-13-release-qualification.md#030-candidate-verification)
+Release work is paused on `release/0.3.0`. When the maintainer resumes it,
+start with the [freshness and advisory findings](evidence/2026-12-13-release-qualification.md#030-candidate-scope).
+Resolve the maintenance scope before changing candidate inputs. The 19 stale
+package and tool selections, newer GZ Lite release and four upstream advisories
+for the hygiene-only `urllib3==2.8.0` pin block strict acceptance. Requalify any
+changed inputs under the [0.3.0 release sequence](../ROADMAP.md#qualify-and-release-030).
+Candidate acceptance and publication each require explicit authorization.
 
-Resume with the maintainer's disposition of the
-[freshness and advisory findings](evidence/2026-12-13-release-qualification.md#030-candidate-scope).
-They include four upstream advisories affecting the hygiene-only urllib3 pin
-and block strict acceptance. Requalify any changed inputs and obtain explicit
-candidate acceptance. Publication is a separate authorization. `0.2.4` at
-`b959bbe` remains the published baseline.
+## December 18 save point
+
+Observed at 23:32 UTC. The clean release branch started this handoff at
+`31f04a51c810784460299b5cda27ddc676222024`. Product and docs CI passed on that
+checkpoint. GitHub listed zero open issues and PRs. The latest published version
+is [0.2.4](https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.2.4) at
+`b959bbec2f81b5ce146234fb4f8d3436331cb07d`. The pending 0.3.0 minor covers
+mutation request schemas and the additive rename preview document version.
+[Checkpoint CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50405834669) ·
+[Checkpoint docs CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50405834692)
+
+Use `5927abf283b3976cc5db0322d96208833481cfad` as the artifact source. Its
+three-platform CI, docs builds, artifact rehearsal, installed 0.2.4 wheel
+comparison and native macOS Codex smoke passed. The artifact set expires
+March 18, 2027. The first local hover test timed out and the full gate passed
+on retry. The [candidate verification record](evidence/2026-12-13-release-qualification.md#030-candidate-verification)
+holds the exact digests and results. Retrieve the reviewed files from the
+[retained artifact](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50403897355/artifacts/17274740302).
+
+The native smoke result comes from an isolated scratch workspace. An earlier
+attempt invoked an archived probe, rewrote ignored inventory and log files,
+and recopied its synthetic fixture. The archived transcript was restored to
+its recorded hash. The other rewritten archive files and the scratch output
+are local-only. Use a fresh scratch directory for future smoke runs and keep
+the raw files out of the repository.
+
+The 0.2.5 maintenance stash and the local 1.0 write-authority work recorded
+below are separate pending work. Their commits and stash are outside this
+release handoff's sync scope.
 
 ## December 16 save point
 

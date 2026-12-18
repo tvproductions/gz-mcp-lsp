@@ -267,6 +267,48 @@ stable manuals serve 0.2.4.
 [Tagged manual build](https://app.readthedocs.org/projects/gz-mcp-lsp/builds/36626607/) ·
 [Stable manual build](https://app.readthedocs.org/projects/gz-mcp-lsp/builds/36626606/)
 
+## 0.3.0 candidate scope
+
+On December 18, 2026, the last published product was [0.2.4](https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.2.4)
+at `b959bbec2f81b5ce146234fb4f8d3436331cb07d`. The published PyPI wheel and
+GitHub release asset both identify SHA-256
+`442e2d9f9c79b88a7db55cf846b9162fb340075ca3dfd9d0a81b10a728dd5d1b`.
+
+The [roadmap](../../ROADMAP.md#qualify-and-release-030) selects **0.3.0** for
+`1.0-01` and `1.0-04` through `1.0-06`. The installed catalog describes the
+existing preview and apply branches for both mutation tools. Rename previews
+add ty's requested `document_version`, and the existing snapshot version
+keeps its meaning. Documented valid requests, JSON settings and recovery
+formats remain compatible. Package, lock, MCP, LSP and installation examples
+agree on 0.3.0. The originating-tool write authority and legacy receipt policy,
+later stable-contract obligations and the stashed maintenance patch remain
+future work.
+
+The release requires the existing engineering gates, exact-commit product and
+documentation CI, a retained wheel, sdist and manifest under
+[ADR-0001](../decisions/ADR-0001-001-release-artifact-provenance.md), clean
+installed checks, a side-by-side check of the affected published workflows,
+and native Codex smoke. The reviewed artifact set needs explicit maintainer
+acceptance before separately authorized publication. Record verified shipment
+in the changelog after publication.
+
+The first local gate timed out in the installed hover check before its first
+hover result. The same check passed on its own with the locked tools. Its test,
+fixture, and saved-workspace implementation match 0.2.4. The full gate must
+pass before the release branch advances.
+
+The December 18 freshness review checked 115 PyPI dependency and tool
+selections. Newer stable releases exist for 19 selections, including uv and
+uv_build 0.14.0 and ty 1.5.0. GZ Lite 0.27.0 is newer than the adopted 0.23.0.
+Managed CPython 3.14.11 remains the latest release in the selected family.
+The maintainer owns disposition of the stale selections before strict release
+acceptance. Revisit them in the next maintenance decision, then qualify any
+changed candidate inputs. The dependency audit reported no known advisories
+across the 115 exact selections, with zero skips.
+[uv](https://github.com/astral-sh/uv/releases/tag/0.14.0) ·
+[ty](https://github.com/astral-sh/ty/releases/tag/1.5.0) ·
+[GZ Lite](https://github.com/tvproductions/gzlite/releases/tag/v0.27.0)
+
 ## Patch release — 0.2.3
 
 The published baseline is [0.2.2](https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.2.2),

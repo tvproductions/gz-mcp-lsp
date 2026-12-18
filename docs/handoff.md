@@ -2,14 +2,14 @@
 
 ## Resume point
 
-Resume at step 1 of the [0.3.0 release sequence](../ROADMAP.md#qualify-and-release-030)
-on `release/0.3.0`. Align the candidate install examples in
-[README.md](../README.md) and the [quickstart](user/quickstart.md), then
-review the complete diff from `v0.2.4` against the selected interface scope.
-Freeze a candidate only after that review. Its qualification still needs
-artifact rehearsal, exact-commit CI, comparison with the published wheel
-and native Codex smoke. Obtain explicit candidate acceptance after those
-gates pass. Publication requires separate authorization.
+Use `release/0.3.0` for the [0.3.0 release sequence](../ROADMAP.md#qualify-and-release-030).
+The [README](../README.md), [quickstart](user/quickstart.md) and docs CI now
+target 0.3.0. The review against `v0.2.4` confirmed the selected interface
+changes and unchanged dependencies and recovery formats. Use the exact
+candidate run and manifest for artifact rehearsal, wheel comparison and native
+Codex checks. Resolve the [freshness findings](evidence/2026-12-13-release-qualification.md#030-candidate-scope)
+before strict acceptance. Candidate acceptance and publication each require
+explicit maintainer authorization.
 
 ## December 16 save point
 
@@ -38,8 +38,9 @@ The write-authority implementation is local to the
 `f565cf0c1ae62f4e3cfd519d0424f18a2a7189a1` at observation. Local checks and
 the macOS 0.2.4 recovery probe passed. Linux and exact-candidate upgrade
 qualification are open. The stable branch resumes at `1.0-07`. The
-separate starter maintenance worktree still carries its unpublished 0.2.5
-scope. [Stable implementation plan](superpowers/plans/2026-12-16-stable-contract.md)
+unpublished 0.2.5 starter and dependency changes are saved in the maintenance
+stash `90b31c4`. Their release order is undecided.
+[Stable implementation plan](superpowers/plans/2026-12-16-stable-contract.md)
 
 ## Implementation evidence
 

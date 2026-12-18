@@ -34,7 +34,7 @@ passed on `4c32c69`. [Local status](docs/handoff.md#resume-point)
    registry install and published docs, then record verified shipment.
    Use that release as the baseline for the next version decision.
 
-[Release evidence](docs/evidence/2026-12-13-release-qualification.md) ·
+[Release evidence](docs/evidence/2026-12-13-release-qualification.md#030-candidate-scope) ·
 [Artifact provenance](docs/decisions/ADR-0001-001-release-artifact-provenance.md)
 
 **Following minor.** Package originating-tool apply and receipt lookup with
@@ -66,8 +66,9 @@ Qualify each selected bundle on its exact candidate using the existing
 release gates. Carry the original 0.2.4 compatibility and recovery corpus
 into the stable release checks alongside the then-published baseline.
 
-The separate 0.2.5 maintenance worktree remains outside these slices.
-Its order relative to the minor releases is a separate decision.
+The separate 0.2.5 maintenance patch is saved in the stash on
+`maintenance/gzlite-0.25.0`. Its order relative to the minor releases is a
+separate decision.
 
 ## 1.0.0 stable contract
 

@@ -303,11 +303,23 @@ uv_build 0.14.0 and ty 1.5.0. GZ Lite 0.27.0 is newer than the adopted 0.23.0.
 Managed CPython 3.14.11 remains the latest release in the selected family.
 The maintainer owns disposition of the stale selections before strict release
 acceptance. Revisit them in the next maintenance decision, then qualify any
-changed candidate inputs. The dependency audit reported no known advisories
-across the 115 exact selections, with zero skips.
+changed candidate inputs. The OSV dependency audit returned zero findings
+across 115 exact selections, with zero skips.
 [uv](https://github.com/astral-sh/uv/releases/tag/0.14.0) ·
 [ty](https://github.com/astral-sh/ty/releases/tag/1.5.0) ·
 [GZ Lite](https://github.com/tvproductions/gzlite/releases/tag/v0.27.0)
+
+The upstream urllib3 advisory ranges identify four vulnerabilities that affect
+locked `urllib3==2.8.0`. Version 2.8.1 fixes all four. The lock resolves urllib3
+through requests and pip-audit in the `hygiene` group only. OSV and PyPI's
+version metadata returned no entries for that pin. The upstream advisories
+establish the affected selection and block strict acceptance independently of
+the empty audit result.
+[urllib3 release](https://github.com/urllib3/urllib3/releases/tag/2.8.1) ·
+[GHSA-rhw4-jf8v-p749](https://github.com/urllib3/urllib3/security/advisories/GHSA-rhw4-jf8v-p749) ·
+[GHSA-8qhf-47q9-4g2j](https://github.com/urllib3/urllib3/security/advisories/GHSA-8qhf-47q9-4g2j) ·
+[GHSA-3964-798m-7ccq](https://github.com/urllib3/urllib3/security/advisories/GHSA-3964-798m-7ccq) ·
+[GHSA-c576-wqhc-7pm8](https://github.com/urllib3/urllib3/security/advisories/GHSA-c576-wqhc-7pm8)
 
 ### 0.3.0 candidate verification
 
@@ -351,12 +363,14 @@ measurement (661 functions, maximum 15), Lizard (714 functions, maximum 20),
 29 engineering utility tests, four import contracts and deptry. The focused
 coverage run exercised 48 tests and measured 86% combined statement and
 branch coverage across configuration, edit planning, the MCP interface and
-mutations. The advisory audit found no known advisories, and the dependency
-and license inputs match 0.2.4. Bandit reported nine low-severity findings.
+mutations. The dependency and license inputs match 0.2.4. The direct upstream
+advisory check supersedes the empty OSV result for urllib3. Bandit reported
+nine low-severity findings.
 The measured Bandit, cohesion, Vulture and docstring findings retain their
 advisory disposition under project policy.
 
-Strict release acceptance remains blocked by the freshness results above.
+Strict release acceptance remains blocked by the freshness and advisory
+findings above.
 The maintainer has yet to accept the candidate or authorize publication.
 The artifact expires March 18, 2027. Any changed candidate inputs must be
 requalified under the release sequence before acceptance.

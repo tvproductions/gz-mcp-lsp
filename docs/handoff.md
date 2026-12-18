@@ -11,8 +11,9 @@ identity and its retained manifest together.
 [Candidate verification](evidence/2026-12-13-release-qualification.md#030-candidate-verification)
 
 Resume with the maintainer's disposition of the
-[freshness findings](evidence/2026-12-13-release-qualification.md#030-candidate-scope).
-They block strict acceptance. Requalify any changed inputs and obtain explicit
+[freshness and advisory findings](evidence/2026-12-13-release-qualification.md#030-candidate-scope).
+They include four upstream advisories affecting the hygiene-only urllib3 pin
+and block strict acceptance. Requalify any changed inputs and obtain explicit
 candidate acceptance. Publication is a separate authorization. `0.2.4` at
 `b959bbe` remains the published baseline.
 

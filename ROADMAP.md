@@ -2,8 +2,8 @@
 
 ## Minor releases toward 1.0.0
 
-Published baseline is [0.4.0](https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.4.0)
-at `50ed0bd7b5682ff8c049c9784f052ea61f4436bd`.
+Published baseline is [0.5.0](https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.5.0)
+at `3bfda53fcde4456207d1a0e701240ef018f4631b`.
 
 ### Planned minors
 
@@ -14,7 +14,6 @@ and selected scope when each bundle is picked up.
 
 | Expected version | User-facing commitment | Release completion check |
 | --- | --- | --- |
-| 0.5.0 | Clients can handle a documented set of domain errors, contextual retryability and transaction outcomes. | Check all 15 domain codes at the tool boundary, including redaction and the distinctions among empty success, cancellation, rollback and a committed write with failed semantic refresh. Publish the error and recovery reference. [`1.0-07`](#stabilize-the-installed-interface) |
 | 0.6.0 | Installed semantic results preserve the documented ty projections on the qualified profile, including exact locations, diagnostic report semantics, symbol hierarchy and rename previews. | Match direct ty and independently authored expectations for all seven reads and rename preview. Show that the comparator rejects each of the five deliberate mismatches. [`1.0-08`–`1.0-13`](#compare-installed-mcp-with-direct-ty) |
 | 0.7.0 | Publish the saved-workspace freshness and process lifecycle guarantees, enforced resource limits, and measured operating profiles. | Pass the applicable freshness scenarios, 20 race repetitions per platform, boundary controls, teardown and offline checks, and record the approved workload measurements. [`1.0-14`–`1.0-21`](#qualify-freshness-concurrency-and-limits) |
 | 0.8.0 | Publish native Codex support for the qualified Linux, macOS and Windows profiles, including guarded writes on Linux and macOS and read-only operation on Windows. | Verify native discovery and reads, run 12 controlled sessions per platform, and check approval, denial and cleanup on the applicable profiles against the exact installed release candidate. [`1.0-31`–`1.0-35`](#qualify-native-codex) |
@@ -94,7 +93,7 @@ with their evidence and carry the result and source link into the next turn.
 | `1.0-04` | Align advertised mutation request shapes | Catalog schemas describe the accepted preview and apply branches for both tools. Valid and invalid branch fixtures match the published interface rules. | V1 |
 | `1.0-05` | Deliver the approved rename preview version contract | A preview represents the approved ty version precondition, and fixtures exercise supplied and absent versions. | V1, V2 |
 | `1.0-06` | Verify launch, settings and catalog | The installed CLI accepts the approved settings, advertises exactly nine tools, and passes the schema, defaults and annotation checks. | V1 |
-| `1.0-07` | Verify typed failures and receipt responses | A boundary fixture covers each emitted domain code. Response checks distinguish empty success from failure, exercise retryability and redaction, and verify receipt outcomes. | V1, AC-24–AC-29 |
+| `1.0-07` | Verify typed failures and receipt responses | **Shipped in 0.5.0.** See the [qualification and publication evidence](docs/evidence/2026-12-13-release-qualification.md#verified-050-publication). | V1, AC-24–AC-29 |
 
 #### Compare installed MCP with direct ty
 

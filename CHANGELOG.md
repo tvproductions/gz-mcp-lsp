@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.5.0] — 2026-12-19
+
+### Added
+
+- Document the 15 MCP domain errors, contextual retryability, and how to
+  interpret cancellation and mutation receipts.
+
+### Changed
+
+- Adopt GZ Lite 0.28.1 for project tooling and retain the full unittest gate.
+- Update the packaged installation instructions and public quickstart to 0.5.0.
+
+### Fixed
+
+- Report workspace configuration scan I/O failures as non-retryable
+  `WORKSPACE_BUSY`.
+
 ## [0.4.0] — 2026-12-19
 
 ### Changed
@@ -278,6 +295,7 @@
 Starter history remains in the initial generated commit and published starter;
 its versions and release receipts do not version or certify this product.
 
+[0.5.0]: https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.5.0
 [0.4.0]: https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.4.0
 [0.3.0]: https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.3.0
 [0.2.4]: https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.2.4

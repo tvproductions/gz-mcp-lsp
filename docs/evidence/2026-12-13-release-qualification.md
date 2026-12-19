@@ -921,11 +921,60 @@ unittest hook and three-platform CI are explicit in project-owned `AGENTS.md`.
 The starter's optional parallel verifier and canonical workflow are outside
 this maintenance scope. The product uses its existing project-owned gate.
 
-Fast-forward `release/0.5.0` to the reconciled starter maintenance commit
-and qualify a replacement artifact set under ADR-0001. The selected product
-scope stays at 0.5.0. The starter update affects packaged guidance and
-provenance, so qualify the replacement's exact bytes. Maintainer acceptance
-and publication follow the existing release gate.
+### Accepted 0.5.0 candidate
+
+The maintainer accepted the 0.5.0 increment on December 19, 2026, after review
+of commit `3bfda53fcde4456207d1a0e701240ef018f4631b` and manifest SHA-256
+`96fcd24562bf183f91fbfa25578dce2db9a9512fbc0b1cb3fbd6c4556e6daf91`.
+`release/0.5.0` and `maintenance/gzlite-0.28.1` pointed to that commit.
+Product CI passed on Linux, macOS, and Windows, and docs CI passed. The
+retained artifacts matched a clean rebuild byte for byte. Separate installs
+of the 0.4.0 and 0.5.0 wheels matched all nine schemas and seven read results.
+The candidate retrieved both 0.4.0 mutation receipts without writing source.
+The native Codex app-server smoke test passed with the retained wheel.
+[Product CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50546771905) ·
+[Docs CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50546771880) ·
+[Retained artifacts](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50546770620/artifacts/17333700559)
+
+The wheel SHA-256 is
+`0a16fb37588ef09ac27b731f03f0384fa8dc3eea15c22ca4f21641d9da7db9d0`.
+The sdist SHA-256 is
+`c12c2838597af074d47003a0dbba622d7c93796392f4eda4fa07bb2442493558`.
+The retained artifact expires March 19, 2027. The maintainer separately
+authorized publication on December 19, 2026.
+
+### Verified 0.5.0 publication
+
+The remote annotated tag `v0.5.0` peels to
+`3bfda53fcde4456207d1a0e701240ef018f4631b`. Exact product and docs CI passed
+on `main` and on the tag. The protected GitHub and PyPI jobs published the
+accepted artifacts on December 19, 2026. Independent downloads from both
+channels matched the wheel and source archive byte for byte. The GitHub
+release manifest matched the accepted digest.
+[Promotion](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50550360972) ·
+[Product CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50550361151) ·
+[Tagged product CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50550360246) ·
+[Docs CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50550360849) ·
+[Tagged docs CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50550360213) ·
+[GitHub release](https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.5.0) ·
+[PyPI](https://pypi.org/project/gz-mcp-lsp/0.5.0/)
+
+The PyPI release API exposed the files before the simple install index did.
+A retry after index propagation installed 0.5.0 and MCP SDK 2.4.0 from PyPI
+in a clean, outside-checkout CPython 3.14.11 environment. With separately
+installed ty 1.5.0, Codex CLI 0.179.0 app-server discovered all nine tools,
+resolved the quickstart definition to `shared.py` at 0:4, returned a redacted
+`SOURCE_UNAVAILABLE` error and closed cleanly at EOF. Source and user Codex
+configuration hashes matched before and after the probe.
+
+The protected GitHub Pages deployment passed. The public quickstart served
+the 0.5.0 and ty 1.5.0 install pins and the landing page linked the tagged
+manual. Read the Docs still served 0.4.0 on `stable`, and the `v0.5.0` quickstart
+returned HTTP 404. A signed-in project build of `latest` is pending to sync
+the tag and queue the tagged and stable manuals.
+[Pages deployment](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50550524945) ·
+[Public quickstart](https://tvproductions.github.io/gz-mcp-lsp/quickstart/) ·
+[Read the Docs builds](https://app.readthedocs.org/projects/gz-mcp-lsp/builds/)
 
 ## Patch release — 0.2.3
 

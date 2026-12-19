@@ -2,12 +2,11 @@
 
 ## Resume point
 
-Finish Read the Docs delivery for 0.3.0. The tagged manual returned HTTP 404
-and the stable quickstart still showed 0.2.4 at the December 19 check. An
-authenticated project owner can trigger a build to sync the tag, activate
-`v0.3.0` if needed, and verify that the tagged and stable manuals serve the
-0.3.0 quickstart from the release commit.
-[Read the Docs builds](https://app.readthedocs.org/projects/gz-mcp-lsp/builds/)
+Read the Docs delivery for 0.3.0 is verified. The next planned work is the
+0.4.0 write-authority and legacy receipt recovery release. Reconcile that
+scope against the published 0.3.0 baseline before starting qualification.
+[Publication record](evidence/2026-12-13-release-qualification.md#verified-030-publication) ·
+[Roadmap](../ROADMAP.md#minor-releases-toward-100)
 
 ## December 19 post-publication save point
 

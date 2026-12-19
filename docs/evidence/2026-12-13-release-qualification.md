@@ -575,11 +575,16 @@ served the 0.3.0 and ty 1.5.0 install commands.
 [Pages deployment](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50507688998) ·
 [Public quickstart](https://tvproductions.github.io/gz-mcp-lsp/quickstart/)
 
-Read the Docs delivery remains open. The project API returned no `v0.3.0`
-version, and its most recent tagged and stable builds still identify 0.2.4.
-The project owner needs to trigger a build to sync the tag, activate
-`v0.3.0` if needed, and verify the tagged and stable manuals.
-[Read the Docs project](https://app.readthedocs.org/projects/gz-mcp-lsp/)
+The initial Read the Docs check returned HTTP 404 for `v0.3.0` and served
+0.2.4 at `stable`. On December 19, a signed-in rebuild of `latest` synced
+the tag and automatically queued the tagged and stable builds. Both passed
+on `ae49f5ce3b9590e20bab6f3adaa3bc2654c12dae`. Both public quickstarts
+returned HTTP 200 and showed the 0.3.0 and ty 1.5.0 install commands.
+[Tag sync build](https://app.readthedocs.org/projects/gz-mcp-lsp/builds/36783424/) ·
+[Tagged build](https://app.readthedocs.org/projects/gz-mcp-lsp/builds/36783426/) ·
+[Stable build](https://app.readthedocs.org/projects/gz-mcp-lsp/builds/36783425/) ·
+[Tagged quickstart](https://gz-mcp-lsp.readthedocs.io/en/v0.3.0/quickstart/) ·
+[Stable quickstart](https://gz-mcp-lsp.readthedocs.io/en/stable/quickstart/)
 
 ## December 19 write-authority development replay
 

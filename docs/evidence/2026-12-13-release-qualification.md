@@ -647,8 +647,8 @@ authorized tool (`1.0-28`). Document the same-tool workflow and replay it
 (`1.0-30`). Preserve default read-only operation, the request schema,
 support for paths with spaces and the POSIX write boundary. The development
 implementation is `03d4241f1f3f526e5645c0407d007c4256392f24`. Its eight-case
-legacy replay passed on Linux and macOS. Exact-candidate verification remains
-required after porting it onto the published baseline.
+legacy replay passed on Linux and macOS. The exact-candidate verification
+below covers the port onto the published baseline.
 
 Qualify a source-independent artifact through product and docs CI, the existing
 engineering gates, and installed macOS and Linux replay against published
@@ -658,6 +658,74 @@ zero source writes on rejected apply or receipt lookup, and the package,
 lock, MCP and LSP version mirrors. Typed outcomes, broader semantic comparison,
 freshness/lifecycle qualification and expanded native host support belong to
 later roadmap releases. The 0.4.0 candidate is unpublished.
+
+### 0.4.0 candidate verification
+
+The candidate is `8956682eb0a4ff139b949daa4dbdaf3b05310727` on
+`release/0.4.0`. Package metadata, lock metadata and the MCP and LSP version
+mirrors agree on 0.4.0. The locked graph changed only in the project version.
+On December 19, all 113 locked registry selections matched PyPI's current
+versions. Python standalone build 20261215 and GZ Lite 0.27.0, gz-skills
+0.16.3 and Superpowers 7.1.0 matched their current upstream releases.
+Candidate preparation used uv 0.14.0 and managed CPython 3.14.11. A strict
+OSV audit checked 115 exact registry and build-tool selections and reported
+zero findings and zero skips.
+
+All four commit hooks passed. Both local strict documentation builds, the
+source-independent build and isolated distribution verification passed.
+The 59 focused tests, 29 engineering utility tests, four import contracts,
+deptry, C901, qualified cognitive check and Lizard passed. Cognitive scored
+684 functions at maximum 15. Lizard scored 737 at maximum 20.
+Exact-commit hosted product and docs CI passed. Each product lane ran 221
+tests. Linux and macOS each skipped one Windows-only control. Windows skipped
+39 POSIX write and recovery cases and ran its mutation denial controls.
+[Product CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50517682034) ·
+[Docs CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50517681946)
+
+The artifact build and rehearsal passed. The downloaded archive matched the
+digest from the run's artifact metadata. The manifest verified the candidate
+commit and both files. Both files matched a clean local build from the exact
+candidate revision. The retained set expires March 19, 2027.
+[Artifact rehearsal](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50517683176) ·
+[Retained artifact](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50517683176/artifacts/17321586702)
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `gz_mcp_lsp-0.4.0-py3-none-any.whl` | `8dbfa2366075f612c158fae77227ee7133f4172d183908d0b5c1818d527a1e54` |
+| `gz_mcp_lsp-0.4.0.tar.gz` | `7a146b99596b1333eafff475a004a5b1d32098588d16359192918e6d903c10b1` |
+| `release-manifest.json` | `02b618cc39c7af37dd3fe01bcf5db565c2387fb008643de2aee18391bb42608c` |
+
+An isolated macOS arm64 install of the verified wheel reported MCP server
+version 0.4.0 and listed all nine tools. The installed replay passed ten cases
+for each published baseline, 0.2.4 and 0.3.0. It covered both tools' verified
+legacy receipts, wrong-tool denial, same-tool retry before and after restart,
+rollback, completed commit recovery, disabled startup, corrupt and conflicting
+state, and preview expiry. The disposable fixture checked exact file bytes,
+modes, identities and modification times for retries and denials. Baselines
+used their locked MCP dependencies and ty versions (1.4.0 for 0.2.4 and 1.5.0
+for 0.3.0). The candidate used MCP 2.4.0 and ty 1.5.0.
+
+The same wheel and ten cases per published baseline passed on Ubuntu 24.04
+x86_64 with kernel 6.8.0-155-generic, an ext4 guest filesystem, and QEMU
+11.2.0. Both platforms used uv 0.14.0, managed CPython 3.14.11 and separate
+runtime-only and ty environments outside the checkout. The candidate wheel
+hash matched the retained artifact on both platforms.
+
+Native Codex CLI 0.179.0 with gpt-6.2-sol discovered the nine tools and
+resolved the quickstart definition from the installed candidate. A fresh
+trial exercised programmatic approval of rename preview and apply, verified
+the exact changed bytes, and retrieved the same receipt through the originating
+tool without changing the bytes, inode or modification time. The first trial
+verified a declined apply preserved the workspace. The model then declined to
+attempt the requested wrong-tool call after that denial. Wrong-tool execution
+is covered by the installed MCP replay. The probe preserved the user Codex
+configuration.
+
+The maintainer accepted `8956682` and authorized publication of 0.4.0 on
+December 19. Publication preflight then found that the bundled README and
+the versioned quickstart still instructed readers to install 0.3.0. Correct
+those publication inputs and verify a replacement artifact set before
+tagging. The latest published release remains 0.3.0.
 
 ## Patch release — 0.2.3
 

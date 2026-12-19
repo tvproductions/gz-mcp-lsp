@@ -2,10 +2,11 @@
 
 ## Resume point
 
-The pending 0.4.0 release covers write authority and legacy receipt recovery.
-Qualify the installed candidate against the published 0.3.0 baseline and
-the 0.2.4 legacy recovery corpus on macOS and Linux.
-[Candidate scope](evidence/2026-12-13-release-qualification.md#040-candidate-scope) ·
+Prepare the replacement 0.4.0 candidate with corrected install instructions.
+The maintainer accepted `8956682eb0a4ff139b949daa4dbdaf3b05310727` and authorized
+publication before the preflight found stale 0.3.0 instructions. Verify the
+replacement artifact set and obtain acceptance of its exact revision.
+[Candidate verification](evidence/2026-12-13-release-qualification.md#040-candidate-verification) ·
 [Roadmap](../ROADMAP.md#minor-releases-toward-100)
 
 ## December 19 post-publication save point

@@ -7,10 +7,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
-      READTHEDOCS_CANONICAL_URL: http://127.0.0.1:8000/en/v0.3.0/
       GZ_MCP_LSP_PAGES_URL: http://127.0.0.1:8000/gz-mcp-lsp/
-      GZ_MCP_LSP_MANUAL_URL: http://127.0.0.1:8000/en/v0.3.0/
-      GZ_MCP_LSP_PAGES_TITLE: gz-mcp-lsp 0.3.0
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
@@ -19,6 +16,13 @@ jobs:
           python-version: '3.14.11'
           enable-cache: false
       - run: uv sync --locked --only-group docs
+      - name: Set versioned documentation inputs
+        run: |
+          version=$(uv run --locked --only-group docs python -c 'import tomllib; from pathlib import Path; print(tomllib.loads(Path("pyproject.toml").read_text())["project"]["version"])')
+          printf 'PACKAGE_VERSION=%s\n' "$version" >> "$GITHUB_ENV"
+          printf 'READTHEDOCS_CANONICAL_URL=http://127.0.0.1:8000/en/v%s/\n' "$version" >> "$GITHUB_ENV"
+          printf 'GZ_MCP_LSP_MANUAL_URL=http://127.0.0.1:8000/en/v%s/\n' "$version" >> "$GITHUB_ENV"
+          printf 'GZ_MCP_LSP_PAGES_TITLE=gz-mcp-lsp %s\n' "$version" >> "$GITHUB_ENV"
       - run: uv run --locked --only-group docs mkdocs build --strict -f mkdocs.yml -d dist/manual
       - run: uv run --locked --only-group docs mkdocs build --strict -f mkdocs.pages.yml -d dist/pages
       - name: Check release navigation and the two site scopes
@@ -29,3 +33,6 @@ jobs:
           test ! -e dist/pages/tools/index.html
           grep -Fq -- "$GZ_MCP_LSP_MANUAL_URL" dist/pages/index.html
           grep -Fq -- "$GZ_MCP_LSP_PAGES_TITLE" dist/pages/index.html
+          grep -Fq -- "gz-mcp-lsp==$PACKAGE_VERSION" README.md
+          grep -Fq -- "gz-mcp-lsp==$PACKAGE_VERSION" dist/manual/quickstart/index.html
+          grep -Fq -- "gz-mcp-lsp==$PACKAGE_VERSION" dist/pages/quickstart/index.html

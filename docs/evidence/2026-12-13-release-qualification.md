@@ -361,21 +361,19 @@ certificate behavior. The four upstream `urllib3` advisory ranges still
 identify 2.8.1 as the fix. Recheck the rebuilt hygiene graph with upstream
 advisory evidence and the universal audit.
 
-**Starter reconciliation is open.** GZ Lite 0.27.0 resolves to
+**Starter preview at scope review.** GZ Lite 0.27.0 resolves to
 `6d6b8bedf0e09e62d25f59578e495f25b7ba2727`. Its ordinary freshen preview
 proposes six writes, including backups of the current managed files, and
 would move gz-skills discovery from the independent project catalog to the
 bundled source. The private three-way preview and status check stopped on
-the adapted Codex configuration. Preserve the independent source and
-project-only discovery in any reconciled preview. The target also requires
+the adapted Codex configuration. The target also requires
 routine Ruff `N` and project-owned unittest checks for package layout and
 direct runtime declarations. The maintainer directed the project to follow
 GZ Lite's engineering requirements, including routine Ruff `N`.
 [Project instructions](../../AGENTS.md) and [Ruff configuration](../../pyproject.toml)
 now reflect that decision. Complete the layout and declaration checks and
-carry forward the established path-with-spaces contract. The current
-GZ Lite 0.23.0 binding stays in place until a reconciled 0.27.0 preview has
-an approved fingerprint.
+carry forward the established path-with-spaces contract. At scope review,
+the GZ Lite 0.23.0 binding was retained pending an approved preview.
 [GZ Lite release](https://github.com/tvproductions/gzlite/releases/tag/v0.27.0) ·
 [Naming and layout rollout](https://github.com/tvproductions/gzlite/blob/6d6b8bedf0e09e62d25f59578e495f25b7ba2727/docs/superpowers/specs/2026-12-17-mandatory-adopter-naming-layout-design.md)
 
@@ -440,7 +438,7 @@ and still checks malformed input and discovery failures.
 
 ### 0.3.0 candidate verification
 
-The candidate is `5927abf283b3976cc5db0322d96208833481cfad` from
+The pre-maintenance candidate was `5927abf283b3976cc5db0322d96208833481cfad` from
 `release/0.3.0`. The normal commit hooks, source-independent build, isolated
 distribution check and both strict documentation builds passed. Exact-commit
 CI ran 209 tests per lane with zero failures. Linux and macOS each skipped a
@@ -489,8 +487,59 @@ advisory disposition under project policy.
 Strict release acceptance remains blocked by the freshness and advisory
 findings above.
 The maintainer has yet to accept the candidate or authorize publication.
-The artifact expires March 18, 2027. Any changed candidate inputs must be
-requalified under the release sequence before acceptance.
+The artifact expires March 18, 2027. The refreshed candidate below supersedes
+this artifact set for acceptance.
+
+### Refreshed 0.3.0 candidate
+
+The reviewed candidate is `ae49f5ce3b9590e20bab6f3adaa3bc2654c12dae` on
+`release/0.3.0`, verified on December 19, 2026. The candidate commit matched
+the remote branch tip at qualification. The retained GitHub Actions artifact
+expires March 19, 2027. Local source-independent builds from the exact committed
+tree produced byte-identical wheel and sdist files. The downloaded hosted
+manifest was checked against the digest from the rehearsal job, and the
+manifest verified the commit and both package hashes.
+[Candidate build and rehearsal](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50504572241) ·
+[Retained artifact](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50504572241/artifacts/17316451774)
+
+| Input or artifact | SHA-256 |
+| --- | --- |
+| `uv.lock` | `2fa9e9890e6f3f793dff5d3333f1d0744f94e69174a61d141f213cee3df49c45` |
+| `release-manifest.json` | `1be37428b006038011cb2b7be90192eb7b4392eed465c3960bdbde5f59300404` |
+| `gz_mcp_lsp-0.3.0-py3-none-any.whl` | `8e4f6538d3dfb506d15c4e2d30cb1b1da990c967247e45256a952c4e04ea8bbc` |
+| `gz_mcp_lsp-0.3.0.tar.gz` | `a25f2d74a659136b6e39cdb7a165ffc59c2add408177260ca01299b91e61c8f0` |
+
+All four local commit hooks passed. The first pre-commit run had green
+unittest assertions but rejected concurrent worktree changes during the
+starter migration. The settled commit passed all hooks. Hosted product CI
+passed on Linux x86_64, macOS arm64 and Windows AMD64. Each job reported
+213 tests including skips. Linux and macOS each skipped the Windows-only
+case. Windows skipped 32 POSIX write and recovery cases and ran its denial
+controls. Both strict documentation builds passed on the same commit.
+C901, qualified cognitive scoring, Lizard, the 29 utility tests, four
+import contracts and deptry passed. The seven updated runtime packages
+retained their previous installed license classifications.
+[Product CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50504570997) ·
+[Docs CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50504571053)
+
+The hosted wheel passed an isolated installation and side-by-side replay
+against the published 0.2.4 wheel. The prior wheel used MCP 2.3.0 and
+ty 1.4.0. The candidate used MCP 2.4.0 and ty 1.5.0. The installed
+comparison checked all nine tools and annotations, read request rules,
+the two mutation request branches, disabled mutation results, exact
+authorized edit and rename bytes and modes, and a fresh definition. The
+first schema comparison exposed removal of SDK-generated display titles
+from the read schemas. The recheck excluded only the JSON Schema title
+annotations and matched the remaining schemas. Real ty previews returned
+null document versions. The controlled explicit-version check returned
+version 1 and rejected version 2 on both wheels without modifying source.
+
+Native Codex CLI 0.179.0 with gpt-6.2-sol on macOS arm64 discovered all
+nine tools from the hosted wheel. A model-driven definition matched the
+quickstart fixture. A programmatically approved rename preview returned
+both target version fields and preserved source. User Codex configuration
+hashes matched before and after. The exact candidate awaits maintainer
+acceptance. Publication requires separate authorization.
 
 ## December 19 write-authority development replay
 

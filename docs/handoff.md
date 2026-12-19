@@ -2,15 +2,28 @@
 
 ## Resume point
 
-Resume on `release/0.3.0` with the
-[refreshed maintenance inputs](evidence/2026-12-13-release-qualification.md#030-maintenance-execution).
-The dependency, toolchain and GitHub Action refresh includes the hygiene-only
-`urllib3` fix. The approved GZ Lite 0.27.0 migration verified project-scoped
-Codex discovery. Routine Ruff includes `N` and the existing unittest hook
-checks the standalone layout and direct runtime declarations. Requalify
-the updated artifacts under the
-[0.3.0 release sequence](../ROADMAP.md#qualify-and-release-030). Candidate
-acceptance and publication each require explicit authorization.
+The refreshed 0.3.0 candidate at
+`ae49f5ce3b9590e20bab6f3adaa3bc2654c12dae` completed the qualification stage.
+The engineering gate, three-platform CI, docs builds, artifact rehearsal,
+installed compatibility and native macOS Codex smoke passed. The
+[candidate record](evidence/2026-12-13-release-qualification.md#refreshed-030-candidate)
+identifies the exact artifacts and their digests. The current published
+version is 0.2.4. The next step is explicit acceptance of this candidate.
+Publication requires separate authorization.
+
+## December 19 release save point
+
+Observed at 15:28 UTC on `release/0.3.0`. Local HEAD and the remote branch
+were both at `ae49f5ce3b9590e20bab6f3adaa3bc2654c12dae` before the handoff
+sync. The worktree held the release evidence and handoff edits.
+Use the retained artifact from run `50504572241` for the acceptance
+decision. Its manifest SHA-256 is
+`1be37428b006038011cb2b7be90192eb7b4392eed465c3960bdbde5f59300404`.
+The artifact expires March 19, 2027. Verify the manifest against the
+candidate commit and review its test evidence before accepting those
+exact bytes.
+[Retained artifact](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50504572241/artifacts/17316451774) ·
+[Artifact provenance procedure](decisions/ADR-0001-001-release-artifact-provenance.md)
 
 The following write-authority minor has a passing
 [Linux and macOS development replay](evidence/2026-12-13-release-qualification.md#december-19-write-authority-development-replay)

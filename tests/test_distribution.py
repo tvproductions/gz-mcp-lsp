@@ -153,4 +153,4 @@ class DistributionGuardTests(unittest.TestCase):
                     names.append(extra_source_file)
                 for name in names:
                     archive.addfile(tarfile.TarInfo(name), io.BytesIO())
-            verify_archives(wheel, sdist, "0.1.0")
+            verify_archives(wheel, sdist, "0.1.0", "2.3.0")

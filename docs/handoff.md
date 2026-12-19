@@ -2,13 +2,20 @@
 
 ## Resume point
 
-Release work is paused on `release/0.3.0`. When the maintainer resumes it,
-start with the [freshness and advisory findings](evidence/2026-12-13-release-qualification.md#030-candidate-scope).
-Resolve the maintenance scope before changing candidate inputs. The 19 stale
-package and tool selections, newer GZ Lite release and four upstream advisories
-for the hygiene-only `urllib3==2.8.0` pin block strict acceptance. Requalify any
-changed inputs under the [0.3.0 release sequence](../ROADMAP.md#qualify-and-release-030).
-Candidate acceptance and publication each require explicit authorization.
+Resume on `release/0.3.0` with the
+[refreshed maintenance inputs](evidence/2026-12-13-release-qualification.md#030-maintenance-execution).
+The dependency, toolchain and GitHub Action refresh includes the hygiene-only
+`urllib3` fix. The approved GZ Lite 0.27.0 migration verified project-scoped
+Codex discovery. Routine Ruff includes `N` and the existing unittest hook
+checks the standalone layout and direct runtime declarations. Requalify
+the updated artifacts under the
+[0.3.0 release sequence](../ROADMAP.md#qualify-and-release-030). Candidate
+acceptance and publication each require explicit authorization.
+
+The following write-authority minor has a passing
+[Linux and macOS development replay](evidence/2026-12-13-release-qualification.md#december-19-write-authority-development-replay)
+for `1.0-28`. Carry the 0.2.4 receipt and interrupted-state cases forward
+to exact-candidate Linux and macOS qualification.
 
 ## December 18 save point
 

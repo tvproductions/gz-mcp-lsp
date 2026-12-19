@@ -37,7 +37,7 @@ No private source or project data in this public repository.
 ## Engineering and configuration
 
 Python 3.14 family; exact verified managed patch 3.14.11 in `.python-version` and CI.
-uv >=0.13.6 (CI pins 0.13.15), project-owned lock, src packaging and uv_build.
+uv >=0.13.6 (CI pins 0.14.0), project-owned lock, src packaging and uv_build.
 Centralize Python/tool metadata in pyproject.toml. Application settings will be project-owned JSON;
 **no environment-variable-based application configuration**. This explicit product
 rule overrides inherited suggestions for environment overrides. Native host config
@@ -46,7 +46,8 @@ Preserve the existing product path contract, including supported workspace paths
 containing spaces. Apply the new starter's application guidance to future
 decisions under the approved product specification.
 
-Preserve routine Ruff selection E4/E7/E9/F/I/UP/B/SIM/RUF and ceilings: C901 20,
+Apply the GZ Lite Ruff naming requirement in the routine check alongside
+E4/E7/E9/F/I/UP/B/SIM/RUF. Preserve ceilings: C901 20,
 qualified cognitive 15, Lizard function/module/overall 20. C901 and deeper checks
 remain outside routine hooks/CI. Use locked `gz-mindload` for cognitive scoring;
 complexipy remains a comparison tool.

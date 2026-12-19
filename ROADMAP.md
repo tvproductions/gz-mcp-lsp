@@ -19,8 +19,11 @@ passed on `4c32c69`. [Local status](docs/handoff.md#resume-point)
 
 ### Qualify and release 0.3.0
 
-1. Finish the versioned install examples and review the complete candidate
-   diff against the published baseline and the selected slice.
+1. Complete the [selected dependency and toolchain maintenance](docs/evidence/2026-12-13-release-qualification.md#december-19-maintenance-scope)
+   in a separately reviewed change. Finish the GZ Lite layout and declaration
+   checks and reconcile the Codex configuration before strict acceptance.
+   Review the full candidate diff and its versioned install examples against
+   the published baseline.
 2. Identify the exact commit and rehearse delivery. Retain the wheel, sdist and
    manifest with their digests. Check that the artifacts install outside the
    source checkout and that both strict docs builds pass.
@@ -66,9 +69,8 @@ Qualify each selected bundle on its exact candidate using the existing
 release gates. Carry the original 0.2.4 compatibility and recovery corpus
 into the stable release checks alongside the then-published baseline.
 
-The separate 0.2.5 maintenance patch is saved in the stash on
-`maintenance/gzlite-0.25.0`. Its order relative to the minor releases is a
-separate decision.
+The 0.2.5 maintenance proposal is superseded for release sequencing. Its
+stash remains available as evidence for the maintenance selected for 0.3.0.
 
 ## 1.0.0 stable contract
 

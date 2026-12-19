@@ -21,26 +21,26 @@ enabled = false
 enabled = false
 
 
-[marketplaces."gzlite-0-23-0"]
-source_type = "git"
-source = "https://github.com/tvproductions/gzlite.git"
-ref = "30427c5581e51d98cb6811907b911dd8a189d034"
-
-[plugins."superpowers@gzlite-0-23-0"]
-enabled = true
-
-[plugins."superpowers-backplane@gzlite-0-23-0"]
-enabled = false
-
-[plugins."gz-skills@gzlite-0-23-0"]
-enabled = false
-
-[plugins."gzlite@gzlite-0-23-0"]
-enabled = true
-
 [marketplaces."gz-mcp-lsp"]
 source_type = "local"
 source = "."
 
 [plugins."gz-skills@gz-mcp-lsp"]
+enabled = false
+
+[marketplaces."gzlite-0-27-0"]
+source_type = "git"
+source = "https://github.com/tvproductions/gzlite.git"
+ref = "6d6b8bedf0e09e62d25f59578e495f25b7ba2727"
+
+[plugins."superpowers@gzlite-0-27-0"]
+enabled = true
+
+[plugins."superpowers-backplane@gzlite-0-27-0"]
+enabled = false
+
+[plugins."gz-skills@gzlite-0-27-0"]
+enabled = true
+
+[plugins."gzlite@gzlite-0-27-0"]
 enabled = true

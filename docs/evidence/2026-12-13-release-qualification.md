@@ -280,9 +280,8 @@ existing preview and apply branches for both mutation tools. Rename previews
 add ty's requested `document_version`, and the existing snapshot version
 keeps its meaning. Documented valid requests, JSON settings and recovery
 formats remain compatible. Package, lock, MCP, LSP and installation examples
-agree on 0.3.0. The originating-tool write authority and legacy receipt policy,
-later stable-contract obligations and the stashed maintenance patch remain
-future work.
+agree on 0.3.0. The originating-tool write authority, legacy receipt policy
+and later stable-contract obligations remain future work.
 
 The release requires the existing engineering gates, exact-commit product and
 documentation CI, a retained wheel, sdist and manifest under
@@ -301,10 +300,9 @@ The December 18 freshness review checked 115 PyPI dependency and tool
 selections. Newer stable releases exist for 19 selections, including uv and
 uv_build 0.14.0 and ty 1.5.0. GZ Lite 0.27.0 is newer than the adopted 0.23.0.
 Managed CPython 3.14.11 remains the latest release in the selected family.
-The maintainer owns disposition of the stale selections before strict release
-acceptance. Revisit them in the next maintenance decision, then qualify any
-changed candidate inputs. The OSV dependency audit returned zero findings
-across 115 exact selections, with zero skips.
+The [December 19 scope](#december-19-maintenance-scope) records the refresh
+selected for 0.3.0. The OSV dependency audit returned zero findings across
+115 exact selections, with zero skips.
 [uv](https://github.com/astral-sh/uv/releases/tag/0.14.0) ·
 [ty](https://github.com/astral-sh/ty/releases/tag/1.5.0) ·
 [GZ Lite](https://github.com/tvproductions/gzlite/releases/tag/v0.27.0)
@@ -320,6 +318,125 @@ the empty audit result.
 [GHSA-8qhf-47q9-4g2j](https://github.com/urllib3/urllib3/security/advisories/GHSA-8qhf-47q9-4g2j) ·
 [GHSA-3964-798m-7ccq](https://github.com/urllib3/urllib3/security/advisories/GHSA-3964-798m-7ccq) ·
 [GHSA-c576-wqhc-7pm8](https://github.com/urllib3/urllib3/security/advisories/GHSA-c576-wqhc-7pm8)
+
+### December 19 maintenance scope
+
+The published baseline remains **0.2.4** at `b959bbec2f81b5ce146234fb4f8d3436331cb07d`.
+The pending **0.3.0 minor** retains the approved installed-interface scope
+from `1.0-01` and `1.0-04` through `1.0-06`. Include the compatible
+dependency, toolchain and automation refresh as a separately reviewed change
+in that release. The product version mirrors still agree on 0.3.0. Use
+stash `90b31c4` to reuse compatibility findings and prior checks. Its
+December 15 versions and verification apply to that earlier input set. The
+proposed 0.2.5 publication is superseded by this release sequence.
+
+The December 19 review covered 113 resolved PyPI packages across runtime,
+development, docs, and hygiene, plus uv and its build backend. It found
+22 newer stable selections whose distribution metadata allows Python
+3.14.11. The table records the targets at review time. Regenerate the lock
+with uv and verify the selected distributions and effective resolutions on
+the supported platforms.
+
+| Surface | Current → maintenance target | Official sources |
+| --- | --- | --- |
+| MCP runtime | `mcp` and `mcp-types` 2.3.0 → 2.4.0, `opentelemetry-api` 1.46.1 → 1.46.2, `python-multipart` 0.0.34 → 0.0.37 | [SDK release](https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.4.0) · [mcp-types](https://pypi.org/project/mcp-types/2.4.0/) · [OpenTelemetry](https://pypi.org/project/opentelemetry-api/1.46.2/) · [python-multipart](https://pypi.org/project/python-multipart/0.0.37/) |
+| MCP runtime, HTTP dependencies | `sse-starlette` 3.8.0 → 4.0.1, `starlette` 1.10.0 → 1.11.2, `uvicorn` 0.56.0 → 0.58.0 | [SSE major release](https://github.com/sysid/sse-starlette/releases/tag/v4.0.0) · [SSE patch](https://github.com/sysid/sse-starlette/releases/tag/v4.0.1) · [Starlette](https://pypi.org/project/starlette/1.11.2/) · [Uvicorn](https://pypi.org/project/uvicorn/0.58.0/) |
+| Environment and shared tooling | `filelock` 4.5.3 → 4.7.0, `platformdirs` 4.14.10 → 4.16.0, `python-discovery` 1.9.12 → 1.9.15, `PyYAML` 6.0.4 → 6.0.5, `virtualenv` 21.17.5 → 21.19.0 | [filelock](https://pypi.org/project/filelock/4.7.0/) · [platformdirs](https://pypi.org/project/platformdirs/4.16.0/) · [python-discovery](https://pypi.org/project/python-discovery/1.9.15/) · [PyYAML](https://pypi.org/project/PyYAML/6.0.5/) · [virtualenv](https://pypi.org/project/virtualenv/21.19.0/) |
+| Routine tools | Ruff 0.17.7 → 0.17.8, ty 1.4.0 → 1.5.0 | [Ruff](https://pypi.org/project/ruff/0.17.8/) · [ty](https://github.com/astral-sh/ty/releases/tag/1.5.0) |
+| Hygiene | `import-linter` 2.17 → 2.18, `lizard` 1.26.1 → 1.26.2, `markdown-it-py` 4.3.0 → 4.4.0, `multidict` 7.2.1 → 7.3.0, `pyparsing` 3.3.3 → 3.3.4, `urllib3` 2.8.0 → 2.8.1 | [Import Linter](https://pypi.org/project/import-linter/2.18/) · [Lizard](https://pypi.org/project/lizard/1.26.2/) · [markdown-it-py](https://pypi.org/project/markdown-it-py/4.4.0/) · [multidict](https://pypi.org/project/multidict/7.3.0/) · [pyparsing](https://pypi.org/project/pyparsing/3.3.4/) · [urllib3](https://github.com/urllib3/urllib3/releases/tag/2.8.1) |
+| Resolver and build | Reference uv and uv_build 0.13.15 → 0.14.0. Preserve the uv >=0.13.6 floor and verify it against the refreshed lock. | [uv release](https://github.com/astral-sh/uv/releases/tag/0.14.0) · [uv_build](https://pypi.org/project/uv-build/0.14.0/) |
+| Managed Python | Keep CPython 3.14.11 in the approved family. Move the immutable download metadata from build 20261211 to 20261215, as selected by the uv 0.14.0 source for Linux x86_64, macOS arm64 and Windows x86_64. | [Python releases](https://www.python.org/downloads/) · [uv metadata](https://github.com/astral-sh/uv/blob/5fa93ac02c84eea0a6dd6eb672562b94d79a75a6/crates/uv-python-managed/download-metadata.json) · [Managed build](https://github.com/astral-sh/python-build-standalone/releases/tag/20261215) |
+| GitHub Actions | Move `actions/upload-pages-artifact` v5.0.0 → v5.0.1 at `184611a949513b20f61dfa428290541c8711cfdf`. The six other action pins match their latest release commits. | [Pages upload action](https://github.com/actions/upload-pages-artifact/releases/tag/v5.0.1) |
+
+The MCP SDK release changes transport error types and adds optional protocol
+features. Exercise the existing stdio handshake, tool discovery, typed
+failures, cancellation and shutdown. Keep the official SDK as the sole
+direct product dependency. The SSE major changes HTTP close behavior. The
+installed stdio checks, package and license review cover its use as a runtime
+dependency. Verify both the ty checker and the actual ty server with 1.5.0,
+and use the verified server version in the installation examples. Update uv
+reference pins in CI and Read the Docs together. Verify package resolution,
+outside-checkout installs and builds with the new download size and
+certificate behavior. The four upstream `urllib3` advisory ranges still
+identify 2.8.1 as the fix. Recheck the rebuilt hygiene graph with upstream
+advisory evidence and the universal audit.
+
+**Starter reconciliation is open.** GZ Lite 0.27.0 resolves to
+`6d6b8bedf0e09e62d25f59578e495f25b7ba2727`. Its ordinary freshen preview
+proposes six writes, including backups of the current managed files, and
+would move gz-skills discovery from the independent project catalog to the
+bundled source. The private three-way preview and status check stopped on
+the adapted Codex configuration. Preserve the independent source and
+project-only discovery in any reconciled preview. The target also requires
+routine Ruff `N` and project-owned unittest checks for package layout and
+direct runtime declarations. The maintainer directed the project to follow
+GZ Lite's engineering requirements, including routine Ruff `N`.
+[Project instructions](../../AGENTS.md) and [Ruff configuration](../../pyproject.toml)
+now reflect that decision. Complete the layout and declaration checks and
+carry forward the established path-with-spaces contract. The current
+GZ Lite 0.23.0 binding stays in place until a reconciled 0.27.0 preview has
+an approved fingerprint.
+[GZ Lite release](https://github.com/tvproductions/gzlite/releases/tag/v0.27.0) ·
+[Naming and layout rollout](https://github.com/tvproductions/gzlite/blob/6d6b8bedf0e09e62d25f59578e495f25b7ba2727/docs/superpowers/specs/2026-12-17-mandatory-adopter-naming-layout-design.md)
+
+Superpowers 7.1.0 and independently selected gz-skills 0.16.3 match their
+published commits. Backplane 0.4.0 remains disabled. Codex CLI 0.179.0 is
+current and is the prior native candidate's tested host. Confirm project
+skill discovery and installed product behavior separately on the reviewed
+inputs. Keep the write-authority slice, typed outcome expansion, optional
+starter verifier and mutable docs preview outside this maintenance change.
+[Component lock](../../.gzlite/bundle.lock.json) ·
+[Codex release](https://github.com/openai/codex/releases/tag/rust-v0.179.0)
+
+**Completion gate.** Review a reproducible lock and exact tool provenance
+with the project gate, deeper checks, advisory and license evidence, strict
+docs builds, and supported-platform CI. Then rehearse a new artifact set and
+repeat installed 0.2.4 compatibility and native Codex checks against it.
+The December 19 scope review recorded inputs and enabled Ruff `N`. The
+[execution record below](#030-maintenance-execution) tracks the approved
+migration and resulting evidence.
+
+### 0.3.0 maintenance execution
+
+The 22 scoped PyPI and tool upgrades, managed Python download metadata
+for build 20261215, and the Pages upload action update were applied. CPython
+remains 3.14.11. Build, CI and Read the Docs use uv 0.14.0. The refreshed
+lock resolved identically on repeat and also passed a locked check with
+the supported uv 0.13.6 floor. The strict universal OSV audit checked 115
+exact selections with zero findings and zero skips. The hygiene lock
+resolves `urllib3==2.8.1`, the patched version in all four upstream ranges.
+Product package, lock, MCP and LSP version mirrors remain 0.3.0.
+
+The maintainer approved GZ Lite fingerprint
+`6650096e3cd80ef3d3996992e9fdbc533582060e10166f676692a926c7b6dbfe`
+and project-scoped Codex preparation. The pinned 0.27.0 helper at
+`6d6b8bedf0e09e62d25f59578e495f25b7ba2727` applied it and verified fresh
+project and nested discovery. The same 37 skills were discovered, using
+the new catalog and the same gz-skills 0.16.3 and Superpowers 7.1.0
+component revisions. Backplane stayed disabled and the user Codex
+configuration hash matched before and after. The project-owned guide
+continues to link to immutable upstream sources. The established support
+for workspace paths with spaces remains a product compatibility exception.
+The project maintainer owns that exception and revisits it when the public
+path contract changes.
+
+The root Ruff configuration enables `N`. The existing unittest hook runs
+the standalone package layout and direct runtime declaration checks. The
+declaration tests check imports inside `TYPE_CHECKING`, and deliberately
+missing, unknown and malformed imports fail. The runtime's dynamic import
+is the standard-library `fcntl` on POSIX, exercised by installed mutation
+and recovery tests. The SDK wheel guard reads its reviewed exact pin from
+the project manifest.
+
+The Lizard 1.26.2 upgrade initially hit the review guard for 1.26.1. Both
+engines measured the same 720 function locations in 75 files. One nested
+test helper had a corrected qualified name and the same score, 3. All
+function scores and aggregate values matched. The reviewed guard now
+selects 1.26.2 with the same ceiling of 20.
+Lizard now measures the Unicode inline-suite fixture at the same score as
+its multiline equivalent. The qualification test records that improvement
+and still checks malformed input and discovery failures.
+[Lizard release](https://github.com/terryyin/lizard/releases/tag/1.26.2)
 
 ### 0.3.0 candidate verification
 
@@ -374,6 +491,51 @@ findings above.
 The maintainer has yet to accept the candidate or authorize publication.
 The artifact expires March 18, 2027. Any changed candidate inputs must be
 requalified under the release sequence before acceptance.
+
+## December 19 write-authority development replay
+
+The following minor is expected to be **0.4.0** after 0.3.0 ships. Its
+selected work binds applies and new receipt lookups to the originating tool
+and preserves verified legacy recovery under
+[`1.0-02`](../requirements/1.0/maintainer-review.md#decisions-for-formal-review)
+and the [roadmap](../../ROADMAP.md#minor-releases-toward-100). Published
+**0.2.4** at `b959bbec2f81b5ce146234fb4f8d3436331cb07d` remains the
+release baseline. The active 0.3.0 version and the stable branch's 1.0.0
+development identity are independent of this replay.
+
+The `1.0-28` development replay passed eight cases on Ubuntu 24.04.5 LTS,
+Linux x86_64 kernel `6.8.0-155-generic`, in a QEMU 11.2.0 guest. Workspace
+and private state used the guest's ext4 volume mounted
+`rw,relatime,discard,errors=remount-ro,commit=30`. The baseline and
+development CLIs were installed into separate runtime-only environments
+from the 0.2.4 runtime lock, with managed CPython 3.14.11 build 20261211,
+MCP 2.3.0, separately provisioned ty 1.4.0, and uv 0.13.15. Both imported
+from their installed environments. The Linux probe exited zero.
+
+The published wheel matched SHA-256
+`442e2d9f9c79b88a7db55cf846b9162fb340075ca3dfd9d0a81b10a728dd5d1b`.
+The development wheel was built with `uv build --no-sources` from
+`03d4241f1f3f526e5645c0407d007c4256392f24` and had SHA-256
+`ad47b6c7239828ee379a549bb64eee2e0accdb428723d5fb3629b3dc0e207766`.
+The installed 0.2.4 CLI produced the two live receipts. The tagged crash
+fixture ran against the installed 0.2.4 package for cases requiring an
+interrupted transaction. All source was synthetic and used canonical
+workspace paths with spaces. [Published wheel](https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.2.4)
+
+| 0.2.4 state | Development result |
+| --- | --- |
+| Committed edit and committed rename, each followed by later source changes | Each original receipt was available through both authorized tools with `semantic_state: "unchanged"`. Lookup preserved source bytes, file identity, modes and modification times. |
+| Interrupted file replacement and missing receipt after a durable commit | Startup restored the interrupted transaction and returned `rolled_back`. It completed the missing receipt for the committed transaction while preserving the committed files. Both outcomes were retrievable through either authorized tool. |
+| Interrupted transaction with disabled writes, corrupt journal, or conflicting source | Both tools returned `MUTATIONS_DISABLED` for disabled writes and `RECOVERY_REQUIRED` for corrupt or conflicting state. All three runs preserved source. Disabled startup also preserved the journal. |
+| Preview without apply | Both tools returned `PLAN_EXPIRED` after restart and preserved source. |
+
+The eight cases also passed on macOS arm64 using the same published wheel
+and development source, with uv 0.13.9. An earlier macOS harness attempt
+used the `/tmp` alias in request URIs and received `OUTSIDE_WORKSPACE`.
+The successful run used canonical paths. Keep the exact-candidate upgrade
+and same-tool replay, the remaining applicable write scenarios, and V6/V7
+qualification open. The 0.3.0 maintenance and acceptance sequence still
+precedes publication of the write-authority minor.
 
 ## Patch release — 0.2.3
 

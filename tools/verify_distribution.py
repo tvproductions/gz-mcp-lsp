@@ -29,7 +29,7 @@ def run(*command: str, cwd: Path) -> subprocess.CompletedProcess[str]:
     )
 
 
-def _verify_wheel(wheel: Path, version: str) -> None:
+def _verify_wheel(wheel: Path, version: str, sdk_version: str) -> None:
     with zipfile.ZipFile(wheel) as archive:
         names = archive.namelist()
         if "gz_mcp_lsp/py.typed" not in names:
@@ -56,13 +56,16 @@ def _verify_wheel(wheel: Path, version: str) -> None:
             raise ValueError("Unexpected distribution identity")
         requirements = message.get_all("Requires-Dist", [])
         normalized = [re.sub(r"\s+", "", item).lower() for item in requirements]
-        if len(normalized) != 1 or normalized[0] not in {"mcp==2.3.0", "mcp(==2.3.0)"}:
-            raise ValueError("Unexpected runtime dependencies; require exactly mcp==2.3.0")
+        if len(normalized) != 1 or normalized[0] not in {
+            f"mcp=={sdk_version}",
+            f"mcp(=={sdk_version})",
+        }:
+            raise ValueError(f"Unexpected runtime dependencies; require exactly mcp=={sdk_version}")
 
 
-def verify_archives(wheel: Path, sdist: Path, version: str) -> None:
+def verify_archives(wheel: Path, sdist: Path, version: str, sdk_version: str) -> None:
     """Reject wrong product identity, unintended dependencies and development leakage."""
-    _verify_wheel(wheel, version)
+    _verify_wheel(wheel, version, sdk_version)
     with tarfile.open(sdist) as archive:
         names = archive.getnames()
         for notice in ("LICENSE", "NOTICE"):
@@ -80,10 +83,15 @@ def verify_archives(wheel: Path, sdist: Path, version: str) -> None:
 def main() -> None:
     """Check metadata, archives and an isolated noneditable installed import."""
     metadata = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
-    version = metadata["project"]["version"]
+    project = metadata["project"]
+    version = project["version"]
+    dependencies = project["dependencies"]
+    if len(dependencies) != 1 or not re.fullmatch(r"mcp==[0-9]+\.[0-9]+\.[0-9]+", dependencies[0]):
+        raise ValueError("Declare exactly one pinned official MCP runtime dependency")
+    sdk_version = dependencies[0].removeprefix("mcp==")
     wheel = ROOT / "dist" / f"gz_mcp_lsp-{version}-py3-none-any.whl"
     sdist = ROOT / "dist" / f"gz_mcp_lsp-{version}.tar.gz"
-    verify_archives(wheel, sdist, version)
+    verify_archives(wheel, sdist, version, sdk_version)
     with tempfile.TemporaryDirectory(prefix="gz-mcp-lsp-wheel-") as temporary:
         directory = Path(temporary)
         environment = directory / "env"
@@ -120,7 +128,7 @@ def main() -> None:
         installed = json.loads(result.stdout)
         if installed["version"] != version:
             raise ValueError("Installed version differs from metadata")
-        if installed["sdk_version"] != "2.3.0":
+        if installed["sdk_version"] != sdk_version:
             raise ValueError("Installed SDK version differs from the reviewed requirement")
         if not Path(installed["origin"]).is_relative_to(environment):
             raise ValueError("Import did not originate from the clean environment")

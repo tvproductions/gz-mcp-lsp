@@ -114,10 +114,11 @@ class CountingTests(unittest.TestCase):
                 self.assertEqual(report["modules"], [])
                 self.assertIn(message, report["errors"][0]["message"])
 
-    def test_inline_suite_reports_unsupported_measurement(self):
+    def test_unicode_inline_suite(self):
         code, report = self.run_check({"a.py": "def café(x): assert x; return x\n"})
-        self.assertEqual(code, 2)
-        self.assertIn("discovery mismatch", report["errors"][0]["message"])
+        self.assertEqual(code, 0)
+        self.assertEqual(report["aggregate"]["functions"], 1)
+        self.assertEqual(report["aggregate"]["maximum"], 1)
 
     def test_unicode_multiline_suite(self):
         code, report = self.run_check({"a.py": "def café(x):\n    assert x\n    return x\n"})

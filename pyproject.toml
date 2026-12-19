@@ -7,7 +7,7 @@ requires-python = ">=3.14,<3.15"
 license = "MIT"
 license-files = ["LICENSE", "NOTICE"]
 dependencies = [
-    "mcp==2.3.0",
+    "mcp==2.4.0",
 ]
 
 [project.scripts]
@@ -19,13 +19,13 @@ Issues = "https://github.com/tvproductions/gz-mcp-lsp/issues"
 Releases = "https://github.com/tvproductions/gz-mcp-lsp/releases"
 
 [build-system]
-requires = ["uv_build==0.13.15"]
+requires = ["uv_build==0.14.0"]
 build-backend = "uv_build"
 
 [tool.uv]
 required-version = ">=0.13.6"
 python-preference = "only-managed"
-python-downloads-json-url = "https://raw.githubusercontent.com/astral-sh/uv/4beab086383cda16c11141168a697f9ef11197db/crates/uv-python-managed/download-metadata.json"
+python-downloads-json-url = "https://raw.githubusercontent.com/astral-sh/uv/5fa93ac02c84eea0a6dd6eb672562b94d79a75a6/crates/uv-python-managed/download-metadata.json"
 
 [tool.uv.build-backend]
 source-include = ["tests/**", "tools/**", "docs/**", "AGENTS.md", "AGENTS-gzlite.MD",
@@ -39,14 +39,14 @@ target-version = "py314"
 line-length = 100
 
 [tool.ruff.lint]
-select = ["E4", "E7", "E9", "F", "I", "UP", "B", "SIM", "RUF"]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B", "SIM", "RUF", "N"]
 
 # Routine tools and explicit on-demand analysis stay out of runtime dependencies.
 [dependency-groups]
 docs = ["mkdocs==1.6.1"]
 dev = [
-    "ruff==0.17.7",
-    "ty==1.4.0",
+    "ruff==0.17.8",
+    "ty==1.5.0",
     "pre-commit==4.7.0",
 ]
 hygiene = [
@@ -58,9 +58,9 @@ hygiene = [
     "coverage==7.18.0",
     "deptry==0.25.1",
     "gz-mindload==0.1.1",
-    "import-linter==2.17",
+    "import-linter==2.18",
     "interrogate==1.7.0",
-    "lizard==1.26.1",
+    "lizard==1.26.2",
     "pip-audit==2.10.1",
     "vulture==2.16",
 ]

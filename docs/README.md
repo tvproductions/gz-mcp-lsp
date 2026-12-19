@@ -58,11 +58,11 @@ removed from the product; they remain in the generated initial commit and the
 published starter. Use a separate released starter checkout for adoption commands.
 The [active workflow fragment](../AGENTS-gzlite.MD) and
 [bundle lock](../.gzlite/bundle.lock.json) identify the adopted GZ Lite release.
-The fragment uses project-maintained links to the locked starter revision.
-When reviewing a `gzlite freshen` preview that replaces the fragment, carry
-the links forward at the newly selected revision and verify their sections.
-Read its [workflow architecture](https://github.com/tvproductions/gzlite/blob/30427c5581e51d98cb6811907b911dd8a189d034/docs/architecture.md),
-[verification policy](https://github.com/tvproductions/gzlite/blob/30427c5581e51d98cb6811907b911dd8a189d034/docs/engineering/verification-policy.md)
-and [adoption workflow](https://github.com/tvproductions/gzlite/blob/30427c5581e51d98cb6811907b911dd8a189d034/docs/adoption-workflow.md)
+Resolve policy paths in the managed fragment against the locked starter
+revision. Keep project-specific guidance in [AGENTS.md](../AGENTS.md).
+Read its [workflow architecture](https://github.com/tvproductions/gzlite/blob/6d6b8bedf0e09e62d25f59578e495f25b7ba2727/docs/architecture.md),
+[verification policy](https://github.com/tvproductions/gzlite/blob/6d6b8bedf0e09e62d25f59578e495f25b7ba2727/docs/engineering/verification-policy.md)
+[adoption workflow](https://github.com/tvproductions/gzlite/blob/6d6b8bedf0e09e62d25f59578e495f25b7ba2727/docs/adoption-workflow.md)
+and [naming and layout policy](https://github.com/tvproductions/gzlite/blob/6d6b8bedf0e09e62d25f59578e495f25b7ba2727/docs/engineering/naming-and-layout.md)
 in the reviewed starter source. The copied adoption and update runbooks preserve
 the earlier starter's procedures.

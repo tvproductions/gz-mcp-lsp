@@ -10,11 +10,11 @@ it is not another skill or an implementation of their discovery/workflow logic.
 ## Current project selection
 
 The project selects gz-skills v0.16.3 at
-`d61f9805e63b261508f5507802e07bb3b18d658b` through the
-[`gz-mcp-lsp` Codex catalog](../.agents/plugins/marketplace.json). The bundle
-lock records this independent selection. The project configuration disables
-the gz-skills entry in GZ Lite v0.23.0's marketplace, which still selects v0.16.2.
-Superpowers and `gzl-update` continue to load through GZ Lite. A direct
+`d61f9805e63b261508f5507802e07bb3b18d658b` through the project-scoped
+`gzlite-0-27-0` Codex marketplace. The [bundle lock](../.gzlite/bundle.lock.json)
+records the component revision. The prior local catalog configuration is
+disabled to keep discovery on one source. Superpowers and `gzl-update` also
+load through GZ Lite. A direct
 dependency-update invocation requests completed updates. Explicit freshness
 reviews stay read-only.
 Git synchronization and product release publication follow their own authority.
@@ -23,32 +23,17 @@ describe the selected skills.
 
 ### Prepare a fresh Codex checkout
 
-With Codex CLI 0.177.4, trust the project in Codex and run the following from
-the root if `codex plugin list --marketplace gz-mcp-lsp --json` shows the plugin
-is missing. The named Git refresh uses a disposable snapshot of the reviewed
-catalog and stores the plugin in the native cache. The project then resolves
-the tracked catalog using its relative path.
+With Codex CLI 0.179.0, trust the project in Codex. If the verified project
+marketplace snapshot is missing, refresh only the named marketplace from the
+project root.
 
 ```sh
-catalog_dir=$(mktemp -d) &&
-  mkdir -p "$catalog_dir/.agents/plugins" &&
-  cp .agents/plugins/marketplace.json "$catalog_dir/.agents/plugins/" &&
-  git -C "$catalog_dir" init -q &&
-  git -C "$catalog_dir" add .agents/plugins/marketplace.json &&
-  git -C "$catalog_dir" -c user.name='gz-mcp-lsp catalog' \
-    -c user.email='catalog@example.invalid' commit -qm 'Snapshot the reviewed catalog' &&
-  catalog_ref=$(git -C "$catalog_dir" rev-parse HEAD) &&
-  codex plugin marketplace upgrade gz-mcp-lsp --json \
-    -c 'marketplaces.gz-mcp-lsp.source_type="git"' \
-    -c "marketplaces.gz-mcp-lsp.source=\"file://$catalog_dir\"" \
-    -c "marketplaces.gz-mcp-lsp.ref=\"$catalog_ref\""
+codex plugin marketplace upgrade gzlite-0-27-0 --json
 ```
 
 Check the installed version and SHA, then start a fresh Codex session and
-check that the skills load from `gz-skills@gz-mcp-lsp`. On a later GZ Lite
-freshen, review the component lock and both gz-skills activation entries
-together before switching discovery sources. `gzlite status` reports a
-default-activation conflict while the project overrides the bundled selection.
+check that the skills load from `gz-skills@gzlite-0-27-0`. Use the pinned
+GZ Lite update procedure for later marketplace changes.
 [Codex marketplace configuration](https://learn.chatgpt.com/docs/cli/reference#codex-plugin-marketplace)
 
 ## Workflow routing

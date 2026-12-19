@@ -2,8 +2,8 @@
   "schema_version": 1,
   "starter": {
     "repository": "https://github.com/tvproductions/gzlite.git",
-    "version": "0.27.0",
-    "revision": "6d6b8bedf0e09e62d25f59578e495f25b7ba2727"
+    "version": "0.28.1",
+    "revision": "6b7e8b3532b1bf1a282a77cb2e0c748bf6d1d4c5"
   },
   "components": [
     {

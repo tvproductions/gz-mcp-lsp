@@ -6,7 +6,12 @@
 on `main` at `91eb515e5a228e81928977f3c8d852c6ce5b71d6`. The published
 baseline remains `v0.4.0` at `50ed0bd7b5682ff8c049c9784f052ea61f4436bd`.
 The package, lock, MCP and LSP mirrors agree on the pending 0.5.0 minor.
-Use this branch for exact-commit CI and the release artifact rehearsal.
+The retained product candidate is `93eddbeeddea8b91630b94d4c701faa01e00925e`
+on `release/0.5.0`. Exact-commit CI, artifact rehearsal, the installed 0.4.0
+comparison and the macOS native check passed. The approved GZ Lite upgrade
+is tracked separately on `maintenance/gzlite-0.28.1`. Reconcile that branch
+before strict release acceptance and obtain maintainer acceptance of the
+selected candidate. Publication is pending.
 The roadmap assigns direct ty comparisons, freshness and lifecycle
 qualification, and expanded native host support to later minors.
 [0.5.0 scope and evidence](evidence/2026-12-13-release-qualification.md#050-scope) ·

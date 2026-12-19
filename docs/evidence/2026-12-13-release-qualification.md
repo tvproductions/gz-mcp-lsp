@@ -849,8 +849,72 @@ plugins still reported the pinned release selections. GZ Lite now reports
 0.28.1 while the project pins 0.27.0. Recheck the starter at candidate intake.
 [GZ Lite release](https://github.com/tvproductions/gzlite/releases/tag/v0.28.1)
 
-The 0.5.0 work is unpublished. Exact-candidate CI, artifact rehearsal,
-installed qualification, and maintainer acceptance remain open.
+### 0.5.0 retained candidate checks
+
+The reviewed development change was committed on `release/0.5.0` at
+`93eddbeeddea8b91630b94d4c701faa01e00925e`. The four local commit hooks
+passed using uv 0.14.0 and managed CPython 3.14.11. Exact-commit product CI
+and documentation CI passed. Each product lane ran 228 tests. Linux and
+macOS each skipped the Windows-only startup control. Windows skipped 39
+POSIX write and recovery cases and ran its denial controls.
+[Product CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50535129541) ·
+[Docs CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50535129533)
+
+The candidate workflow built and rehearsed the exact artifacts. The downloaded
+archive matched GitHub's artifact digest. Manifest verification tied both files
+to `93eddbe`, and a source-independent build from a clean checkout of that
+commit produced the same bytes. The verifier rejected the wrong commit, wrong
+tag, substituted manifest digest, extra file and a modified wheel. The retained
+artifact expires March 19, 2027.
+[Build and rehearsal](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50535129322) ·
+[Retained artifact](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50535129322/artifacts/17328083284)
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `gz_mcp_lsp-0.5.0-py3-none-any.whl` | `ba1d9d898794f30a317630e311a6522744ce8140dfd0ac6a3b381236501c921b` |
+| `gz_mcp_lsp-0.5.0.tar.gz` | `5d24f6ad6545cdcba9c80b161bc423998522a9fe38440a53a941791c8ace837e` |
+| `release-manifest.json` | `5567521b3f957ec36994a3bb5c5bf0398f97442b305235e0074ba0c630aebfff` |
+
+The downloaded wheel and the verified published 0.4.0 wheel ran from separate
+clean installations with the exported runtime lock and ty 1.5.0 on macOS arm64.
+The nine tool schemas and annotations, seven read results, and four typed input,
+source and disabled-write failures matched. The 0.5.0 install replayed both
+0.4.0 originating-tool receipts after restart, rejected lookup under the other
+tool, and preserved bytes, modes, inode and modification times. The Codex CLI
+0.179.0 app-server discovered nine tools from the downloaded wheel, resolved the
+quickstart definition to `shared.py` at 0:4, and delivered a redacted
+`SOURCE_UNAVAILABLE` error. The native process closed at EOF and source and
+user configuration hashes matched. That check used direct app-server requests
+after Codex denied scratch project-local configuration in the ephemeral CLI
+probe. It exercises native transport and discovery without a model turn.
+
+The strict OSV advisory audit covered 115 exact registry and build-tool
+selections, with no advisories or skips. All four import contracts and deptry
+passed. Dependency and license inputs agree with the 0.4.0 baseline. The
+candidate and its receipt remain separate from the 0.28.1 starter maintenance
+branch. The candidate still pins GZ Lite 0.27.0. Strict release acceptance
+remains open pending starter reconciliation and maintainer acceptance. GitHub
+and PyPI still publish 0.4.0.
+
+### GZ Lite 0.28.1 maintenance
+
+On `maintenance/gzlite-0.28.1`, the maintainer approved guarded Codex preparation
+for fingerprint `0c1a46bae9e1d4ff55c62c3e02740244635a358544620f619deb5e5b12372947`.
+The pinned 0.28.1 helper from a separate published checkout applied the four
+reviewed paths. The annotated tag peels to
+`6b7e8b3532b1bf1a282a77cb2e0c748bf6d1d4c5`. The guard verified project
+configuration and fresh Codex installation and discovery at the checkout and
+its nested path, with the outside-project control preserved. Superpowers and
+gz-skills retain their previous revisions, Backplane remains disabled, and the
+user Codex configuration hash matched. The previous bundle lock is preserved
+byte for byte. The full direct unittest hook, existing hosted matrix,
+application scope and dependency lock remain in place.
+[GZ Lite 0.28.1](https://github.com/tvproductions/gzlite/releases/tag/v0.28.1)
+
+The generic `gzlite status` command rejected the reviewed local guidance in
+`AGENTS-gzlite.MD` after the guarded apply. Its stock-fragment repair is a
+separate reviewed preview. The canonical starter CI recipe finding remains
+separate from the verified project-owned three-platform workflow.
 
 ## Patch release — 0.2.3
 

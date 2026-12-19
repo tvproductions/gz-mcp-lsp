@@ -145,15 +145,15 @@ upstream continuation, and is not affiliated with Astral or OpenAI.
 
 This repository was generated directly from
 [tvproductions/gz-skills-first-starter](https://github.com/tvproductions/gz-skills-first-starter).
-Its adopted published baseline is GZ Lite v0.27.0 at
-`6d6b8bedf0e09e62d25f59578e495f25b7ba2727`, recorded in
+Its adopted published baseline is GZ Lite v0.28.1 at
+`6b7e8b3532b1bf1a282a77cb2e0c748bf6d1d4c5`, recorded in
 `.gzlite/bundle.lock.json`. The inherited policy and analysis tools retain
 their provenance and notices. Historical starter documents describe that project,
 not delivered adapter behavior; see [documentation scope](docs/README.md).
 Superpowers and gz-skills remain independently owned native plugins; Backplane
 is deferred and disabled. The user selected the lite lane.
 
-The project-scoped `gzlite-0-27-0` marketplace supplies Superpowers v7.1.0,
+The project-scoped `gzlite-0-28-1` marketplace supplies Superpowers v7.1.0,
 gz-skills v0.16.3 and the `gzlite` plugin for `gzl-update`.
 Backplane v0.4.0 remains disabled.
 [gz-skills selection](docs/gz-skills-python.md#current-project-selection) ·

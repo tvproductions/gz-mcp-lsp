@@ -11,7 +11,7 @@ it is not another skill or an implementation of their discovery/workflow logic.
 
 The project selects gz-skills v0.16.3 at
 `d61f9805e63b261508f5507802e07bb3b18d658b` through the project-scoped
-`gzlite-0-27-0` Codex marketplace. The [bundle lock](../.gzlite/bundle.lock.json)
+`gzlite-0-28-1` Codex marketplace. The [bundle lock](../.gzlite/bundle.lock.json)
 records the component revision. The prior local catalog configuration is
 disabled to keep discovery on one source. Superpowers and `gzl-update` also
 load through GZ Lite. A direct
@@ -28,11 +28,11 @@ marketplace snapshot is missing, refresh only the named marketplace from the
 project root.
 
 ```sh
-codex plugin marketplace upgrade gzlite-0-27-0 --json
+codex plugin marketplace upgrade gzlite-0-28-1 --json
 ```
 
 Check the installed version and SHA, then start a fresh Codex session and
-check that the skills load from `gz-skills@gzlite-0-27-0`. Use the pinned
+check that the skills load from `gz-skills@gzlite-0-28-1`. Use the pinned
 GZ Lite update procedure for later marketplace changes.
 [Codex marketplace configuration](https://learn.chatgpt.com/docs/cli/reference#codex-plugin-marketplace)
 

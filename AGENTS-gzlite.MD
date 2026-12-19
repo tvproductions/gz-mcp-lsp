@@ -56,9 +56,13 @@ Use direct `git` and `gh` commands. Use Python for substantive processing throug
 Follow SP verification-before-completion and
 `docs/engineering/verification-policy.md`. Before planning commits, read
 `docs/engineering/verification-policy.md#control-test-cost-and-repetition` and
-check what the project's hooks and final gate run. Use focused checks for
-coherent changes and count overlapping results on the same inputs. Use the
-full gate for broad or uncertain changes and integration/release checkpoints.
+check what the project's hooks and final gate run. For bounded dependency
+updates, verify the locks, synced versions and affected consumers under
+`docs/engineering/verification-policy.md#verify-dependency-and-tool-updates`.
+Use affected tests or a small smoke selection for routine local work. Reuse
+matching results across hooks, CI and closeout. Exact-commit CI owns routine
+integration when configured. Run the full local gate once on the settled
+candidate when first adoption, release acceptance or broad impact requires it.
 Add tests for meaningful defects at the owning seam. Record decisions and
 results once in existing records. Link to them from handoffs and follow
 `docs/engineering/verification-policy.md#record-decisions-and-evidence-once`
@@ -100,8 +104,8 @@ existing planning and handoff authority without creating a ledger or gzkit
 lifecycle.
 
 During design, execution and review in either lane, follow the
-[identified ADR policy](https://github.com/tvproductions/gzlite/blob/6d6b8bedf0e09e62d25f59578e495f25b7ba2727/docs/engineering/architectural-decisions.md). Preserve its
-[immutable canonical source](https://github.com/tvproductions/gzlite/blob/6d6b8bedf0e09e62d25f59578e495f25b7ba2727/docs/engineering/architectural-decisions.md) and the version, full
+[identified ADR policy](https://github.com/tvproductions/gzlite/blob/6b7e8b3532b1bf1a282a77cb2e0c748bf6d1d4c5/docs/engineering/architectural-decisions.md). Preserve its
+[immutable canonical source](https://github.com/tvproductions/gzlite/blob/6b7e8b3532b1bf1a282a77cb2e0c748bf6d1d4c5/docs/engineering/architectural-decisions.md) and the version, full
 SHA, content hash and link/local choice in `.gzlite/bundle.lock.json`.
 Honor the selected working copy, preserve local adaptations and report source
 conflicts. Identify and retain the project's existing ADR collection and reuse
@@ -203,8 +207,11 @@ and `docs/engineering/naming-and-layout.md`. Record informed departures once,
 preserving mandatory requirements and approved ADRs.
 
 Keep routine hooks limited to locked Ruff check/format, ty and unittest through
-pre-commit. Use `docs/engineering/verification-policy.md#bootstrap-and-implementation-verification-for-adopters`
-for the fixed adopter hook and automatic first-source transition. Keep existing
+pre-commit. Follow the full direct unittest hook and three-platform CI in
+`AGENTS.md`. Adopting the starter's focused hook, `unittest-parallel` runner,
+and canonical CI recipe is a separate project decision. For that workflow, see
+`docs/engineering/verification-policy.md#bootstrap-and-implementation-verification-for-adopters`.
+Keep existing
 coverage and workspace or embedded-host gates. Never use pytest. Run applicable deeper analyses, including C901,
 at adoption, release acceptance and on demand outside routine hooks/CI. Follow
 `docs/engineering/python.md#adoptionrelease-analysis-and-on-demand-hygiene` for

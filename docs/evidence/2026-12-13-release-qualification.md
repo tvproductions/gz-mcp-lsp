@@ -890,11 +890,9 @@ probe. It exercises native transport and discovery without a model turn.
 
 The strict OSV advisory audit covered 115 exact registry and build-tool
 selections, with no advisories or skips. All four import contracts and deptry
-passed. Dependency and license inputs agree with the 0.4.0 baseline. The
-candidate and its receipt remain separate from the 0.28.1 starter maintenance
-branch. The candidate still pins GZ Lite 0.27.0. Strict release acceptance
-remains open pending starter reconciliation and maintainer acceptance. GitHub
-and PyPI still publish 0.4.0.
+passed. Dependency and license inputs agree with the 0.4.0 baseline. This
+candidate pins GZ Lite 0.27.0. Its results are retained as the baseline for
+the replacement candidate with 0.28.1. GitHub and PyPI still publish 0.4.0.
 
 ### GZ Lite 0.28.1 maintenance
 
@@ -911,10 +909,23 @@ byte for byte. The full direct unittest hook, existing hosted matrix,
 application scope and dependency lock remain in place.
 [GZ Lite 0.28.1](https://github.com/tvproductions/gzlite/releases/tag/v0.28.1)
 
-The generic `gzlite status` command rejected the reviewed local guidance in
-`AGENTS-gzlite.MD` after the guarded apply. Its stock-fragment repair is a
-separate reviewed preview. The canonical starter CI recipe finding remains
-separate from the verified project-owned three-platform workflow.
+The generic `gzlite status` command initially rejected the reviewed local
+guidance in `AGENTS-gzlite.MD`. The maintainer directed completion of the
+reviewed repair. The refreshed preview had the same two writes and the same
+published target after the maintenance commit. The helper applied fingerprint
+`053fe65e80e165bb237d738c9e9d9a7f2f9786c8ae0a113319eac50b71fc115a`,
+saved the customized fragment, and restored the published fragment byte for
+byte. The pinned helper then reported `configured` with zero pending files.
+The Codex binding and user configuration hashes matched. The full direct
+unittest hook and three-platform CI are explicit in project-owned `AGENTS.md`.
+The starter's optional parallel verifier and canonical workflow are outside
+this maintenance scope. The product uses its existing project-owned gate.
+
+Fast-forward `release/0.5.0` to the reconciled starter maintenance commit
+and qualify a replacement artifact set under ADR-0001. The selected product
+scope stays at 0.5.0. The starter update affects packaged guidance and
+provenance, so qualify the replacement's exact bytes. Maintainer acceptance
+and publication follow the existing release gate.
 
 ## Patch release — 0.2.3
 

@@ -207,11 +207,11 @@ and `docs/engineering/naming-and-layout.md`. Record informed departures once,
 preserving mandatory requirements and approved ADRs.
 
 Keep routine hooks limited to locked Ruff check/format, ty and unittest through
-pre-commit. Follow the full direct unittest hook and three-platform CI in
-`AGENTS.md`. Adopting the starter's focused hook, `unittest-parallel` runner,
-and canonical CI recipe is a separate project decision. For that workflow, see
-`docs/engineering/verification-policy.md#bootstrap-and-implementation-verification-for-adopters`.
-Keep existing
+pre-commit. Pin `unittest-parallel` in the root development dependencies and run
+full suites with its process runner. Verify discovery and failure propagation
+under `docs/engineering/verification-policy.md#control-test-cost-and-repetition`.
+Use `docs/engineering/verification-policy.md#bootstrap-and-implementation-verification-for-adopters`
+for the fixed adopter hook and automatic first-source transition. Keep existing
 coverage and workspace or embedded-host gates. Never use pytest. Run applicable deeper analyses, including C901,
 at adoption, release acceptance and on demand outside routine hooks/CI. Follow
 `docs/engineering/python.md#adoptionrelease-analysis-and-on-demand-hygiene` for

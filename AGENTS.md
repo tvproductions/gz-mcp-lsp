@@ -69,6 +69,9 @@ The four hooks are Ruff check, Ruff format, ty and unittest. The unittest hook
 runs tests/, including distribution, protocol, semantic/installed integrations
 and pure edit-planning tests. Runtime mutations require explicit enablement and
 remain unsupported on Windows.
+The direct full-suite unittest hook and the project-owned three-platform CI
+define this project's test cadence. Adopting the starter's focused hook,
+parallel runner or canonical CI recipe is a separate engineering decision.
 Inherited utility tests remain outside routine CI and run explicitly:
 `uv run --locked --group hygiene python -m unittest discover -s tools/engineering -p 'test_*.py' -v`.
 Verify relevant effective configuration, interpreter/tool provenance and artifacts

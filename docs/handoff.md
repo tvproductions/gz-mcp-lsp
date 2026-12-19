@@ -2,11 +2,11 @@
 
 ## Resume point
 
-Prepare the replacement 0.4.0 candidate with corrected install instructions.
-The maintainer accepted `8956682eb0a4ff139b949daa4dbdaf3b05310727` and authorized
-publication before the preflight found stale 0.3.0 instructions. Verify the
-replacement artifact set and obtain acceptance of its exact revision.
-[Candidate verification](evidence/2026-12-13-release-qualification.md#040-candidate-verification) ·
+The published baseline is 0.4.0 at
+`50ed0bd7b5682ff8c049c9784f052ea61f4436bd`. The next planned minor covers
+typed operation outcomes and contextual retryability (`1.0-07`). Confirm
+the remaining scope against the published baseline at intake.
+[Publication record](evidence/2026-12-13-release-qualification.md#verified-040-publication) ·
 [Roadmap](../ROADMAP.md#minor-releases-toward-100)
 
 ## December 19 post-publication save point

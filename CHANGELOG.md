@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.4.0] — 2026-12-19
+
+### Changed
+
+- Apply and receipt lookup for new mutation plans require the tool that created
+  the preview. A same-tool retry returns its receipt without writing again.
+- Validate saved transaction decisions before receipt lookup or recovery.
+  Either authorized mutation tool can retrieve a verified legacy receipt.
+- Updated the packaged installation instructions and hosted quickstarts to 0.4.0.
+
 ## [0.3.0] — 2026-12-19
 
 ### Added
@@ -268,5 +278,6 @@
 Starter history remains in the initial generated commit and published starter;
 its versions and release receipts do not version or certify this product.
 
+[0.4.0]: https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.4.0
 [0.3.0]: https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.3.0
 [0.2.4]: https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.2.4

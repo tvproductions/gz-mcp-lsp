@@ -727,6 +727,65 @@ the versioned quickstart still instructed readers to install 0.3.0. Correct
 those publication inputs and verify a replacement artifact set before
 tagging. The latest published release remains 0.3.0.
 
+### 0.4.0 replacement candidate
+
+Commit `50ed0bd7b5682ff8c049c9784f052ea61f4436bd` corrects the versioned
+install instructions and checks the package version in the README and both
+rendered quickstarts. The new check fails on the original candidate. The
+replacement passes the four commit hooks, both strict docs builds, all three
+product CI lanes, an isolated install and definition query, and the artifact
+build and rehearsal. GitHub's retained archive digest matched, and its
+contents matched a clean, source-independent local build from that commit.
+[Product CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50518977448) ·
+[Docs CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50518977467) ·
+[Retained artifact](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50518977124/artifacts/17321972311)
+
+The wheel differs from `8956682` only in the README text embedded in
+`METADATA` and its `RECORD` entry. Its runtime files, metadata headers and
+dependency declarations match byte for byte. The sdist differs in five
+documentation and docs CI files and the generated `PKG-INFO`. The prior
+installed macOS, Linux and native Codex results apply to the unchanged
+runtime. The replacement artifact set expires March 19, 2027.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| `gz_mcp_lsp-0.4.0-py3-none-any.whl` | `21b049741e74877fa6d6eade93af16956a06b2589013f198f618519ad2cf2311` |
+| `gz_mcp_lsp-0.4.0.tar.gz` | `1977a36bbecb6a19ba6fd5274384223b58798a52bb559287d7656199c8bc7729` |
+| `release-manifest.json` | `d55430db94f942cdc653bb61f98e082cf4e1fb0cc5ca1fae3615a0d7b3b1d074` |
+
+The maintainer accepted replacement commit `50ed0bd7b5682ff8c049c9784f052ea61f4436bd`
+on December 19 and separately authorized publication of 0.4.0.
+
+### Verified 0.4.0 publication
+
+The remote annotated `v0.4.0` tag resolves to
+`50ed0bd7b5682ff8c049c9784f052ea61f4436bd`. The protected GitHub and PyPI
+publishing jobs succeeded on December 19. Independent downloads matched both
+qualified package digests, and GitHub's manifest matched the accepted digest.
+Product and docs CI passed for the exact release commit on `main` and the tag.
+[Promotion](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50520213147) ·
+[Product CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50520211698) ·
+[Docs CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50520211781) ·
+[GitHub Release](https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.4.0) ·
+[PyPI](https://pypi.org/project/gz-mcp-lsp/0.4.0/)
+
+PyPI's simple index briefly lagged its release API. A refreshed read of the
+public index installed 0.4.0 and MCP SDK 2.4.0 in a clean, outside-checkout
+CPython 3.14.11 environment. Native Codex CLI 0.179.0 with gpt-6.2-sol and
+separately installed ty 1.5.0 discovered the nine tools, resolved the quickstart
+definition to `shared.py` at 0:4, and completed an approved rename preview with
+two version fields. The preview preserved the source bytes, and the probe
+preserved the user Codex configuration.
+
+The protected Pages deployment passed and the public quickstart served the
+0.4.0 and ty 1.5.0 install commands. On Read the Docs a rebuild of `latest`
+synced the tag and queued `v0.4.0` and `stable`. Both builds passed from the
+tagged release commit, and both public quickstarts served the same pins.
+[Pages deployment](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50520345148) ·
+[Public quickstart](https://tvproductions.github.io/gz-mcp-lsp/quickstart/) ·
+[Tagged manual build](https://app.readthedocs.org/projects/gz-mcp-lsp/builds/36784437/) ·
+[Stable manual build](https://app.readthedocs.org/projects/gz-mcp-lsp/builds/36784436/)
+
 ## Patch release — 0.2.3
 
 The published baseline is [0.2.2](https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.2.2),

@@ -2,20 +2,10 @@
 
 ## Minor releases toward 1.0.0
 
-Published baseline: [0.3.0](https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.3.0)
-at `ae49f5ce3b9590e20bab6f3adaa3bc2654c12dae`.
+Published baseline is [0.4.0](https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.4.0)
+at `50ed0bd7b5682ff8c049c9784f052ea61f4436bd`.
 
-**Next planned minor, 0.4.0.** Package originating-tool apply and receipt lookup
-with verified legacy recovery. The new authority rule changes which tools can
-apply live previews and retrieve new receipts. Include `1.0-22`, `1.0-27` and the affected
-upgrade checks in `1.0-28`. Qualify the changed preflight and restart paths
-with the applicable cases in `1.0-23` through `1.0-26`, then replay
-documented same-tool workflows under `1.0-30`. Require published-wheel
-replay on macOS and Linux, valid same-tool retries, zero writes on denied
-calls or receipt lookups, and the existing release gates. Recheck the
-published baseline and complete scope when selecting that release.
-
-### Planned minors after the write-authority slice
+### Planned minors
 
 Each minor below adds a documented behavior or support commitment on the way
 to 1.0.0. The versions describe the expected sequence if each bundle ships

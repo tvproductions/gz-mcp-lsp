@@ -4,9 +4,9 @@
 
 The published baseline is `v0.5.0` at
 `3bfda53fcde4456207d1a0e701240ef018f4631b`. GitHub, PyPI, the live GitHub Pages
-quickstart and the registry-installed Codex smoke passed. The package, lock,
-MCP and LSP versions agree on 0.5.0. Finish Read the Docs delivery by queuing
-a signed-in `latest` build and verifying its `v0.5.0` and `stable` quickstarts.
+quickstart and the registry-installed Codex smoke passed. The tagged and
+stable Read the Docs quickstarts serve 0.5.0. The package, lock, MCP and LSP
+versions agree on 0.5.0.
 [0.5.0 publication evidence](evidence/2026-12-13-release-qualification.md#verified-050-publication)
 
 When the next minor is taken up, verify the scope against the published

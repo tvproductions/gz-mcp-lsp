@@ -969,12 +969,17 @@ configuration hashes matched before and after the probe.
 
 The protected GitHub Pages deployment passed. The public quickstart served
 the 0.5.0 and ty 1.5.0 install pins and the landing page linked the tagged
-manual. Read the Docs still served 0.4.0 on `stable`, and the `v0.5.0` quickstart
-returned HTTP 404. A signed-in project build of `latest` is pending to sync
-the tag and queue the tagged and stable manuals.
+manual. Read the Docs initially served 0.4.0 on `stable`, and the `v0.5.0`
+quickstart returned HTTP 404. Starting a signed-in build of `latest` from
+`eab02a42a1415835cff2653d5a376c05d77c793b` synced the new tag. Both the tagged
+and stable builds used the released commit
+`3bfda53fcde4456207d1a0e701240ef018f4631b`. Their public quickstarts served
+the 0.5.0 and ty 1.5.0 install pins.
 [Pages deployment](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50550524945) ·
 [Public quickstart](https://tvproductions.github.io/gz-mcp-lsp/quickstart/) ·
-[Read the Docs builds](https://app.readthedocs.org/projects/gz-mcp-lsp/builds/)
+[Read the Docs sync build](https://app.readthedocs.org/projects/gz-mcp-lsp/builds/36788340/) ·
+[Tagged manual build](https://app.readthedocs.org/projects/gz-mcp-lsp/builds/36788342/) ·
+[Stable manual build](https://app.readthedocs.org/projects/gz-mcp-lsp/builds/36788341/)
 
 ## Patch release — 0.2.3
 

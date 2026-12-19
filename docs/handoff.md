@@ -2,17 +2,38 @@
 
 ## Resume point
 
-The published baseline is 0.3.0 at `ae49f5ce3b9590e20bab6f3adaa3bc2654c12dae`.
-GitHub and PyPI files match the accepted artifacts, and the registry-installed
-Codex quickstart and public Pages deployment passed. Read the Docs still needs
-a project-owner build to sync `v0.3.0` and verify the tagged and stable manuals.
+Finish Read the Docs delivery for 0.3.0. The tagged manual returned HTTP 404
+and the stable quickstart still showed 0.2.4 at the December 19 check. An
+authenticated project owner can trigger a build to sync the tag, activate
+`v0.3.0` if needed, and verify that the tagged and stable manuals serve the
+0.3.0 quickstart from the release commit.
+[Read the Docs builds](https://app.readthedocs.org/projects/gz-mcp-lsp/builds/)
+
+## December 19 post-publication save point
+
+Observed at 16:04 UTC. The clean `release/0.3.0` checkout, local `main`,
+and both remote branches were at `0ddabf26e74e25475e23616a841972ec08c4646f`
+before this handoff. Product CI on Linux, macOS and Windows and docs CI
+passed on both branches. GitHub showed zero open issues and pull requests.
+[Product CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50508259113) ·
+[Docs CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50508258931)
+
+GitHub and PyPI publish 0.3.0 from `ae49f5ce3b9590e20bab6f3adaa3bc2654c12dae`.
+Both registries served the qualified wheel and sdist byte for byte. The
+registry-installed Codex quickstart and the public Pages quickstart passed.
 [Publication record](evidence/2026-12-13-release-qualification.md#verified-030-publication)
 
 The next planned minor is 0.4.0 for originating-tool write authority and
-legacy receipt recovery. Exact-candidate qualification remains open.
-[Roadmap](../ROADMAP.md#minor-releases-toward-100)
+legacy receipt recovery. Package, lock, MCP and LSP versions on the release
+branch report 0.3.0. The local `implementation/1.0-stable-contract` branch
+remains at `03d4241`, two commits ahead of its remote. Its Linux and macOS
+development replay covers 0.2.4 receipts and interrupted transactions.
+Carry those cases into exact-candidate qualification on both platforms.
+The maintenance stash `90b31c4` remains available as historical evidence.
+[Roadmap](../ROADMAP.md#minor-releases-toward-100) ·
+[Development replay](evidence/2026-12-13-release-qualification.md#december-19-write-authority-development-replay)
 
-## December 19 release save point
+## December 19 candidate save point
 
 Observed at 15:28 UTC on `release/0.3.0`. Local HEAD and the remote branch
 were both at `ae49f5ce3b9590e20bab6f3adaa3bc2654c12dae` before the handoff
@@ -22,11 +43,6 @@ The resumed review verified the manifest against the candidate commit
 and checked both package digests before the maintainer accepted the set.
 [Retained artifact](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50504572241/artifacts/17316451774) ·
 [Artifact provenance procedure](decisions/ADR-0001-001-release-artifact-provenance.md)
-
-The following write-authority minor has a passing
-[Linux and macOS development replay](evidence/2026-12-13-release-qualification.md#december-19-write-authority-development-replay)
-for `1.0-28`. Carry the 0.2.4 receipt and interrupted-state cases forward
-to exact-candidate Linux and macOS qualification.
 
 ## December 18 save point
 

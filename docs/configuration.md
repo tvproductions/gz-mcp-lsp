@@ -127,7 +127,9 @@ atomicity promise. External writer conflicts require operator recovery.
 
 Apply returns the disk receipt in result and semantic_state separately. A
 committed receipt remains committed even if semantic_state is unavailable;
-the old semantic transport is invalidated. Retrying the same plan retrieves its
-receipt before expiry/session checks. Receipts are retained for explicit operator
-acknowledgment/cleanup; quota exhaustion rejects new writes. Disabled startup
-never restores source merely because recovery files exist.
+the old semantic transport is invalidated. In 0.4.0, use the tool that created
+the plan for apply and for receipt lookup. A same-tool retry retrieves its receipt
+before expiry/session checks. Either authorized tool can retrieve a verified
+legacy receipt. Receipts are retained for explicit operator acknowledgment and
+cleanup. Quota exhaustion rejects new writes. Disabled startup never restores
+source merely because recovery files exist.

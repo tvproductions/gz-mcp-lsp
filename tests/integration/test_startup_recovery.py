@@ -35,6 +35,20 @@ class StartupRecoveryTests(InstalledMutationCase):
         self.assertEqual(before, self.images())
         self.assertEqual(identity, (self.root / "a.py").stat().st_ino)
 
+    @unittest.skipIf(os.name == "nt", "POSIX receipt lookup")
+    async def test_receipt_tool_after_restart(self):
+        plan_id = self.seed("receipt")
+        (self.root / "a.py").write_bytes(b"later = True\n")
+        before = self.images()
+        async with self.client() as client:
+            wrong = await client.call_tool("rename_symbol", {"action": "apply", "plan_id": plan_id})
+            self.assertTrue(wrong.is_error)
+            self.assertEqual(wrong.structured_content["error"]["code"], "PLAN_EXPIRED")
+            result = await self.apply(client, plan_id)
+            self.assertEqual(result["result"]["status"], "committed")
+            self.assertEqual(result["semantic_state"], "unchanged")
+        self.assertEqual(before, self.images())
+
     async def assert_locked(self, corrupt):
         plan_id = self.seed("replace:0")
         if corrupt:

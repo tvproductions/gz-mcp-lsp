@@ -248,7 +248,7 @@ def create_server(config: Config, session: Session) -> MCPServer:
 
     server = _AdapterServer(
         "gz-mcp-lsp",
-        version="0.3.0",
+        version="0.4.0",
         lifespan=lifespan,
         log_level="WARNING",
         instructions="Use exact file URIs and zero-based UTF-16 identifier positions.",
@@ -319,7 +319,7 @@ def create_server(config: Config, session: Session) -> MCPServer:
         """Preview an exact-position rename or apply its retained plan under operator authority."""
         if action == "apply":
             assert plan_id is not None
-            return await _run("rename_symbol", mutations.apply(plan_id))
+            return await _run("rename_symbol", mutations.apply("rename_symbol", plan_id))
         assert uri is not None and position is not None and new_name is not None
         return await _run("rename_symbol", mutations.preview_rename(uri, position, new_name))
 
@@ -334,7 +334,7 @@ def create_server(config: Config, session: Session) -> MCPServer:
         """Preview explicit existing-file edits with an exact base hash or apply a retained plan."""
         if action == "apply":
             assert plan_id is not None
-            return await _run("edit_file", mutations.apply(plan_id))
+            return await _run("edit_file", mutations.apply("edit_file", plan_id))
         assert uri is not None and edits is not None and expected_hash is not None
         return await _run("edit_file", mutations.preview_edit(uri, edits, expected_hash))
 

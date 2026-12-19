@@ -631,6 +631,34 @@ and same-tool replay, the remaining applicable write scenarios, and V6/V7
 qualification open. The 0.3.0 maintenance and acceptance sequence still
 precedes publication of the write-authority minor.
 
+## 0.4.0 candidate scope
+
+The published baseline is [0.3.0](https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.3.0)
+at `ae49f5ce3b9590e20bab6f3adaa3bc2654c12dae`. On December 19 the maintainer
+authorized preparing the **0.4.0 minor**. The
+[roadmap](../../ROADMAP.md#minor-releases-toward-100) and the approved
+[receipt decision](../requirements/1.0/maintainer-review.md#decisions-for-formal-review)
+define the selected requirements. The new authority rule changes accepted
+behavior in the 0.x contract and requires a minor increment.
+
+Apply and receipt lookup for new plans require the originating tool
+(`1.0-22`, `1.0-27`). Verified legacy receipts remain available through either
+authorized tool (`1.0-28`). Document the same-tool workflow and replay it
+(`1.0-30`). Preserve default read-only operation, the request schema,
+support for paths with spaces and the POSIX write boundary. The development
+implementation is `03d4241f1f3f526e5645c0407d007c4256392f24`. Its eight-case
+legacy replay passed on Linux and macOS. Exact-candidate verification remains
+required after porting it onto the published baseline.
+
+Qualify a source-independent artifact through product and docs CI, the existing
+engineering gates, and installed macOS and Linux replay against published
+0.3.0 and legacy 0.2.4 receipts. Cover the applicable preflight, commit,
+rollback and restart cases in `1.0-23`–`1.0-26`. Verify same-tool retries,
+zero source writes on rejected apply or receipt lookup, and the package,
+lock, MCP and LSP version mirrors. Typed outcomes, broader semantic comparison,
+freshness/lifecycle qualification and expanded native host support belong to
+later roadmap releases. The 0.4.0 candidate is unpublished.
+
 ## Patch release — 0.2.3
 
 The published baseline is [0.2.2](https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.2.2),

@@ -8,12 +8,15 @@ and state directory. Keep other writers idle during mutation and recovery.
 1. Enable mutation authority for the bounded roots in the JSON settings.
 2. Set Codex's native approval policy for rename and edit and restart the adapter.
 3. Request a preview and review the exact diffs, paths, hashes, and expiry.
-4. Apply the reviewed plan through the host approval prompt. Keep the receipt.
+4. Apply the reviewed plan through the host approval prompt. In 0.4.0, use the
+   same tool that created the plan. Keep the receipt.
 
 Preview and apply both require mutation authority. A plan ID identifies the
 reviewed bytes. The host approval prompt is the operator's consent boundary.
-If a plan expires or goes stale, review a newly generated preview. Retrying the
-same committed plan returns its retained receipt rather than applying it again.
+If a plan expires or goes stale, review a newly generated preview. A same-tool
+retry of a committed plan returns its retained receipt without writing again.
+Either authorized mutation tool can retrieve a verified legacy receipt that
+predates tool binding.
 
 A write-enabled startup checks pending transactions before permitting further
 writes. Recovery is bounded and can stop on conflicting external changes.

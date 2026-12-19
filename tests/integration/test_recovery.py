@@ -95,7 +95,7 @@ class RecoveryTests(unittest.TestCase):
                     side_effect=AssertionError("Repeated recovery wrote source"),
                 ):
                     self.assertEqual(adapter.recover(), receipts)
-                    self.assertEqual(adapter.receipt(plan_id), receipts[0])
+                    self.assertEqual(adapter.lookup("edit_file", plan_id), receipts[0])
 
     def test_committed_decision_and_receipt_survive_session_and_expiry(self):
         for point in ("committed", "receipt"):
@@ -107,7 +107,7 @@ class RecoveryTests(unittest.TestCase):
                 ):
                     receipts = adapter.recover()
                     self.assertEqual(receipts[0]["status"], "committed")
-                    self.assertEqual(adapter.receipt(plan_id), receipts[0])
+                    self.assertEqual(adapter.lookup("edit_file", plan_id), receipts[0])
                     retry = replace(
                         preview(config, Workspace(config)), plan_id=plan_id, expires_at=0
                     )
@@ -123,7 +123,7 @@ class RecoveryTests(unittest.TestCase):
         (receipt,) = adapter.recover()
 
         self.assertEqual(receipt["status"], "rolled_back")
-        self.assertEqual(adapter.receipt(plan_id), receipt)
+        self.assertEqual(adapter.lookup("edit_file", plan_id), receipt)
         self.assertEqual(source.read_bytes(), b"changed after rollback\n")
 
     def test_recovery_required_outcome_survives_crash_before_lockout(self):
@@ -139,7 +139,9 @@ class RecoveryTests(unittest.TestCase):
                 (receipt,) = adapter.recover()
 
                 self.assertEqual(receipt["status"], "recovery_required")
-                self.assertEqual(adapter.receipt(plan_id), receipt)
+                with self.assertRaises(AdapterError) as blocked:
+                    adapter.lookup("edit_file", plan_id)
+                self.assertEqual(blocked.exception.code, "RECOVERY_REQUIRED")
                 self.assertEqual(source.read_bytes(), b"first = 10\r\n")
                 self.assertTrue(lockout.is_file())
                 self.assertEqual(adapter.recover()[0]["status"], "recovery_required")

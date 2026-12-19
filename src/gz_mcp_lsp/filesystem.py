@@ -4,6 +4,7 @@ This adapter has no SDK/LSP dependency and makes no cross-file atomicity promise
 """
 
 import json
+import math
 import os
 import re
 import stat
@@ -17,8 +18,9 @@ from urllib.parse import unquote, urlsplit
 
 from gz_mcp_lsp import _posix_files as posix
 from gz_mcp_lsp.config import Config
-from gz_mcp_lsp.edit_plan import EditPlan, _uri_key, plan_digest, plan_payload
+from gz_mcp_lsp.edit_plan import MUTATION_OPERATIONS, EditPlan, _uri_key, plan_digest, plan_payload
 from gz_mcp_lsp.models import AdapterError, FileIdentity, Json, TransactionReceipt
+from gz_mcp_lsp.source_text import parse_range, range_json
 from gz_mcp_lsp.workspace import Workspace
 
 _ID = re.compile(r"[0-9a-f]{64}")
@@ -54,6 +56,90 @@ def _bad_constant(value: str):
     raise ValueError("Nonfinite state number")
 
 
+def _validate_saved_plan(plan: dict[str, Any]) -> None:
+    """Identify the canonical private v1 or tool-bound v2 payload before recovery."""
+    fields = {"schema_version", "files", "annotations", "generation", "expires_at"}
+    version = plan.get("schema_version")
+    if version == 2:
+        fields.add("operation")
+        if plan.get("operation") not in MUTATION_OPERATIONS:
+            raise AdapterError("RECOVERY_REQUIRED", "Invalid saved plan operation")
+    if (
+        type(version) is not int
+        or version not in (1, 2)
+        or set(plan) != fields
+        or not isinstance(plan["generation"], str)
+        or not plan["generation"]
+        or type(plan["expires_at"]) is not float
+        or not math.isfinite(plan["expires_at"])
+        or plan["expires_at"] <= 0
+        or not isinstance(plan["annotations"], list)
+    ):
+        raise AdapterError("RECOVERY_REQUIRED", "Invalid saved plan format")
+    identifiers: set[str] = set()
+    for item in plan["annotations"]:
+        if not _valid_annotation(item) or item["annotation_id"] in identifiers:
+            raise AdapterError("RECOVERY_REQUIRED", "Invalid saved plan annotation")
+        identifiers.add(item["annotation_id"])
+    files = plan["files"]
+    for file in files:
+        _validate_saved_file(file, identifiers)
+    uris = {_uri_key(file["uri"]) for file in files}
+    identities = {(file["identity"]["device"], file["identity"]["inode"]) for file in files}
+    if len(uris) != len(files) or len(identities) != len(files):
+        raise AdapterError("RECOVERY_REQUIRED", "Duplicate saved plan target")
+
+
+def _valid_annotation(item: Any) -> bool:
+    return (
+        isinstance(item, dict)
+        and set(item) == {"annotation_id", "label", "description", "needs_confirmation"}
+        and isinstance(item["annotation_id"], str)
+        and bool(item["annotation_id"])
+        and isinstance(item["label"], str)
+        and isinstance(item["description"], str | None)
+        and type(item["needs_confirmation"]) is bool
+    )
+
+
+def _validate_saved_file(file: Any, annotations: set[str]) -> None:
+    fields = {
+        "uri",
+        "snapshot_uri",
+        "before_hash",
+        "before_image_hash",
+        "after_hash",
+        "version",
+        "identity",
+        "edits",
+    }
+    if (
+        not isinstance(file, dict)
+        or set(file) != fields
+        or type(file["version"]) is not int
+        or file["version"] < 0
+        or not isinstance(file["edits"], list)
+        or _uri_key(file["snapshot_uri"]) != _uri_key(file["uri"])
+    ):
+        raise AdapterError("RECOVERY_REQUIRED", "Invalid saved plan target")
+    _validate_identity(file["identity"])
+    for edit in file["edits"]:
+        if (
+            not isinstance(edit, dict)
+            or set(edit) != {"range", "new_text", "annotation_id"}
+            or not isinstance(edit["new_text"], str)
+            or (
+                edit["annotation_id"] is not None
+                and (
+                    not isinstance(edit["annotation_id"], str)
+                    or edit["annotation_id"] not in annotations
+                )
+            )
+            or range_json(parse_range(edit["range"])) != edit["range"]
+        ):
+            raise AdapterError("RECOVERY_REQUIRED", "Invalid saved plan edit")
+
+
 def _validate_plan_binding(file: object, original: object) -> None:
     """Bind every journal target image and identity to the immutable saved plan."""
 
@@ -67,6 +153,16 @@ def _validate_plan_binding(file: object, original: object) -> None:
         or file.get("before_identity") != original.get("identity")
     ):
         raise AdapterError("RECOVERY_REQUIRED", "Journal images are not bound to the plan")
+
+
+def _committed_status(files: list[dict[str, Any]]) -> str:
+    for file in files:
+        unchanged = file["before_hash"] == file["after_hash"]
+        if file["restore_identity"] is not None or file["status"] != (
+            "unchanged" if unchanged else "replaced"
+        ):
+            raise AdapterError("RECOVERY_REQUIRED", "Incomplete committed journal")
+    return "no_op" if all(file["status"] == "unchanged" for file in files) else "committed"
 
 
 def _recovery_file_size(name: str, info: os.stat_result, *, at_root: bool) -> int:
@@ -292,51 +388,76 @@ class Transactions:
     def _write_receipt(self, descriptor: int, receipt: TransactionReceipt) -> None:
         self._atomic_json(descriptor, "receipt.json", receipt)
 
-    def _receipt(self, descriptor: int, plan_id: str) -> TransactionReceipt | None:
+    def _receipt(self, descriptor: int, record: dict[str, Any]) -> TransactionReceipt | None:
         value = self._read_json(descriptor, "receipt.json")
         if value is None:
             return None
-        if (
-            value.get("schema_version") != 1
-            or value.get("plan_id") != plan_id
-            or value.get("workspace_root") != str(self.workspace.root)
-            or not isinstance(value.get("status"), str)
-            or value["status"] not in _TERMINAL
-            or not isinstance(value.get("files"), list)
-            or len(value["files"]) > self.config.limits.mutation_files
-        ):
-            raise AdapterError("RECOVERY_REQUIRED", "Invalid durable receipt")
-        for file in value["files"]:
-            _validate_receipt_file(file)
-            self._path(file["uri"], writable=False)
-        return cast("TransactionReceipt", value)
+        expected = self._terminal_result(record)
+        if _json(value) != _json(expected):
+            raise AdapterError("RECOVERY_REQUIRED", "Receipt differs from journal decision")
+        return expected
 
-    def receipt(self, plan_id: str) -> TransactionReceipt | None:
+    def _terminal_result(self, record: dict[str, Any]) -> TransactionReceipt:
+        phase = record["phase"]
+        files = record["files"]
+        if phase == "committed":
+            phase = _committed_status(files)
+        elif phase == "rolled_back":
+            if any(
+                file["status"] not in {"restored", "not_written"}
+                or (file["status"] == "restored" and file["restore_identity"] is None)
+                for file in files
+            ):
+                raise AdapterError("RECOVERY_REQUIRED", "Incomplete rollback journal")
+        elif phase != "recovery_required":
+            raise AdapterError("RECOVERY_REQUIRED", "Receipt lacks a terminal journal")
+        return self._result(record, phase)
+
+    def _lookup(
+        self, state: int, descriptor: int, operation: str, plan_id: str
+    ) -> TransactionReceipt:
+        record = self._record(descriptor, plan_id)
+        receipt = self._receipt(descriptor, record)
+        if receipt is None:
+            raise AdapterError("RECOVERY_REQUIRED", "Transaction outcome requires recovery")
+        self._state_current(state, descriptor, plan_id)
+        plan = record["plan"]
+        if plan["schema_version"] == 2 and plan["operation"] != operation:
+            raise AdapterError("PLAN_EXPIRED", "Preview is unavailable")
+        return receipt
+
+    def lookup(self, operation: str, plan_id: str) -> TransactionReceipt | None:
+        if operation not in MUTATION_OPERATIONS:
+            raise AdapterError("INVALID_INPUT", "Invalid mutation operation")
         if not isinstance(plan_id, str) or not _ID.fullmatch(plan_id):
             raise AdapterError("INVALID_INPUT", "Invalid transaction identity")
         with self._state() as state:
+            self._check_lockout(state)
             try:
                 descriptor = self._transaction(state, plan_id)
             except FileNotFoundError:
                 return None
             try:
-                return self._receipt(descriptor, plan_id)
+                return self._lookup(state, descriptor, operation, plan_id)
             finally:
                 os.close(descriptor)
 
-    def _clean(self, state: int) -> None:
+    def _check_lockout(self, state: int) -> None:
         if self._read_json(state, "blocked.json") is not None:
             raise AdapterError(
                 "RECOVERY_REQUIRED", "Mutations are locked pending operator recovery"
             )
+
+    def _clean(self, state: int) -> None:
+        self._check_lockout(state)
         self._usage(state)
         for name in os.listdir(state):
             if not _ID.fullmatch(name):
                 continue
             descriptor = self._transaction(state, name)
             try:
-                self._record(descriptor, name)
-                value = self._receipt(descriptor, name)
+                record = self._record(descriptor, name)
+                value = self._receipt(descriptor, record)
                 if value is None or value["status"] == "recovery_required":
                     raise AdapterError(
                         "RECOVERY_REQUIRED", "Startup recovery is required before new mutations"
@@ -348,7 +469,8 @@ class Transactions:
         value = self._read_json(descriptor, "journal.json")
         if (
             value is None
-            or value.get("schema_version") != 1
+            or type(value.get("schema_version")) is not int
+            or value["schema_version"] != 1
             or value.get("plan_id") != plan_id
             or value.get("workspace_root") != str(self.workspace.root)
             or not isinstance(value.get("phase"), str)
@@ -359,24 +481,28 @@ class Transactions:
             or len(value["files"]) > self.config.limits.mutation_files
         ):
             raise AdapterError("RECOVERY_REQUIRED", "Invalid transaction journal")
+        with posix.opened_directory(self.workspace.root) as root:
+            info = os.fstat(root)
         root_identity = value.get("workspace_identity")
         if (
             not isinstance(root_identity, list)
-            or len(root_identity) != 2
+            or root_identity != [info.st_dev, info.st_ino]
             or any(type(n) is not int for n in root_identity)
         ):
             raise AdapterError("RECOVERY_REQUIRED", "Invalid saved workspace identity")
         planned = value["plan"].get("files")
         if not isinstance(planned, list) or len(planned) != len(value["files"]):
             raise AdapterError("RECOVERY_REQUIRED", "Journal target set is inconsistent")
-        for file, original in zip(value["files"], planned, strict=True):
-            _validate_plan_binding(file, original)
-            _validate_receipt_file(file, journal=True)
-            for key in ("before_identity", "after_identity"):
-                _validate_identity(file.get(key))
-            if file.get("restore_identity") is not None:
-                _validate_identity(file["restore_identity"])
-            self._path(file["uri"], writable=False)
+        try:
+            _validate_saved_plan(value["plan"])
+            for file, original in zip(value["files"], planned, strict=True):
+                _validate_plan_binding(file, original)
+                _validate_journal_file(file)
+                self._path(file["uri"], writable=False)
+        except AdapterError as error:
+            raise AdapterError(
+                "RECOVERY_REQUIRED", "Invalid saved plan or journal target"
+            ) from error
         return value
 
     def _prepared(
@@ -482,12 +608,7 @@ class Transactions:
             raise AdapterError(
                 "RECOVERY_REQUIRED", "Commit journal durability is uncertain. Restart for recovery."
             ) from None
-        result = self._result(
-            record,
-            "no_op"
-            if all(f["before_hash"] == f["after_hash"] for f in record["files"])
-            else "committed",
-        )
+        result = self._result(record, _committed_status(record["files"]))
         try:
             self._write_receipt(transaction, result)
         except OSError, AdapterError:
@@ -632,9 +753,8 @@ class Transactions:
                 previous = None
             if previous is not None:
                 try:
-                    result = self._receipt(previous, plan.plan_id)
-                    if result is not None:
-                        return result
+                    self._check_lockout(state)
+                    return self._lookup(state, previous, plan.operation, plan.plan_id)
                 finally:
                     os.close(previous)
             self._clean(state)
@@ -664,25 +784,17 @@ class Transactions:
     def _recover_one(
         self, state: int, transaction: int, record: dict[str, Any]
     ) -> TransactionReceipt:
-        previous = self._receipt(transaction, record["plan_id"])
+        previous = self._receipt(transaction, record)
         phase = record["phase"]
         if previous is not None or phase in _TERMINAL:
             if previous is None:
-                if phase == "committed" and all(
-                    file["before_hash"] == file["after_hash"] for file in record["files"]
-                ):
-                    phase = "no_op"
-                previous = self._result(record, phase)
+                previous = self._terminal_result(record)
                 self._write_receipt(transaction, previous)
             if previous["status"] == "recovery_required":
                 self._block(state, record["plan_id"])
             return previous
         for file in record["files"]:
             self._path(file["uri"])
-        with posix.opened_directory(self.workspace.root) as root:
-            info = os.fstat(root)
-        if record.get("workspace_identity") != [info.st_dev, info.st_ino]:
-            raise AdapterError("RECOVERY_REQUIRED", "Recovery workspace identity changed")
         self._reserve(state, len(_json(record)) * 3 + 16384)
         with ExitStack() as stack:
             targets = []
@@ -731,7 +843,7 @@ class Transactions:
             return results
 
 
-def _validate_receipt_file(file: Any, *, journal: bool = False) -> None:
+def _validate_journal_file(file: Any) -> None:
     allowed = {
         "prepared",
         "unchanged",
@@ -743,10 +855,18 @@ def _validate_receipt_file(file: Any, *, journal: bool = False) -> None:
         "conflict",
         "unavailable",
     }
-    if not journal:
-        allowed |= {"committed"}
+    fields = {
+        "uri",
+        "before_hash",
+        "after_hash",
+        "before_identity",
+        "after_identity",
+        "restore_identity",
+        "status",
+    }
     if (
         not isinstance(file, dict)
+        or set(file) != fields
         or not isinstance(file.get("uri"), str)
         or not isinstance(file.get("status"), str)
         or file["status"] not in allowed
@@ -760,11 +880,6 @@ def _validate_receipt_file(file: Any, *, journal: bool = False) -> None:
         _validate_identity(file.get(key))
     if file.get("restore_identity") is not None:
         _validate_identity(file["restore_identity"])
-    if not journal and (
-        type(file.get("mode")) is not int
-        or file["mode"] != stat.S_IMODE(file["before_identity"]["mode"])
-    ):
-        raise AdapterError("RECOVERY_REQUIRED", "Invalid saved file mode")
 
 
 def _validate_identity(value: object) -> None:
@@ -775,5 +890,10 @@ def _validate_identity(value: object) -> None:
     ):
         raise AdapterError("RECOVERY_REQUIRED", "Invalid saved file identity")
     identity = cast("dict[str, int]", value)
-    if identity["inode"] <= 0 or identity["links"] != 1 or not stat.S_ISREG(identity["mode"]):
+    if (
+        identity["inode"] <= 0
+        or identity["links"] != 1
+        or not 0 <= identity["mode"] <= 0o177777
+        or not stat.S_ISREG(identity["mode"])
+    ):
         raise AdapterError("RECOVERY_REQUIRED", "Invalid saved file identity")

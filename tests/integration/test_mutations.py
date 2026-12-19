@@ -19,6 +19,36 @@ def edit_range(start_line, start_character, end_line, end_character, text):
 
 @unittest.skipIf(os.name == "nt", "POSIX mutation integration; Windows denial runs separately")
 class ActualMutationTests(InstalledMutationCase):
+    async def test_wrong_tool_apply(self):
+        source = self.root / "a.py"
+        source.write_bytes(b"value = 1\n")
+        async with self.client() as client:
+            for origin, other in (("edit_file", "rename_symbol"), ("rename_symbol", "edit_file")):
+                with self.subTest(origin=origin):
+                    if origin == "edit_file":
+                        preview = await self.edit(client, source, [edit_range(0, 8, 0, 9, "2")])
+                    else:
+                        preview = await self.call(
+                            client,
+                            origin,
+                            {
+                                "action": "preview",
+                                "uri": source.as_uri(),
+                                "position": {"line": 0, "character": 0},
+                                "new_name": "renamed",
+                            },
+                        )
+                    before = self.images(), source.stat().st_ino
+                    arguments = {"action": "apply", "plan_id": preview["result"]["plan_id"]}
+                    wrong = await client.call_tool(other, arguments)
+                    self.assertTrue(wrong.is_error)
+                    self.assertEqual(wrong.structured_content["error"]["code"], "PLAN_EXPIRED")
+                    self.assertEqual(before, (self.images(), source.stat().st_ino))
+                    result = await self.apply(client, arguments["plan_id"], origin)
+                    self.assertEqual(result["result"]["status"], "committed")
+                    expected = b"value = 2\n" if origin == "edit_file" else b"renamed = 2\n"
+                    self.assertEqual(source.read_bytes(), expected)
+
     async def test_real_multimodule_rename_retry_restart_and_semantics(self):
         module = self.root / "module.py"
         consumer = self.root / "consumer.py"

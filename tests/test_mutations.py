@@ -53,8 +53,13 @@ class MemoryTransactions:
             raise self.error
         return self.recovery
 
-    def receipt(self, plan_id):
-        return self.receipts.get(plan_id)
+    def lookup(self, operation, plan_id):
+        entry = self.receipts.get(plan_id)
+        if entry is None:
+            return None
+        if entry[0] != operation:
+            raise AdapterError("PLAN_EXPIRED", "Preview is unavailable")
+        return entry[1]
 
     def apply(self, plan):
         self.calls.append("apply")
@@ -64,7 +69,7 @@ class MemoryTransactions:
         for file in plan.files:
             self.paths[file.uri].write_bytes(file.after)
         receipt = {"schema_version": 1, "plan_id": plan.plan_id, "status": "committed", "files": []}
-        self.receipts[plan.plan_id] = receipt
+        self.receipts[plan.plan_id] = plan.operation, receipt
         return receipt
 
 
@@ -146,10 +151,10 @@ class MutationTests(unittest.IsolatedAsyncioTestCase):
         self.assertNotIn("apply", self.transactions.calls)
         self.assertIn("-value = 1", preview["result"]["files"][0]["diff"])
         preview["result"]["files"][0]["diff"] = "forged"
-        applied = await self.mutations.apply(preview["result"]["plan_id"])
+        applied = await self.mutations.apply("edit_file", preview["result"]["plan_id"])
         self.assertEqual(applied["result"]["status"], "committed")
         self.assertEqual(self.a.read_bytes(), b"value = 9\n")
-        retry = await self.mutations.apply(preview["result"]["plan_id"])
+        retry = await self.mutations.apply("edit_file", preview["result"]["plan_id"])
         self.assertEqual(retry["result"], applied["result"])
         self.assertEqual(self.transactions.calls.count("apply"), 1)
 
@@ -158,7 +163,7 @@ class MutationTests(unittest.IsolatedAsyncioTestCase):
         self.b.write_bytes(b"changed = True\n")
         before = self.hashes()
         with self.assertRaises(AdapterError) as stale:
-            await self.mutations.apply(preview["result"]["plan_id"])
+            await self.mutations.apply("edit_file", preview["result"]["plan_id"])
         self.assertEqual(stale.exception.code, "STALE_DOCUMENT")
         self.assertEqual(before, self.hashes())
         self.assertNotIn("apply", self.transactions.calls)
@@ -294,7 +299,9 @@ class MutationTests(unittest.IsolatedAsyncioTestCase):
     async def test_apply_drains_readers_before_preflight(self):
         preview = await self.preview()
         async with self.documents.generation():
-            apply = asyncio.create_task(self.mutations.apply(preview["result"]["plan_id"]))
+            apply = asyncio.create_task(
+                self.mutations.apply("edit_file", preview["result"]["plan_id"])
+            )
             await until(lambda: self.documents._exclusive)
             self.assertFalse(self.transactions.started.is_set())
             self.assertEqual(self.a.read_bytes(), b"value = 1\n")
@@ -303,7 +310,7 @@ class MutationTests(unittest.IsolatedAsyncioTestCase):
     async def test_read_admission_blocked_during_commit_and_no_restart(self):
         preview = await self.preview()
         self.transactions.release.clear()
-        apply = asyncio.create_task(self.mutations.apply(preview["result"]["plan_id"]))
+        apply = asyncio.create_task(self.mutations.apply("edit_file", preview["result"]["plan_id"]))
         self.addCleanup(self.transactions.release.set)
         await until(self.transactions.started.is_set)
         with self.assertRaises(AdapterError) as busy:
@@ -323,7 +330,7 @@ class MutationTests(unittest.IsolatedAsyncioTestCase):
             self.documents.workspace.config = replace(self.config, request_timeout_seconds=0.05)
             try:
                 with self.assertRaises(AdapterError) as timeout:
-                    await self.mutations.apply(preview["result"]["plan_id"])
+                    await self.mutations.apply("edit_file", preview["result"]["plan_id"])
                 self.assertEqual(timeout.exception.code, "WORKSPACE_BUSY")
             finally:
                 self.documents.workspace.config = self.config
@@ -335,7 +342,9 @@ class MutationTests(unittest.IsolatedAsyncioTestCase):
     async def test_cancel_while_draining_releases_admission_without_writes(self):
         preview = await self.preview()
         async with self.documents.generation():
-            apply = asyncio.create_task(self.mutations.apply(preview["result"]["plan_id"]))
+            apply = asyncio.create_task(
+                self.mutations.apply("edit_file", preview["result"]["plan_id"])
+            )
             await until(lambda: self.documents._exclusive)
             apply.cancel()
             with self.assertRaises(asyncio.CancelledError):
@@ -349,7 +358,7 @@ class MutationTests(unittest.IsolatedAsyncioTestCase):
         preview = await self.preview()
         self.transactions.release.clear()
         self.addCleanup(self.transactions.release.set)
-        apply = asyncio.create_task(self.mutations.apply(preview["result"]["plan_id"]))
+        apply = asyncio.create_task(self.mutations.apply("edit_file", preview["result"]["plan_id"]))
         await until(self.transactions.started.is_set)
         apply.cancel()
         await asyncio.sleep(0)
@@ -357,10 +366,10 @@ class MutationTests(unittest.IsolatedAsyncioTestCase):
         self.transactions.release.set()
         with self.assertRaises(asyncio.CancelledError):
             await apply
-        receipt = self.transactions.receipt(preview["result"]["plan_id"])
+        receipt = self.transactions.lookup("edit_file", preview["result"]["plan_id"])
         assert receipt is not None
         self.assertEqual(receipt["status"], "committed")
-        retry = await self.mutations.apply(preview["result"]["plan_id"])
+        retry = await self.mutations.apply("edit_file", preview["result"]["plan_id"])
         self.assertEqual(retry["result"], receipt)
 
     async def test_committed_but_sync_failed_is_not_rollback(self):
@@ -372,11 +381,36 @@ class MutationTests(unittest.IsolatedAsyncioTestCase):
             raise AdapterError("SERVER_EXITED", "Synthetic synchronization failure")
 
         with patch.object(self.documents, "committed", side_effect=fail):
-            applied = await self.mutations.apply(preview["result"]["plan_id"])
+            applied = await self.mutations.apply("edit_file", preview["result"]["plan_id"])
         self.assertEqual(applied["result"]["status"], "committed")
         self.assertEqual(applied["semantic_state"], "unavailable")
         self.assertTrue(self.documents.invalidated.is_set())
         self.assertEqual(self.a.read_bytes(), b"value = 9\n")
+        plan_id = preview["result"]["plan_id"]
+        with self.assertRaises(AdapterError) as wrong:
+            await self.mutations.apply("rename_symbol", plan_id)
+        self.assertEqual(wrong.exception.code, "PLAN_EXPIRED")
+        retry = await self.mutations.apply("edit_file", plan_id)
+        self.assertEqual(retry["result"], applied["result"])
+        self.assertEqual(retry["semantic_state"], "unchanged")
+        self.assertEqual(self.transactions.calls.count("apply"), 1)
+
+    async def test_lookup_uncertainty_locks_new_previews(self):
+        plan_id = (await self.preview())["result"]["plan_id"]
+        with (
+            patch.object(
+                self.transactions,
+                "lookup",
+                side_effect=AdapterError("RECOVERY_REQUIRED", "Unverified journal"),
+            ),
+            self.assertRaises(AdapterError) as denied,
+        ):
+            await self.mutations.apply("edit_file", plan_id)
+        self.assertEqual(denied.exception.code, "RECOVERY_REQUIRED")
+        with self.assertRaises(AdapterError) as locked:
+            await self.preview()
+        self.assertEqual(locked.exception.code, "RECOVERY_REQUIRED")
+        self.assertNotIn("apply", self.transactions.calls)
 
     async def test_preview_bounds_expiry_and_complete_rejection(self):
         self.mutations.config = replace(
@@ -390,7 +424,7 @@ class MutationTests(unittest.IsolatedAsyncioTestCase):
             self.mutations.plans[first["result"]["plan_id"]], expires_at=0
         )
         with self.assertRaises(AdapterError) as expired:
-            await self.mutations.apply(first["result"]["plan_id"])
+            await self.mutations.apply("edit_file", first["result"]["plan_id"])
         self.assertEqual(expired.exception.code, "PLAN_EXPIRED")
         before = self.hashes()
         for edits, expected in (
@@ -464,7 +498,7 @@ class MutationTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_mutation_successes_follow_common_result_envelope(self):
         preview = await self.preview()
-        applied = await self.mutations.apply(preview["result"]["plan_id"])
+        applied = await self.mutations.apply("edit_file", preview["result"]["plan_id"])
         for response in (preview, applied):
             with self.subTest(action=response.get("action")):
                 self.assertTrue(

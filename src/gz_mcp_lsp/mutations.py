@@ -81,7 +81,8 @@ class Mutations:
             raise AdapterError("UNSUPPORTED", "Hard-linked mutation targets are unsupported")
         return snapshot
 
-    def _retain(self, operation: str, plan: EditPlan) -> Result:
+    def _retain(self, plan: EditPlan) -> Result:
+        operation = plan.operation
         now = time.time()
         self.plans = {
             key: value
@@ -92,7 +93,7 @@ class Mutations:
             raise AdapterError("LIMIT_EXCEEDED", "Retained preview capacity is exhausted")
         payload = plan_payload(plan)
         planned_files = payload["files"]
-        self._receipt_budget(plan.plan_id, planned_files)
+        self._receipt_budget(operation, plan.plan_id, planned_files)
         files: list[Json] = []
         for file, planned in zip(plan.files, planned_files, strict=True):
             diff = "".join(
@@ -131,7 +132,9 @@ class Mutations:
         self.plans[plan.plan_id] = plan
         return result
 
-    def _receipt_budget(self, plan_id: str, planned_files: list[dict[str, Json]]) -> None:
+    def _receipt_budget(
+        self, operation: str, plan_id: str, planned_files: list[dict[str, Json]]
+    ) -> None:
         # stat identities on the two supported 64-bit platforms fit these bounds.
         identity: dict[str, Json] = {key: 2**64 for key in ("device", "inode", "mode", "links")}
         files: list[Json] = []
@@ -155,10 +158,7 @@ class Mutations:
             "status": "recovery_required",
             "files": files,
         }
-        bounded(
-            self._outcome(receipt, "unavailable") | {"operation": "rename_symbol"},
-            self.config.limits.result_bytes,
-        )
+        self._outcome(operation, receipt, "unavailable")
 
     async def preview_edit(self, uri: str, edits: Sequence[TextEdit], expected_hash: str) -> Result:
         self._check()
@@ -179,9 +179,13 @@ class Mutations:
                 uri: [{"range": range_json(e.range), "newText": e.new_text} for e in edits]
             }
             plan = plan_workspace_edit(
-                {"changes": changes}, {uri: snapshot}, context.generation, limits=self.config.limits
+                {"changes": changes},
+                {uri: snapshot},
+                context.generation,
+                operation="edit_file",
+                limits=self.config.limits,
             )
-        return self._retain("edit_file", plan)
+        return self._retain(plan)
 
     async def _prepare_rename(
         self, context: GenerationContext, origin: Snapshot, params: dict[str, Json]
@@ -241,32 +245,41 @@ class Mutations:
             for target, _, _ in targets:
                 snapshots[target] = await _owned_io(self._snapshot, target)
             plan = plan_workspace_edit(
-                edit, snapshots, context.generation, limits=self.config.limits
+                edit,
+                snapshots,
+                context.generation,
+                operation="rename_symbol",
+                limits=self.config.limits,
             )
-        return self._retain("rename_symbol", plan)
+        return self._retain(plan)
 
-    async def apply(self, plan_id: str) -> Result:
+    async def apply(self, operation: str, plan_id: str) -> Result:
         self._check()
         if not isinstance(plan_id, str) or re.fullmatch("[0-9a-f]{64}", plan_id) is None:
             raise AdapterError("INVALID_INPUT", "Invalid preview identity")
-        return await self._apply(plan_id)
+        try:
+            return await self._apply(operation, plan_id)
+        except AdapterError as error:
+            if error.code == "RECOVERY_REQUIRED":
+                self.lockout = True
+            raise
 
-    async def _apply(self, plan_id: str) -> Result:
-        receipt = await _owned_io(self.transactions.receipt, plan_id)
+    async def _apply(self, operation: str, plan_id: str) -> Result:
+        receipt = await _owned_io(self.transactions.lookup, operation, plan_id)
         if receipt is not None:
-            return self._outcome(receipt, "unchanged")
+            return self._outcome(operation, receipt, "unchanged")
         plan = self.plans.get(plan_id)
+        if plan is not None and plan.operation != operation:
+            raise AdapterError("PLAN_EXPIRED", "Preview is unavailable")
         if plan is None or plan.expires_at <= time.time():
             self.plans.pop(plan_id, None)
-            raise AdapterError(
-                "PLAN_EXPIRED", "Preview is missing or expired; request a fresh preview"
-            )
+            raise AdapterError("PLAN_EXPIRED", "Preview is unavailable")
         async with self.documents.exclusive():
             # Another apply may have finished while this caller waited for admission.
             self._check()
-            receipt = await _owned_io(self.transactions.receipt, plan_id)
+            receipt = await _owned_io(self.transactions.lookup, operation, plan_id)
             if receipt is not None:
-                return self._outcome(receipt, "unchanged")
+                return self._outcome(operation, receipt, "unchanged")
             await self.documents.validate_generation(plan.generation)
             return await _finish(self._commit(plan))
 
@@ -278,7 +291,8 @@ class Mutations:
                 self.lockout = True
                 await self.documents.committed(())
             raise
-        self.lockout = receipt["status"] == "recovery_required"
+        if receipt["status"] == "recovery_required":
+            self.lockout = True
         semantic = "invalidated"
         try:
             snapshots = []
@@ -292,14 +306,14 @@ class Mutations:
             with contextlib.suppress(Exception):
                 await self.documents.committed(())
         self.plans.pop(plan.plan_id, None)
-        return self._outcome(receipt, semantic)
+        return self._outcome(plan.operation, receipt, semantic)
 
-    def _outcome(self, receipt: dict[str, Json], semantic: str) -> Result:
+    def _outcome(self, operation: str, receipt: dict[str, Json], semantic: str) -> Result:
         value = envelope(
-            "apply", self.session.generation, receipt, {}, self.config.limits.result_bytes
+            operation, self.session.generation, receipt, {}, self.config.limits.result_bytes
         )
         value.update({"action": "apply", "semantic_state": semantic})
-        bounded(value | {"operation": "rename_symbol"}, self.config.limits.result_bytes)
+        bounded(value, self.config.limits.result_bytes)
         return value
 
 

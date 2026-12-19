@@ -1,6 +1,6 @@
 [project]
 name = "gz-mcp-lsp"
-version = "0.3.0"
+version = "0.4.0"
 description = "ty-backed semantic navigation and guarded Python source changes for Codex over MCP"
 readme = "README.md"
 requires-python = ">=3.14,<3.15"

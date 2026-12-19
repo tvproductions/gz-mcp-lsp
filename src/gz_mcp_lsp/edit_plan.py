@@ -19,6 +19,7 @@ from gz_mcp_lsp.source_text import parse_range, range_json
 from gz_mcp_lsp.workspace import Workspace
 
 _DEFAULT_LIMITS = Limits()
+MUTATION_OPERATIONS = ("edit_file", "rename_symbol")
 
 type _DocumentEdits = tuple[str, int | None, list[Json]]
 
@@ -58,6 +59,7 @@ class EditPlan:
     """Content identity and expiry under one workspace/session generation."""
 
     plan_id: str
+    operation: str
     generation: str
     files: tuple[PlannedFile, ...]
     expires_at: float
@@ -260,6 +262,7 @@ def plan_workspace_edit(
     snapshots: Mapping[str, Snapshot],
     generation: str,
     *,
+    operation: str,
     limits: Limits = _DEFAULT_LIMITS,
     expires_at: float | None = None,
 ) -> EditPlan:
@@ -272,6 +275,8 @@ def plan_workspace_edit(
         or not generation
     ):
         raise AdapterError("UNSUPPORTED", "Unsupported WorkspaceEdit")
+    if operation not in MUTATION_OPERATIONS:
+        raise AdapterError("INVALID_INPUT", "Invalid mutation operation")
     if _input_size(edit) > limits.staged_bytes:
         raise AdapterError("LIMIT_EXCEEDED", "WorkspaceEdit metadata exceeds its byte budget")
     expiry = time.time() + limits.plan_ttl_seconds if expires_at is None else expires_at
@@ -283,7 +288,7 @@ def plan_workspace_edit(
         raise AdapterError("LIMIT_EXCEEDED", "Too many mutation targets")
     annotation_ids = {annotation.annotation_id for annotation in annotations}
     files = _plan_files(documents, snapshots, annotation_ids, limits)
-    plan = EditPlan("", generation, files, float(expiry), annotations)
+    plan = EditPlan("", operation, generation, files, float(expiry), annotations)
     return replace(plan, plan_id=plan_digest(plan))
 
 
@@ -336,6 +341,7 @@ def _preimage(snapshot: Snapshot, version: int | None) -> None:
 
 
 class PlanPayload(TypedDict):
+    operation: str
     schema_version: int
     generation: str
     expires_at: float
@@ -384,7 +390,8 @@ def plan_payload(plan: EditPlan) -> PlanPayload:
         for item in plan.annotations
     ]
     return {
-        "schema_version": 1,
+        "schema_version": 2,
+        "operation": plan.operation,
         "generation": plan.generation,
         "expires_at": plan.expires_at,
         "files": files,

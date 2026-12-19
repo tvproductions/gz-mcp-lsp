@@ -1,11 +1,13 @@
 """Guarded transaction failures, durable receipts and zero-write denials."""
 
 import hashlib
+import json
 import os
 import stat
 import sys
 import tempfile
 import unittest
+from copy import deepcopy
 from dataclasses import replace
 from pathlib import Path
 from typing import cast
@@ -63,7 +65,9 @@ class TransactionFixture(unittest.TestCase):
             ]
             for uri in snapshots
         }
-        return plan_workspace_edit({"changes": edits}, snapshots, "synthetic-generation")
+        return plan_workspace_edit(
+            {"changes": edits}, snapshots, "synthetic-generation", operation="edit_file"
+        )
 
     def images(self):
         return {
@@ -239,7 +243,7 @@ class FilesystemTests(TransactionFixture):
         self.assertEqual(replace_count_after_retry, replace_count_before_retry)
         self.assertEqual(replace_count_before_retry, 2)
         restarted = self.transactions()
-        self.assertEqual(restarted.receipt(plan.plan_id), committed)
+        self.assertEqual(restarted.lookup("edit_file", plan.plan_id), committed)
         self.assertEqual(restarted.apply(replace(plan, expires_at=0)), committed)
         self.assertEqual(self.a.read_bytes(), b"first = 10\r\n")
         self.assertEqual(stat.S_IMODE(self.a.stat().st_mode), 0o640)
@@ -263,7 +267,7 @@ class FilesystemTests(TransactionFixture):
 
         self.assertEqual(receipt["status"], "rolled_back")
         self.assertEqual(self.images(), before)
-        self.assertEqual(self.transactions().receipt(plan.plan_id), receipt)
+        self.assertEqual(self.transactions().lookup("edit_file", plan.plan_id), receipt)
 
     def test_final_journal_directory_sync_failure_requires_recovery(self):
         plan = self.plan()
@@ -295,10 +299,12 @@ class FilesystemTests(TransactionFixture):
         self.assertEqual(self.a.read_bytes(), b"first = 10\r\n")
         self.assertEqual(self.b.read_bytes(), b"second = 20\n")
         restarted = self.transactions()
-        self.assertIsNone(restarted.receipt(plan.plan_id))
+        with self.assertRaises(AdapterError) as incomplete:
+            restarted.lookup("edit_file", plan.plan_id)
+        self.assertEqual(incomplete.exception.code, "RECOVERY_REQUIRED")
         (receipt,) = restarted.recover()
         self.assertEqual(receipt["status"], "committed")
-        self.assertEqual(restarted.receipt(plan.plan_id), receipt)
+        self.assertEqual(restarted.lookup("edit_file", plan.plan_id), receipt)
 
     def test_receipt_write_failure_preserves_durable_commit(self):
         plan = self.plan()
@@ -314,7 +320,9 @@ class FilesystemTests(TransactionFixture):
         self.assertEqual(self.a.read_bytes(), b"first = 10\r\n")
         self.assertEqual(self.b.read_bytes(), b"second = 20\n")
         restarted = self.transactions()
-        self.assertIsNone(restarted.receipt(plan.plan_id))
+        with self.assertRaises(AdapterError) as incomplete:
+            restarted.lookup("edit_file", plan.plan_id)
+        self.assertEqual(incomplete.exception.code, "RECOVERY_REQUIRED")
         (receipt,) = restarted.recover()
         self.assertEqual(receipt["status"], "committed")
         self.assertEqual(restarted.apply(replace(plan, expires_at=0)), receipt)
@@ -351,8 +359,6 @@ class FilesystemTests(TransactionFixture):
         self.assertEqual(self.images(), before)
 
     def test_malformed_receipt_fails_closed(self):
-        import json
-
         plan = self.plan()
         self.transactions().apply(plan)
         receipt_path = self.state / plan.plan_id / "receipt.json"
@@ -369,9 +375,143 @@ class FilesystemTests(TransactionFixture):
                 )
                 before = self.images()
                 with self.assertRaises(AdapterError) as error:
-                    self.transactions().receipt(plan.plan_id)
+                    self.transactions().lookup("edit_file", plan.plan_id)
                 self.assertEqual(error.exception.code, "RECOVERY_REQUIRED")
                 self.assertEqual(self.images(), before)
+
+    def test_receipt_tool_after_restart(self):
+        plan = self.plan()
+        receipt = self.transactions().apply(plan)
+        self.a.write_bytes(b"later edit\n")
+        before = self.images()
+        restarted = self.transactions()
+        with self.assertRaises(AdapterError) as wrong:
+            restarted.lookup("rename_symbol", plan.plan_id)
+        self.assertEqual(wrong.exception.code, "PLAN_EXPIRED")
+        self.assertEqual(restarted.lookup("edit_file", plan.plan_id), receipt)
+        self.assertEqual(before, self.images())
+
+    def test_unverified_journal_denies_receipt(self):
+        plan = self.plan()
+        self.transactions().apply(plan)
+        before = self.images()
+        path = self.state / plan.plan_id / "journal.json"
+        original = json.loads(path.read_text())["record"]
+        missing_operation = original["plan"].copy()
+        del missing_operation["operation"]
+        invalid_mode = deepcopy(original["files"])
+        invalid_mode[0]["after_identity"]["mode"] = 2**100
+        for update in (
+            {"files": invalid_mode},
+            {"plan": missing_operation},
+            {"phase": "applying"},
+            {"phase": "rolled_back"},
+            {"workspace_identity": [0, 0]},
+        ):
+            with self.subTest(update=list(update)):
+                self.write_record(path, original | update)
+                with self.assertRaises(AdapterError) as corrupt:
+                    self.transactions().lookup("edit_file", plan.plan_id)
+                self.assertEqual(corrupt.exception.code, "RECOVERY_REQUIRED")
+                self.assertEqual(before, self.images())
+        path.unlink()
+        with self.assertRaises(AdapterError) as unavailable:
+            self.transactions().lookup("rename_symbol", plan.plan_id)
+        self.assertEqual(unavailable.exception.code, "RECOVERY_REQUIRED")
+        self.assertEqual(before, self.images())
+
+    @staticmethod
+    def record_digest(record):
+        body = json.dumps(record, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+        return hashlib.sha256(body.encode("utf-8")).hexdigest()
+
+    def write_record(self, path, record):
+        path.write_text(json.dumps({"record": record, "sha256": self.record_digest(record)}))
+
+    def test_verified_legacy_plan_shape_and_digest(self):
+        plan = self.plan()
+        receipt = self.transactions().apply(plan)
+        self.a.write_bytes(b"later edit\n")
+        before = self.images()
+        directory = self.state / plan.plan_id
+        journal = json.loads((directory / "journal.json").read_text())["record"]
+        payload = journal["plan"].copy()
+        del payload["operation"]
+        for version, valid in ((2, False), (1, True)):
+            with self.subTest(version=version):
+                payload["schema_version"] = version
+                identity = self.record_digest(payload)
+                target = self.state / identity
+                directory.rename(target)
+                directory = target
+                self.write_record(
+                    directory / "journal.json", journal | {"plan": payload, "plan_id": identity}
+                )
+                expected = dict(receipt) | {"plan_id": identity}
+                self.write_record(directory / "receipt.json", expected)
+                for operation in ("edit_file", "rename_symbol"):
+                    if valid:
+                        self.assertEqual(self.transactions().lookup(operation, identity), expected)
+                    else:
+                        with self.assertRaises(AdapterError) as unavailable:
+                            self.transactions().lookup(operation, identity)
+                        self.assertEqual(unavailable.exception.code, "RECOVERY_REQUIRED")
+                self.assertEqual(before, self.images())
+
+    def test_duplicate_durable_target_is_unverifiable(self):
+        plan = self.plan()
+        receipt = self.transactions().apply(plan)
+        before = self.images()
+        directory = self.state / plan.plan_id
+        original = json.loads((directory / "journal.json").read_text())["record"]
+        for duplicate in ("uri", "identity"):
+            with self.subTest(duplicate=duplicate):
+                journal = deepcopy(original)
+                result = json.loads(json.dumps(receipt))
+                first, second = journal["plan"]["files"]
+                if duplicate == "identity":
+                    second["identity"] = first["identity"]
+                    journal["files"][1]["before_identity"] = first["identity"]
+                    result["files"][1]["before_identity"] = first["identity"]
+                    result["files"][1]["mode"] = result["files"][0]["mode"]
+                else:
+                    alias = first["uri"].replace("/a.py", "/%61.py")
+                    second["uri"] = second["snapshot_uri"] = alias
+                    journal["files"][1]["uri"] = result["files"][1]["uri"] = alias
+                identity = self.record_digest(journal["plan"])
+                target = self.state / identity
+                directory.rename(target)
+                directory = target
+                self.write_record(directory / "journal.json", journal | {"plan_id": identity})
+                self.write_record(directory / "receipt.json", result | {"plan_id": identity})
+                with self.assertRaises(AdapterError) as invalid:
+                    self.transactions().lookup("edit_file", identity)
+                self.assertEqual(invalid.exception.code, "RECOVERY_REQUIRED")
+                self.assertEqual(before, self.images())
+
+    def test_invalid_terminal_identities_cannot_reconstruct_receipt(self):
+        plan = self.plan()
+        self.transactions().apply(plan)
+        before = self.images()
+        directory = self.state / plan.plan_id
+        path = directory / "journal.json"
+        original = json.loads(path.read_text())["record"]
+        (directory / "receipt.json").unlink()
+        for phase in ("rolled_back", "committed"):
+            with self.subTest(phase=phase):
+                record = deepcopy(original)
+                record["phase"] = phase
+                for file in record["files"]:
+                    if phase == "rolled_back":
+                        file["status"] = "restored"
+                    else:
+                        file["restore_identity"] = file["before_identity"]
+                self.write_record(path, record)
+                (outcome,) = self.transactions().recover()
+                self.assertEqual(outcome["status"], "recovery_required")
+                self.assertFalse((directory / "receipt.json").exists())
+                self.assertEqual(before, self.images())
+                (self.state / "blocked.json").unlink()
 
     def test_invalid_lockout_metadata_is_never_recovery_success(self):
         adapter = self.transactions()

@@ -442,6 +442,8 @@ class MutationLifecycleTests(unittest.IsolatedAsyncioTestCase):
             await until(lambda: plan_id in self.tx.receipts)
             retry = await client.call_tool("edit_file", {"action": "apply", "plan_id": plan_id})
             self.assertFalse(retry.is_error, retry.content)
-            self.assertEqual(retry.structured_content["result"], self.tx.receipts[plan_id])
+            self.assertEqual(
+                retry.structured_content["result"], self.tx.lookup("edit_file", plan_id)
+            )
             self.assertEqual(self.tx.calls.count("apply"), 1)
             self.assertEqual(self.source.read_bytes(), b"value = 9\n")

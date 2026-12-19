@@ -37,6 +37,7 @@ def preview(config: Config, workspace: Workspace):
         {"changes": changes},
         snapshots,
         "disposable-session",
+        operation="edit_file",
         expires_at=4102444800,
     )
 

@@ -2,10 +2,10 @@
 
 ## Resume point
 
-Read the Docs delivery for 0.3.0 is verified. The next planned work is the
-0.4.0 write-authority and legacy receipt recovery release. Reconcile that
-scope against the published 0.3.0 baseline before starting qualification.
-[Publication record](evidence/2026-12-13-release-qualification.md#verified-030-publication) ·
+The pending 0.4.0 release covers write authority and legacy receipt recovery.
+Qualify the installed candidate against the published 0.3.0 baseline and
+the 0.2.4 legacy recovery corpus on macOS and Linux.
+[Candidate scope](evidence/2026-12-13-release-qualification.md#040-candidate-scope) ·
 [Roadmap](../ROADMAP.md#minor-releases-toward-100)
 
 ## December 19 post-publication save point

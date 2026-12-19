@@ -5,6 +5,7 @@ import json
 import tempfile
 import unittest
 from dataclasses import FrozenInstanceError, replace
+from functools import partial
 from pathlib import Path
 from unittest.mock import patch
 
@@ -22,7 +23,7 @@ class EditPlanTests(unittest.TestCase):
         except ImportError as error:
             self.fail(f"Pure edit planning absent: {error}")
         self.plan_edits = plan_edits
-        self.plan_workspace_edit = plan_workspace_edit
+        self.plan_workspace_edit = partial(plan_workspace_edit, operation="edit_file")
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name).resolve()
@@ -148,6 +149,14 @@ class EditPlanTests(unittest.TestCase):
         first = self.plan_workspace_edit(
             request(), {self.uri: self.snapshot}, "generation", expires_at=9999999999
         )
+        rename = self.plan_workspace_edit(
+            request(),
+            {self.uri: self.snapshot},
+            "generation",
+            expires_at=9999999999,
+            operation="rename_symbol",
+        )
+        self.assertNotEqual(first.plan_id, rename.plan_id)
         same = self.plan_workspace_edit(
             request(), {self.uri: self.snapshot}, "generation", expires_at=9999999999
         )

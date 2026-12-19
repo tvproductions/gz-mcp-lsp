@@ -2,15 +2,14 @@
 
 ## Resume point
 
-Start `1.0-07` from `main` when the next minor is taken up. The published
-baseline is 0.4.0 at `50ed0bd7b5682ff8c049c9784f052ea61f4436bd`. Confirm
-0.5.0 scope at intake, then compare the current MCP results against the
-approved contract. Verify all 15 domain codes, redaction, and contextual
-retryability, including both `TIMEOUT` and `WORKSPACE_BUSY` variants. Check
-empty success, protocol cancellation, rollback and a committed write with
-failed semantic refresh separately. Document what the caller should do for
-each outcome. The roadmap assigns direct ty comparisons, freshness and
-lifecycle qualification, and expanded native host support to later minors.
+`1.0-07` development is complete on `release/0.5.0`, based
+on `main` at `91eb515e5a228e81928977f3c8d852c6ce5b71d6`. The published
+baseline remains `v0.4.0` at `50ed0bd7b5682ff8c049c9784f052ea61f4436bd`.
+The package, lock, MCP and LSP mirrors agree on the pending 0.5.0 minor.
+Use this branch for exact-commit CI and the release artifact rehearsal.
+The roadmap assigns direct ty comparisons, freshness and lifecycle
+qualification, and expanded native host support to later minors.
+[0.5.0 scope and evidence](evidence/2026-12-13-release-qualification.md#050-scope) ·
 [Public contract](requirements/1.0/public-contract.md#typed-failures-and-retryability) ·
 [Implementation plan](superpowers/plans/2026-12-16-stable-contract.md) ·
 [Roadmap](../ROADMAP.md#minor-releases-toward-100)

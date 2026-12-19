@@ -1,12 +1,14 @@
-"""Actual SDK composition, strict raw arguments and production hover results."""
+"""Actual SDK composition, strict raw arguments and tool outcomes."""
 
+import asyncio
+import hashlib
 import json
 import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any, cast
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, Mock, patch
 
 from jsonschema import Draft202012Validator
 from mcp import types
@@ -14,8 +16,12 @@ from mcp.client import Client
 from mcp.server.context import ServerRequestContext
 
 from gz_mcp_lsp.config import Config
+from gz_mcp_lsp.lsp_transport import RpcClient
+from gz_mcp_lsp.models import AdapterError, Json
 from gz_mcp_lsp.session import Session
+from gz_mcp_lsp.workspace import Workspace
 from tests.test_documents import FakeSession
+from tests.test_lsp_transport import RecordingWriter, frame, unpack
 
 
 class StubSession(FakeSession):
@@ -176,6 +182,172 @@ class MutationLifecycleTests(unittest.IsolatedAsyncioTestCase):
 
         return create_server(config or self.config, cast("Session", self.session))
 
+    def assert_tool_payload(self, result, operation, *, is_error):
+        self.assertIs(result.is_error, is_error)
+        self.assertEqual(len(result.content), 1)
+        content = result.content[0]
+        self.assertIsInstance(content, types.TextContent)
+        assert isinstance(content, types.TextContent)
+        payload = result.structured_content
+        self.assertEqual(json.loads(content.text), payload)
+        self.assertEqual(payload["schema_version"], 1)
+        self.assertEqual(payload["operation"], operation)
+        return payload
+
+    def assert_domain_error(self, result, operation, code, *, retryable=False, details=None):
+        payload = self.assert_tool_payload(result, operation, is_error=True)
+        self.assertEqual(set(payload), {"schema_version", "operation", "error"})
+        error = payload["error"]
+        self.assertEqual(set(error), {"code", "message", "retryable", "details"})
+        self.assertEqual(error["code"], code)
+        self.assertIs(error["retryable"], retryable)
+        self.assertEqual(error["details"], {} if details is None else details)
+        self.assertIsInstance(error["message"], str)
+        self.assertTrue(error["message"])
+        body = result.content[0].text
+        for private in (self.source.name, "value = 1", "private-fixture", "Traceback"):
+            self.assertNotIn(private, body)
+
+    def hover_arguments(self):
+        return {"uri": self.source.as_uri(), "position": {"line": 0, "character": 0}}
+
+    def edit_preview_arguments(self):
+        return {
+            "action": "preview",
+            "uri": self.source.as_uri(),
+            "expected_hash": hashlib.sha256(self.source.read_bytes()).hexdigest(),
+            "edits": [
+                {
+                    "range": {
+                        "start": {"line": 0, "character": 8},
+                        "end": {"line": 0, "character": 9},
+                    },
+                    "new_text": "9",
+                }
+            ],
+        }
+
+    async def test_domain_outcomes(self):
+        hover = self.hover_arguments()
+        apply = {"action": "apply", "plan_id": "0" * 64}
+        cases = (
+            ("INVALID_INPUT", "hover", hover | {"position": {"line": False, "character": 0}}),
+            (
+                "OUTSIDE_WORKSPACE",
+                "hover",
+                hover | {"uri": (self.base / "private-fixture.py").as_uri()},
+            ),
+            ("UNSUPPORTED", "diagnostics", {"uri": hover["uri"]}),
+            (
+                "SOURCE_UNAVAILABLE",
+                "hover",
+                hover | {"uri": (self.root / "private-fixture.py").as_uri()},
+            ),
+            ("PLAN_EXPIRED", "edit_file", apply),
+            ("CONFLICT", "edit_file", self.edit_preview_arguments() | {"expected_hash": "0" * 64}),
+        )
+        async with Client(self.server()) as client:
+            for code, name, arguments in cases:
+                with self.subTest(code=code):
+                    self.assert_domain_error(await client.call_tool(name, arguments), name, code)
+            with patch.object(
+                self.session.rpc, "request", side_effect=RuntimeError("private-fixture")
+            ):
+                unexpected = await client.call_tool("hover", hover)
+            self.assert_domain_error(unexpected, "hover", "PROTOCOL_ERROR")
+            with patch.object(Workspace, "_checked_stat", side_effect=OSError("private-fixture")):
+                busy = await client.call_tool("hover", hover)
+            self.assert_domain_error(busy, "hover", "WORKSPACE_BUSY")
+            clock = Mock(side_effect=[0.0, self.config.request_timeout_seconds + 1])
+            with patch("gz_mcp_lsp.workspace.time", SimpleNamespace(monotonic=clock)):
+                timed_out = await client.call_tool("hover", hover)
+            self.assert_domain_error(timed_out, "hover", "TIMEOUT")
+            self.session.state = "FAILED"
+            exited = await client.call_tool("hover", hover)
+            self.assert_domain_error(exited, "hover", "SERVER_EXITED")
+            self.session.state = "READY"
+
+    async def test_result_and_workspace_limits_are_distinct(self):
+        payload = b"value = 1\n"
+        limits = self.replace(self.config.limits, file_bytes=len(payload), result_bytes=1)
+        config = self.replace(self.config, limits=limits)
+        self.session.rpc.release.set()
+        async with Client(self.server(config)) as client:
+            hover = self.hover_arguments()
+            result = await client.call_tool("hover", hover)
+            self.assert_domain_error(result, "hover", "RESULT_LIMIT")
+            self.source.write_bytes(payload + b"# private-fixture\n")
+            result = await client.call_tool("hover", hover)
+            self.assert_domain_error(result, "hover", "LIMIT_EXCEEDED")
+
+    async def test_reader_capacity_and_semantic_deadline_are_retryable(self):
+        limits = self.replace(self.config.limits, in_flight_reads=1)
+        config = self.replace(self.config, limits=limits, request_timeout_seconds=1)
+        hover = self.hover_arguments()
+        async with Client(self.server(config)) as client, asyncio.timeout(10):
+            async with asyncio.TaskGroup() as tasks:
+                pending = tasks.create_task(client.call_tool("hover", hover))
+                await self.session.rpc.started.wait()
+                busy = await client.call_tool("hover", hover)
+                self.assert_domain_error(busy, "hover", "WORKSPACE_BUSY", retryable=True)
+            self.assert_domain_error(pending.result(), "hover", "TIMEOUT", retryable=True)
+            self.session.rpc.release.set()
+            result = await client.call_tool("hover", hover)
+            self.assert_tool_payload(result, "hover", is_error=False)
+
+    async def test_changed_generation_does_not_return_hover_result(self):
+        hover = self.hover_arguments()
+        async with Client(self.server()) as client, asyncio.timeout(10):
+            async with asyncio.TaskGroup() as tasks:
+                pending = tasks.create_task(client.call_tool("hover", hover))
+                await self.session.rpc.started.wait()
+                self.source.write_bytes(b"value = 'changed'\n")
+                self.session.rpc.release.set()
+            self.assert_domain_error(pending.result(), "hover", "STALE_DOCUMENT")
+
+    async def test_empty_success_and_protocol_error_redaction(self):
+        reader = asyncio.StreamReader()
+        writer = RecordingWriter()
+        rpc = RpcClient(reader, cast("asyncio.StreamWriter", writer), self.config)
+        rpc.start()
+        self.addAsyncCleanup(rpc.close)
+        self.enterContext(patch.object(self.session, "rpc", rpc))
+        hover = self.hover_arguments()
+        private = "Traceback: /private-fixture/a.py: value = 1"
+        cases: tuple[tuple[dict[str, Json], str | None, dict[str, int] | None], ...] = (
+            ({"result": None}, None, None),
+            (
+                {"error": {"code": -32601, "message": private, "data": private}},
+                "UNSUPPORTED",
+                {"lsp_code": -32601},
+            ),
+            (
+                {"error": {"code": -32603, "message": private, "data": private}},
+                "PROTOCOL_ERROR",
+                {"lsp_code": -32603},
+            ),
+            ({"error": {"code": True, "message": private}}, "PROTOCOL_ERROR", None),
+        )
+        async with Client(self.server()) as client, asyncio.timeout(10):
+            for index, (reply, code, details) in enumerate(cases):
+                with self.subTest(code=code, case=index):
+                    async with asyncio.TaskGroup() as tasks:
+                        pending = tasks.create_task(client.call_tool("hover", hover))
+                        if index == 0:
+                            opened = unpack(await writer.sent.get())
+                            self.assertEqual(opened["method"], "textDocument/didOpen")
+                        request = unpack(await writer.sent.get())
+                        self.assertEqual(request["method"], "textDocument/hover")
+                        reader.feed_data(frame({"jsonrpc": "2.0", "id": request["id"], **reply}))
+                    result = pending.result()
+                    if code is None:
+                        value = self.assert_tool_payload(result, "hover", is_error=False)
+                        self.assertIsNone(value["result"])
+                        self.assertIs(value["complete"], True)
+                        self.assertNotIn("error", value)
+                    else:
+                        self.assert_domain_error(result, "hover", code, details=details)
+
     async def test_lifespan_recovers_before_mutation_admission(self):
         import asyncio
 
@@ -227,8 +399,7 @@ class MutationLifecycleTests(unittest.IsolatedAsyncioTestCase):
                 ("rename_symbol", {"action": "apply", "plan_id": "0" * 64}),
             ):
                 result = await client.call_tool(name, arguments)
-                self.assertTrue(result.is_error)
-                self.assertEqual(result.structured_content["error"]["code"], "RECOVERY_REQUIRED")
+                self.assert_domain_error(result, name, "RECOVERY_REQUIRED")
         self.assertEqual(self.source.read_bytes(), b"value = 1\n")
         self.assertNotIn("apply", self.tx.calls)
 
@@ -241,9 +412,9 @@ class MutationLifecycleTests(unittest.IsolatedAsyncioTestCase):
                 result = await client.call_tool(
                     "edit_file", {"action": "apply", "plan_id": "0" * 64}
                 )
-                self.assertTrue(result.is_error)
-                self.assertEqual(
-                    result.structured_content["error"]["code"],
+                self.assert_domain_error(
+                    result,
+                    "edit_file",
                     "MUTATIONS_DISABLED" if disabled else "UNSUPPORTED",
                 )
             self.assertNotIn("recover", self.tx.calls)
@@ -364,8 +535,6 @@ class MutationLifecycleTests(unittest.IsolatedAsyncioTestCase):
         self.assertNotIn("apply", self.tx.calls)
 
     async def test_recovery_exception_is_lockout_not_empty_success(self):
-        from gz_mcp_lsp.models import AdapterError
-
         self.tx.error = AdapterError("RECOVERY_REQUIRED", "Corrupt private state")
         async with Client(self.server()) as client:
             result = await client.call_tool("edit_file", {"action": "apply", "plan_id": "0" * 64})
@@ -401,38 +570,60 @@ class MutationLifecycleTests(unittest.IsolatedAsyncioTestCase):
             self.assertTrue(self.session.entered)
         self.assertEqual(self.source.read_bytes(), b"value = 1\n")
 
-    async def test_sdk_cancelled_apply_retains_receipt_and_does_not_reapply(self):
-        import asyncio
-        import hashlib
+    async def previewed_apply_arguments(self, client):
+        preview = await client.call_tool("edit_file", self.edit_preview_arguments())
+        payload = self.assert_tool_payload(preview, "edit_file", is_error=False)
+        return {"action": "apply", "plan_id": payload["result"]["plan_id"]}
 
+    async def test_rollback_is_a_delivered_receipt(self):
+        async with Client(self.server()) as client:
+            apply = await self.previewed_apply_arguments(client)
+            receipt = {
+                "schema_version": 1,
+                "plan_id": apply["plan_id"],
+                "status": "rolled_back",
+                "files": [],
+            }
+            with patch.object(self.tx, "apply", return_value=receipt):
+                result = await client.call_tool("edit_file", apply)
+            payload = self.assert_tool_payload(result, "edit_file", is_error=False)
+            self.assertEqual(payload["action"], "apply")
+            self.assertEqual(payload["result"], receipt)
+            self.assertEqual(payload["semantic_state"], "invalidated")
+            self.assertNotIn("error", payload)
+        self.assertEqual(self.source.read_bytes(), b"value = 1\n")
+
+    async def test_committed_receipt_survives_failed_semantic_refresh(self):
+        self.tx.paths = {self.source.as_uri(): self.source}
+        self.session.rpc.release.set()
+        async with Client(self.server()) as client:
+            hover = await client.call_tool("hover", self.hover_arguments())
+            self.assert_tool_payload(hover, "hover", is_error=False)
+            apply = await self.previewed_apply_arguments(client)
+            with patch.object(self.session.rpc, "notify", side_effect=OSError("private-fixture")):
+                result = await client.call_tool("edit_file", apply)
+            payload = self.assert_tool_payload(result, "edit_file", is_error=False)
+            self.assertEqual(payload["semantic_state"], "unavailable")
+            self.assertEqual(payload["result"]["status"], "committed")
+            self.assertNotIn("error", payload)
+            self.assertNotIn("private-fixture", str(payload))
+            retry = await client.call_tool("edit_file", apply)
+            retained = self.assert_tool_payload(retry, "edit_file", is_error=False)
+            self.assertEqual(retained["result"], payload["result"])
+            self.assertEqual(retained["semantic_state"], "unchanged")
+        self.assertEqual(self.tx.calls.count("apply"), 1)
+        self.assertEqual(self.source.read_bytes(), b"value = 9\n")
+
+    async def test_sdk_cancelled_apply_retains_receipt_and_does_not_reapply(self):
         from tests.test_mutations import until
 
         self.tx.paths = {self.source.as_uri(): self.source}
         async with Client(self.server()) as client:
-            preview = await client.call_tool(
-                "edit_file",
-                {
-                    "action": "preview",
-                    "uri": self.source.as_uri(),
-                    "expected_hash": hashlib.sha256(self.source.read_bytes()).hexdigest(),
-                    "edits": [
-                        {
-                            "range": {
-                                "start": {"line": 0, "character": 8},
-                                "end": {"line": 0, "character": 9},
-                            },
-                            "new_text": "9",
-                        }
-                    ],
-                },
-            )
-            self.assertFalse(preview.is_error, preview.content)
-            plan_id = preview.structured_content["result"]["plan_id"]
+            apply = await self.previewed_apply_arguments(client)
+            plan_id = apply["plan_id"]
             self.tx.release.clear()
             self.addCleanup(self.tx.release.set)
-            pending = asyncio.create_task(
-                client.call_tool("edit_file", {"action": "apply", "plan_id": plan_id})
-            )
+            pending = asyncio.create_task(client.call_tool("edit_file", apply))
             await until(self.tx.started.is_set)
             pending.cancel()
             await asyncio.sleep(0)
@@ -440,10 +631,9 @@ class MutationLifecycleTests(unittest.IsolatedAsyncioTestCase):
             with self.assertRaises(asyncio.CancelledError):
                 await pending
             await until(lambda: plan_id in self.tx.receipts)
-            retry = await client.call_tool("edit_file", {"action": "apply", "plan_id": plan_id})
-            self.assertFalse(retry.is_error, retry.content)
-            self.assertEqual(
-                retry.structured_content["result"], self.tx.lookup("edit_file", plan_id)
-            )
+            retry = await client.call_tool("edit_file", apply)
+            payload = self.assert_tool_payload(retry, "edit_file", is_error=False)
+            self.assertEqual(payload["semantic_state"], "unchanged")
+            self.assertEqual(payload["result"], self.tx.lookup("edit_file", plan_id))
             self.assertEqual(self.tx.calls.count("apply"), 1)
             self.assertEqual(self.source.read_bytes(), b"value = 9\n")

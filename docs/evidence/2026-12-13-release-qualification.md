@@ -786,6 +786,72 @@ tagged release commit, and both public quickstarts served the same pins.
 [Tagged manual build](https://app.readthedocs.org/projects/gz-mcp-lsp/builds/36784437/) ·
 [Stable manual build](https://app.readthedocs.org/projects/gz-mcp-lsp/builds/36784436/)
 
+## 0.5.0 scope
+
+The published baseline is [`v0.4.0`](https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.4.0)
+at `50ed0bd7b5682ff8c049c9784f052ea61f4436bd`. The [roadmap](../../ROADMAP.md#minor-releases-toward-100)
+selects `1.0-07` and [AC-24–AC-29](../requirements/1.0/traceability.md) for
+the next minor. The pending target is **0.5.0** because publishing the 15
+typed failures, retry guidance and receipt semantics adds a client-facing
+support commitment in the 0.x series. Preserve the existing wire envelopes,
+request schemas, plan authority and receipt behavior.
+
+Exercise all 15 domain codes at the MCP tool boundary, including both
+retryability values for `TIMEOUT` and `WORKSPACE_BUSY`. Check redaction, empty
+success, cancellation, verified rollback and committed bytes with unavailable
+semantic refresh. Publish the tool reference and recovery guidance with the
+eventual release. The existing release gate requires exact-commit checks,
+installed-artifact and documentation qualification, and maintainer acceptance
+before separate publication authorization. Direct ty comparison, broader
+freshness and lifecycle qualification, and expanded native host support are
+assigned to later minors.
+
+### 0.5.0 typed outcome development verification
+
+Local development started from `main` at
+`91eb515e5a228e81928977f3c8d852c6ce5b71d6`. Package, lock, MCP and LSP
+versions agree on 0.5.0. The dependency graph changed only in the product
+version. The focused SDK and workspace run passed 28 tests on macOS arm64
+with managed CPython 3.14.11 and uv 0.14.0.
+
+The boundary fixtures exercise all 15 codes and both retryability values
+for `TIMEOUT` and `WORKSPACE_BUSY`. An injected scan I/O failure originally
+produced `PROTOCOL_ERROR` during the configuration pass. The same regression
+now passes with non-retryable `WORKSPACE_BUSY`. The fixtures check equivalent
+structured and text responses, suppressed private error details, and retained
+numeric LSP codes where valid. They distinguish empty success, SDK cancellation,
+rollback receipt delivery and a committed receipt with unavailable semantic
+refresh. The rollback boundary fixture supplies a transaction receipt. The
+filesystem tests separately exercise restoration. The
+[tool reference](../user/tools.md#errors-and-retryability) and
+[recovery reference](../user/recovery.md#resolve-an-interrupted-apply) explain
+the caller actions.
+
+Both strict documentation builds and the navigation checks passed. The 29
+engineering utility tests, Ruff C901, qualified cognitive scoring and Lizard
+also passed. The cognitive corpus scored 696 functions at a maximum of 15.
+Lizard scored 749 functions at a maximum of 20, with no violations.
+The routine unittest run passed 227 tests with one Windows-specific skip.
+An initial hook run caught two typing defects in the new fixtures. The fixtures
+passed ty after correction. A later hook run flagged a tracked evidence edit
+made while unittest was running, even though unittest itself passed. All four
+hooks passed on the settled rerun.
+The source-independent sdist and wheel passed archive and clean-install
+verification. The built wheel ran as MCP 0.5.0 from a clean environment with
+the exported runtime lock and provisioned ty 1.5.0. It advertised nine tools,
+returned hover information, redacted a missing-source error, and denied writes
+without changing source in a workspace with spaces.
+
+The bounded freshness check reused the December 19 locked registry scan from
+0.4.0 because dependency selections match. The official sources for uv, MCP,
+ty, Ruff, pre-commit, managed Python build metadata and enabled companion
+plugins still reported the pinned release selections. GZ Lite now reports
+0.28.1 while the project pins 0.27.0. Recheck the starter at candidate intake.
+[GZ Lite release](https://github.com/tvproductions/gzlite/releases/tag/v0.28.1)
+
+The 0.5.0 work is unpublished. Exact-candidate CI, artifact rehearsal,
+installed qualification, and maintainer acceptance remain open.
+
 ## Patch release — 0.2.3
 
 The published baseline is [0.2.2](https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.2.2),

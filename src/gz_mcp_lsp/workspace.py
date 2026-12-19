@@ -162,21 +162,26 @@ class Workspace:
     def _eligible(self) -> Iterator[Path]:
         pending = [self.root]
         deadline = time.monotonic() + self.config.request_timeout_seconds
-        while pending:
-            directory = pending.pop()
-            self._checked_stat(directory)
-            with os.scandir(directory) as entries:
-                for entry in entries:
-                    candidate = self._scan_entry(entry, deadline)
-                    if candidate is None:
-                        continue
-                    path, info = candidate
-                    if stat.S_ISDIR(info.st_mode):
-                        pending.append(path)
-                        if len(pending) > self.config.limits.workspace_files:
-                            raise AdapterError("LIMIT_EXCEEDED", "Too many source directories")
-                    elif self.tracked(path):
-                        yield path
+        try:
+            while pending:
+                directory = pending.pop()
+                self._checked_stat(directory)
+                with os.scandir(directory) as entries:
+                    for entry in entries:
+                        candidate = self._scan_entry(entry, deadline)
+                        if candidate is None:
+                            continue
+                        path, info = candidate
+                        if stat.S_ISDIR(info.st_mode):
+                            pending.append(path)
+                            if len(pending) > self.config.limits.workspace_files:
+                                raise AdapterError("LIMIT_EXCEEDED", "Too many source directories")
+                        elif self.tracked(path):
+                            yield path
+        except OSError as error:
+            raise AdapterError(
+                "WORKSPACE_BUSY", "Workspace scope changed or cannot be scanned"
+            ) from error
 
     def _scan_entry(
         self, entry: os.DirEntry[str], deadline: float

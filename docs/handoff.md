@@ -2,12 +2,37 @@
 
 ## Resume point
 
-The published baseline is 0.4.0 at
-`50ed0bd7b5682ff8c049c9784f052ea61f4436bd`. The next planned minor covers
-typed operation outcomes and contextual retryability (`1.0-07`). Confirm
-the remaining scope against the published baseline at intake.
-[Publication record](evidence/2026-12-13-release-qualification.md#verified-040-publication) ·
+Start `1.0-07` from `main` when the next minor is taken up. The published
+baseline is 0.4.0 at `50ed0bd7b5682ff8c049c9784f052ea61f4436bd`. Confirm
+0.5.0 scope at intake, then compare the current MCP results against the
+approved contract. Verify all 15 domain codes, redaction, and contextual
+retryability, including both `TIMEOUT` and `WORKSPACE_BUSY` variants. Check
+empty success, protocol cancellation, rollback and a committed write with
+failed semantic refresh separately. Document what the caller should do for
+each outcome. The roadmap assigns direct ty comparisons, freshness and
+lifecycle qualification, and expanded native host support to later minors.
+[Public contract](requirements/1.0/public-contract.md#typed-failures-and-retryability) ·
+[Implementation plan](superpowers/plans/2026-12-16-stable-contract.md) ·
 [Roadmap](../ROADMAP.md#minor-releases-toward-100)
+
+## December 19 0.4.0 save point
+
+Observed at 18:59 UTC. The clean `release/0.4.0` checkout, local `main`, and
+both remote branches matched at `e54c770bc0303ccc513f8b6f8d94086c61158a93`
+before this handoff. Three-platform product CI and docs CI passed on both
+branches. GitHub showed zero open issues and pull requests. Package, lock,
+MCP and LSP versions agree on 0.4.0. The next minor is still planned.
+[Product CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50521280377) ·
+[Docs CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50521280429)
+
+The `v0.4.0` tag identifies the published source. GitHub and PyPI matched
+the accepted artifacts, the registry-installed Codex quickstart passed, and
+Pages and both Read the Docs quickstarts serve 0.4.0. Retain the 0.2.4 and
+0.3.0 recovery cases for future compatibility checks. Use a separately
+installed adapter, a disposable workspace and a project-local MCP
+registration for native product qualification.
+[Publication record](evidence/2026-12-13-release-qualification.md#verified-040-publication) ·
+[Candidate verification](evidence/2026-12-13-release-qualification.md#040-candidate-verification)
 
 ## December 19 post-publication save point
 

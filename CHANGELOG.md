@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.3.0] — 2026-12-19
+
+### Added
+
+- Rename previews report the document version requested by ty alongside the
+  adapter's snapshot version.
+
+### Changed
+
+- The MCP catalog describes the separate preview and apply request schemas
+  for `rename_symbol` and `edit_file`.
+- Updated the supported quickstart to ty 1.5.0 and the runtime to MCP SDK 2.4.0.
+- Adopted GZ Lite 0.27.0 and refreshed dependencies and build tooling.
+
+### Security
+
+- Updated the hygiene dependency urllib3 to 2.8.1 to address four published
+  advisories.
+
 ## [0.2.4] — 2026-12-14
 
 ### Changed
@@ -249,4 +268,5 @@
 Starter history remains in the initial generated commit and published starter;
 its versions and release receipts do not version or certify this product.
 
+[0.3.0]: https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.3.0
 [0.2.4]: https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.2.4

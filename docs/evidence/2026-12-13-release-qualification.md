@@ -274,7 +274,7 @@ at `b959bbec2f81b5ce146234fb4f8d3436331cb07d`. The published PyPI wheel and
 GitHub release asset both identify SHA-256
 `442e2d9f9c79b88a7db55cf846b9162fb340075ca3dfd9d0a81b10a728dd5d1b`.
 
-The [roadmap](../../ROADMAP.md#qualify-and-release-030) selects **0.3.0** for
+The release roadmap selected **0.3.0** for
 `1.0-01` and `1.0-04` through `1.0-06`. The installed catalog describes the
 existing preview and apply branches for both mutation tools. Rename previews
 add ty's requested `document_version`, and the existing snapshot version
@@ -538,8 +538,48 @@ Native Codex CLI 0.179.0 with gpt-6.2-sol on macOS arm64 discovered all
 nine tools from the hosted wheel. A model-driven definition matched the
 quickstart fixture. A programmatically approved rename preview returned
 both target version fields and preserved source. User Codex configuration
-hashes matched before and after. The exact candidate awaits maintainer
-acceptance. Publication requires separate authorization.
+hashes matched before and after.
+
+### 0.3.0 candidate acceptance
+
+On December 19, 2026, the maintainer replied “yes” to the request to accept
+the exact 0.3.0 candidate at `ae49f5ce3b9590e20bab6f3adaa3bc2654c12dae`.
+The review downloaded artifact `17316451774` from run `50504572241`
+and verified the commit, wheel and sdist against manifest SHA-256
+`1be37428b006038011cb2b7be90192eb7b4392eed465c3960bdbde5f59300404`.
+The engineering, compatibility and native evidence for this set is recorded
+above. The maintainer separately authorized publishing this set to GitHub
+Releases and PyPI and deploying the release documentation on December 19.
+
+### Verified 0.3.0 publication
+
+On December 19, the annotated tag `v0.3.0` resolved to the accepted commit
+`ae49f5ce3b9590e20bab6f3adaa3bc2654c12dae`. Product CI passed on Linux,
+macOS and Windows, and docs CI passed on the same commit on `main`.
+Both protected publishing jobs passed. Downloads from GitHub and PyPI
+matched the qualified wheel and sdist byte for byte. The GitHub manifest
+also matched the accepted digest.
+[Product CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50507519655) ·
+[Docs CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50507519616) ·
+[Promotion](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50507528798) ·
+[GitHub Release](https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.3.0) ·
+[PyPI](https://pypi.org/project/gz-mcp-lsp/0.3.0/)
+
+A fresh PyPI-only install with uv 0.14.0 and managed CPython 3.14.11
+loaded 0.3.0 and MCP 2.4.0 outside the checkout. Codex CLI 0.179.0 with
+gpt-6.2-sol and separately installed ty 1.5.0 resolved the read-only
+quickstart definition to `shared.py` at 0:4, with the complete declaration.
+The native test confirmed the source bytes and user Codex configuration
+were unchanged. The protected Pages job passed. Its public quickstart
+served the 0.3.0 and ty 1.5.0 install commands.
+[Pages deployment](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50507688998) ·
+[Public quickstart](https://tvproductions.github.io/gz-mcp-lsp/quickstart/)
+
+Read the Docs delivery remains open. The project API returned no `v0.3.0`
+version, and its most recent tagged and stable builds still identify 0.2.4.
+The project owner needs to trigger a build to sync the tag, activate
+`v0.3.0` if needed, and verify the tagged and stable manuals.
+[Read the Docs project](https://app.readthedocs.org/projects/gz-mcp-lsp/)
 
 ## December 19 write-authority development replay
 

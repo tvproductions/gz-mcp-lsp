@@ -2,26 +2,24 @@
 
 ## Resume point
 
-The refreshed 0.3.0 candidate at
-`ae49f5ce3b9590e20bab6f3adaa3bc2654c12dae` completed the qualification stage.
-The engineering gate, three-platform CI, docs builds, artifact rehearsal,
-installed compatibility and native macOS Codex smoke passed. The
-[candidate record](evidence/2026-12-13-release-qualification.md#refreshed-030-candidate)
-identifies the exact artifacts and their digests. The current published
-version is 0.2.4. The next step is explicit acceptance of this candidate.
-Publication requires separate authorization.
+The published baseline is 0.3.0 at `ae49f5ce3b9590e20bab6f3adaa3bc2654c12dae`.
+GitHub and PyPI files match the accepted artifacts, and the registry-installed
+Codex quickstart and public Pages deployment passed. Read the Docs still needs
+a project-owner build to sync `v0.3.0` and verify the tagged and stable manuals.
+[Publication record](evidence/2026-12-13-release-qualification.md#verified-030-publication)
+
+The next planned minor is 0.4.0 for originating-tool write authority and
+legacy receipt recovery. Exact-candidate qualification remains open.
+[Roadmap](../ROADMAP.md#minor-releases-toward-100)
 
 ## December 19 release save point
 
 Observed at 15:28 UTC on `release/0.3.0`. Local HEAD and the remote branch
 were both at `ae49f5ce3b9590e20bab6f3adaa3bc2654c12dae` before the handoff
 sync. The worktree held the release evidence and handoff edits.
-Use the retained artifact from run `50504572241` for the acceptance
-decision. Its manifest SHA-256 is
-`1be37428b006038011cb2b7be90192eb7b4392eed465c3960bdbde5f59300404`.
-The artifact expires March 19, 2027. Verify the manifest against the
-candidate commit and review its test evidence before accepting those
-exact bytes.
+The retained artifact from run `50504572241` expires March 19, 2027.
+The resumed review verified the manifest against the candidate commit
+and checked both package digests before the maintainer accepted the set.
 [Retained artifact](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50504572241/artifacts/17316451774) ·
 [Artifact provenance procedure](decisions/ADR-0001-001-release-artifact-provenance.md)
 

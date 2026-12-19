@@ -2,48 +2,12 @@
 
 ## Minor releases toward 1.0.0
 
-Published baseline: [0.2.4](https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.2.4)
-at `b959bbec2f81b5ce146234fb4f8d3436331cb07d`.
+Published baseline: [0.3.0](https://github.com/tvproductions/gz-mcp-lsp/releases/tag/v0.3.0)
+at `ae49f5ce3b9590e20bab6f3adaa3bc2654c12dae`.
 
-**Next minor, 0.3.0.** Ship the installed mutation request schemas and expose
-ty's requested document version on rename previews. This bundle includes the
-approved schema and rename preview choices in `1.0-01` and work in
-`1.0-04` through `1.0-06`. The additive rename result field makes this a minor
-release under the 0.x policy. Documented requests, settings, and recovery
-formats remain compatible. No migration is required.
-
-The local `release/0.3.0` branch starts at `b538ed5`, after the installed
-contract checks. The package, lock, MCP and LSP versions target 0.3.0. The
-local gate, source-independent build, isolated installation and docs builds
-passed on `4c32c69`. [Local status](docs/handoff.md#resume-point)
-
-### Qualify and release 0.3.0
-
-1. Complete the [selected dependency and toolchain maintenance](docs/evidence/2026-12-13-release-qualification.md#december-19-maintenance-scope)
-   in a separately reviewed change. Finish the GZ Lite layout and declaration
-   checks and reconcile the Codex configuration before strict acceptance.
-   Review the full candidate diff and its versioned install examples against
-   the published baseline.
-2. Identify the exact commit and rehearse delivery. Retain the wheel, sdist and
-   manifest with their digests. Check that the artifacts install outside the
-   source checkout and that both strict docs builds pass.
-3. Qualify that candidate. Require engineering checks and exact-commit CI
-   on Linux, macOS and Windows. Compare the published and candidate wheels
-   for the affected workflows. Exercise installed schema discovery, supplied
-   and absent rename preview versions, and the applicable native Codex smoke.
-4. Record the gate results and obtain explicit acceptance of the identified
-   candidate. Publication requires a separate authorization.
-5. Promote the reviewed artifacts, verify registry hashes, a clean
-   registry install and published docs, then record verified shipment.
-   Use that release as the baseline for the next version decision.
-
-[Release evidence](docs/evidence/2026-12-13-release-qualification.md#030-candidate-scope) ·
-[Artifact provenance](docs/decisions/ADR-0001-001-release-artifact-provenance.md)
-
-**Following minor.** Package originating-tool apply and receipt lookup with
-verified legacy recovery. The starting estimate is 0.4.0 if 0.3.0 publishes
-first. The new authority rule changes which tools can apply live previews
-and retrieve new receipts. Include `1.0-22`, `1.0-27` and the affected
+**Next planned minor, 0.4.0.** Package originating-tool apply and receipt lookup
+with verified legacy recovery. The new authority rule changes which tools can
+apply live previews and retrieve new receipts. Include `1.0-22`, `1.0-27` and the affected
 upgrade checks in `1.0-28`. Qualify the changed preflight and restart paths
 with the applicable cases in `1.0-23` through `1.0-26`, then replay
 documented same-tool workflows under `1.0-30`. Require published-wheel

@@ -2,19 +2,41 @@
 
 ## Resume point
 
-The published baseline is `v0.5.0` at
-`3bfda53fcde4456207d1a0e701240ef018f4631b`. GitHub, PyPI, the live GitHub Pages
-quickstart and the registry-installed Codex smoke passed. The tagged and
-stable Read the Docs quickstarts serve 0.5.0. The package, lock, MCP and LSP
-versions agree on 0.5.0.
-[0.5.0 publication evidence](evidence/2026-12-13-release-qualification.md#verified-050-publication)
-
-When the next minor is taken up, verify the scope against the published
-baseline and start `1.0-08` with the direct ty comparison method and negative
-controls. The roadmap assigns freshness, lifecycle and expanded native host
-support to later minors.
-[Implementation plan](superpowers/plans/2026-12-16-stable-contract.md) ·
+Start `1.0-08` from `main` when the planned 0.6.0 minor is taken up. Confirm
+the scope against published 0.5.0 at intake. Establish the comparison between
+direct ty and installed MCP results using independent fixture expectations.
+The first check must accept a known-good pair and reject the wrong identifier
+position, changed span, removed reference, added duplicate and substituted
+result. Preserve ranges, duplicate entries, nullable selections, source
+provenance and symbol hierarchy. The comparison method supports the seven
+read tools and rename preview in `1.0-09` through `1.0-13`.
+[Implementation plan](superpowers/plans/2026-12-16-stable-contract.md#task-2--paired-semantic-comparisons-10-08-through-10-13-v2) ·
 [Roadmap](../ROADMAP.md#minor-releases-toward-100)
+
+## December 20 0.5.0 save point (UTC)
+
+At 01:32 UTC the worktree was clean on `main`. Local and remote `main` and
+`release/0.5.0` matched at `686f9eda0ce4366dc465cac6bd60c449ada99754`.
+Three-platform product CI and docs CI passed on both branches. GitHub showed
+zero open issues and pull requests.
+[Main product CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50553809284) ·
+[Main docs CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50553809350) ·
+[Release branch product CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50553809372) ·
+[Release branch docs CI](https://github.com/tvproductions/gz-mcp-lsp/actions/runs/50553809377)
+
+GitHub and PyPI publish `v0.5.0` from
+`3bfda53fcde4456207d1a0e701240ef018f4631b`. Registry byte checks and the
+installed Codex smoke passed. GitHub Pages and the tagged and stable Read the
+Docs quickstarts serve 0.5.0. The package, lock, MCP and LSP versions agree on
+0.5.0. Retain the published wheels and receipt replays for compatibility
+checks on later candidates.
+[Publication and compatibility evidence](evidence/2026-12-13-release-qualification.md#verified-050-publication)
+
+The verified profile uses managed CPython 3.14.11, uv 0.14.0, ty 1.5.0 and
+MCP SDK 2.4.0. GZ Lite 0.28.1 has verified project-scoped Codex discovery
+with Backplane disabled. The checked official releases match the selected
+starter, companion plugins and tools at this checkpoint.
+[Starter and discovery evidence](evidence/2026-12-13-release-qualification.md#gz-lite-0281-maintenance)
 
 ## December 19 0.4.0 save point
 
